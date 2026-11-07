@@ -20,6 +20,13 @@ def _asset_data_uri(path: str) -> str:
     return f"data:{mime};base64,{payload}"
 
 
+@lru_cache(maxsize=1)
+def render_direction_icon() -> str:
+    """Phosphor regular arrow, shared by navigation and planning actions."""
+    svg = Path("assets/icons/arrow-up-right.svg").read_text(encoding="utf-8")
+    return svg.replace('<svg ', '<svg class="aw-icon" aria-hidden="true" focusable="false" ')
+
+
 def render_hero(locale: str = "zh_CN") -> str:
     hero_uri = _asset_data_uri("assets/images/animeway-hero.webp")
     safe_uri = html.escape(hero_uri, quote=True)
@@ -59,47 +66,68 @@ def render_hero(locale: str = "zh_CN") -> str:
 """
 
 
-def render_agent_intro(*, qwen_ready: bool, amap_ready: bool, locale: str = "zh_CN") -> str:
-    """A compact first screen that explains the routebook workflow and service state."""
-    copy = {
-        "zh_CN": (
-            "东京精选 · 智能巡礼", "从喜欢的动画，走进真实的街道。",
-            "说出作品、日期和旅行节奏。AnimeWay 会找到有来源的圣地，安排每天的顺序，并给出可核查的路书。",
-            "提出想法", "查看地点与路线", "保存个人 Trip", "已连接", "未配置", "Qwen 用于可选 AI 路书；高德只补充地点地址。东京公共交通仍需外部核查。",
-        ),
-        "en_US": (
-            "Tokyo pilot · Anime pilgrimage", "From a favorite story to a real journey.",
-            "Tell us the title, date and pace. AnimeWay finds sourced places and creates a routebook you can review.",
-            "Describe your trip", "Review places and routes", "Save your Trip", "Connected", "Not configured", "Qwen is optional for AI routebooks; AMap only supplements place addresses. Check Tokyo transit externally.",
-        ),
-        "ja_JP": (
-            "東京の聖地 · 巡礼プラン", "好きな物語から、実際の街へ。",
-            "作品、日付、旅のペースを伝えると、出典のある場所を探して確認できる旅程を作ります。",
-            "希望を伝える", "場所と経路を確認", "旅程を保存", "接続済み", "未設定", "Qwen は任意の AI 旅程、高徳地図は住所補完用です。東京の公共交通は外部で確認してください。",
-        ),
-    }
-    hero_uri = html.escape(_asset_data_uri("assets/images/animeway-hero.webp"), quote=True)
-    eyebrow, title, description, step_one, step_two, step_three, connected, missing, hint = copy.get(locale, copy["zh_CN"])
-    qwen_status = connected if qwen_ready else missing
-    amap_status = connected if amap_ready else missing
+def render_app_header(locale: str = "zh_CN") -> str:
+    subtitle = {"zh_CN": "次元航线", "en_US": "Anime pilgrimage", "ja_JP": "聖地巡礼"}.get(locale, "次元航线")
     return f"""
-<section class="agent-intro" style="--agent-image: url('{hero_uri}')">
-  <div class="agent-intro__content">
-    <span class="agent-intro__eyebrow">ANIMEWAY / {html.escape(eyebrow)}</span>
-    <h1>{html.escape(title)}</h1>
-    <p>{html.escape(description)}</p>
-    <div class="agent-intro__services" aria-label="API 状态">
-      <span class="{'is-ready' if qwen_ready else 'is-pending'}">Qwen · {qwen_status}</span>
-      <span class="{'is-ready' if amap_ready else 'is-pending'}">高德地点补充 · {amap_status}</span>
+<a class="skip-link button-sm" href="#aw-main">跳到主要内容</a>
+<header class="app-masthead">
+  <a class="app-brand" href="/" aria-label="AnimeWay 首页"><span class="app-brand__symbol" aria-hidden="true">{render_direction_icon()}</span><span class="title-2">AnimeWay</span><span class="app-brand__subtitle caption-2">{subtitle}</span></a>
+  <span class="app-masthead__note caption-2">TOKYO · 聖地巡礼</span>
+</header>
+<div id="aw-main" tabindex="-1"></div>
+"""
+
+
+def render_planner_hero(catalog: dict, locale: str = "zh_CN") -> str:
+    copy = {
+        "zh_CN": ("把喜欢的故事，", "走成自己的旅程", "从东京精选圣地出发，把作品、日期与旅行节奏，整理成一份可以随时调整的巡礼路书。", "开始规划", "本地表单无需 API Key", "部精选作品", "处巡礼地点", "日东京行程", "东京街道的动漫风格插画", "从故事出发，在街角相遇"),
+        "en_US": ("Your favorite stories,", "a journey of your own", "Turn Tokyo anime locations, your dates and your pace into a pilgrimage routebook you can keep refining.", "Plan your trip", "Local forms need no API key", "selected titles", "pilgrimage places", "days in Tokyo", "Anime style illustration of a Tokyo street", "Where stories meet the streets"),
+        "ja_JP": ("好きな物語から、", "自分だけの旅へ", "東京の聖地、日付、旅のペースから、いつでも調整できる巡礼プランを作りましょう。", "旅を計画する", "ローカルフォームは API キー不要", "作品を収録", "か所の聖地", "日間の東京旅", "東京の街を描いたアニメ風イラスト", "物語の先で、街に出会う"),
+    }
+    first, second, description, action, hint, works, places, days, alt, caption = copy.get(locale, copy["zh_CN"])
+    image = html.escape(_asset_data_uri("assets/images/animeway-hero.webp"), quote=True)
+    return f"""
+<section class="planner-hero" aria-labelledby="planner-title">
+  <div class="planner-hero__copy">
+    <h1 id="planner-title" class="heading-2">{first}<br>{second}</h1>
+    <p class="body-3">{description}</p>
+    <div class="planner-hero__action"><a class="primary-link button-md" href="#aw-planner">{action}<span aria-hidden="true">{render_direction_icon()}</span></a><span class="caption-2">{hint}</span></div>
+    <div class="hero-facts" aria-label="东京精选范围">
+      <div><strong class="title-1">{len(catalog.get("anime", [])):02d}</strong><span class="caption-2">{works}</span></div>
+      <div><strong class="title-1">{len(catalog.get("locations", [])):02d}</strong><span class="caption-2">{places}</span></div>
+      <div><strong class="title-1">1—3</strong><span class="caption-2">{days}</span></div>
     </div>
   </div>
+  <figure class="planner-hero__visual"><img src="{image}" alt="{alt}"><figcaption class="caption-2"><span>{caption}</span><span aria-hidden="true">{render_direction_icon()}</span></figcaption></figure>
 </section>
-<div class="agent-steps" aria-label="巡礼流程">
-  <div><b>01</b><span>{html.escape(step_one)}</span></div>
-  <div><b>02</b><span>{html.escape(step_two)}</span></div>
-  <div><b>03</b><span>{html.escape(step_three)}</span></div>
-</div>
-<p class="agent-key-hint">{html.escape(hint)}</p>
+<div id="aw-planner" tabindex="-1"></div>
+"""
+
+
+def render_agent_intro(*, qwen_ready: bool, amap_ready: bool, locale: str = "zh_CN") -> str:
+    copy = {
+        "zh_CN": ("从一个想法开始", "说出作品、日期和旅行节奏，查找地点，核对路线，再保存为自己的行程。", "已连接", "未配置", "描述想法", "核对路线", "保存行程"),
+        "en_US": ("Start with an idea", "Share a title, date and pace. Find places, review the route and save your trip.", "Connected", "Not configured", "Describe your trip", "Review your route", "Save your trip"),
+        "ja_JP": ("ひとつの希望から", "作品、日付、ペースを伝え、場所と経路を確認して旅程を保存します。", "接続済み", "未設定", "希望を伝える", "経路を確認", "旅程を保存"),
+    }
+    title, description, ready, missing, one, two, three = copy.get(locale, copy["zh_CN"])
+    return f"""
+<section class="agent-intro">
+  <h2 class="heading-5">{title}</h2><p class="body-6">{description}</p>
+  <div class="agent-intro__services caption-2"><span>Qwen · {ready if qwen_ready else missing}</span><span>高德地点补充 · {ready if amap_ready else missing}</span></div>
+</section>
+<div class="agent-steps"><div><b>01</b><span>{one}</span></div><div><b>02</b><span>{two}</span></div><div><b>03</b><span>{three}</span></div></div>
+"""
+
+
+def render_empty_trips() -> str:
+    return f"""
+<section class="empty-state" aria-labelledby="empty-trip-title">
+  <span class="empty-state__mark" aria-hidden="true">{render_direction_icon()}</span>
+  <h3 id="empty-trip-title" class="heading-5">下一段旅程，从这里开始</h3>
+  <p class="body-6">选一部喜欢的作品，安排自己的东京巡礼。<br>保存后的行程会留在这里，方便出发时继续查看。</p>
+  <span class="caption-2">点击上方「规划新行程」，开始建立草案</span>
+</section>
 """
 
 

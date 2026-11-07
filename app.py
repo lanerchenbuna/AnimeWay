@@ -9,6 +9,7 @@ import sqlite3
 import streamlit as st
 
 from components.discover import render_discover
+from components.ui import render_app_header, render_planner_hero
 from components.i18n import current_locale
 from components.identity import private_identity
 from components.legacy_transfer import render_legacy_transfer
@@ -28,7 +29,7 @@ from core.pilot import load_pilot
 st.set_page_config(
     page_title="AnimeWay | 次元航线",
     layout="wide",
-    page_icon="⛩️",
+    page_icon=str(Path(__file__).resolve().parent / "assets/images/favicon.svg"),
     initial_sidebar_state="auto",
 )
 
@@ -51,7 +52,13 @@ def load_agent_resources(resource_key):
 
 def load_css() -> None:
     with open("assets/style.css", "r", encoding="utf-8") as f:
-        st.markdown(f"<style>{f.read()}</style>", unsafe_allow_html=True)
+        css = f.read()
+    font = Path("assets/fonts/Geist-variable.woff2")
+    if font.exists():
+        import base64
+        css = css.replace("__AW_FONT__", base64.b64encode(font.read_bytes()).decode("ascii"))
+    theme = "dark" if st.session_state.get("aw_theme") == "深色" else "light"
+    st.markdown(f'<style>{css}</style><span class="aw-theme-{theme}" hidden></span>', unsafe_allow_html=True)
 
 
 @st.cache_resource
@@ -85,6 +92,7 @@ def main() -> None:
     amap_key, dashscope_key = render_sidebar()
 
     locale = current_locale()
+    st.markdown(render_app_header(locale), unsafe_allow_html=True)
     data_dir = os.getenv("ANIMEWAY_DATA_DIR") or str(Path(__file__).resolve().parent / ".animeway")
     try:
         store = load_private_store(data_dir)
@@ -138,6 +146,7 @@ def main() -> None:
     active = st.session_state["aw_active_tab"]
     if active == planning:
         with tabs[0]:
+            st.markdown(render_planner_hero(load_pilot(), locale), unsafe_allow_html=True)
             method = st.radio("规划方式", ["表单规划", "一句话路书"], horizontal=True, key="aw_plan_view")
             if method == "表单规划":
                 render_trip_creation(store, token, catalog, dashscope_key)
@@ -148,6 +157,9 @@ def main() -> None:
     elif active == exploring:
         with tabs[1]:
             choices = (["地图探索"] if map_enabled else []) + ["手册与地点", "临时背包"]
+            pending_view = st.session_state.pop("aw_pending_explore_view", None)
+            if pending_view in choices:
+                st.session_state["aw_explore_view"] = pending_view
             if st.session_state.get("aw_explore_view") not in choices:
                 st.session_state["aw_explore_view"] = choices[0]
             mode = st.radio("探索方式", choices, horizontal=True, key="aw_explore_view")

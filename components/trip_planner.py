@@ -92,15 +92,23 @@ def _requirements_form(plan, catalog, prefix, *, disabled=False):
     for item in req["must_ids"] + req["excluded_ids"]:
         places.setdefault(item, f"已失效地点 {item}")
     with st.form(f"{prefix}_form"):
-        title = st.text_input("行程名称", req["title"], key=f"{prefix}_title", max_chars=300)
-        start = st.text_input("开始日期（YYYY-MM-DD / 今天 / 明天 / 后天）", req["start_date"], key=f"{prefix}_date")
+        st.markdown("#### 这次想去哪里")
+        title_column, date_column = st.columns(2)
+        with title_column:
+            title = st.text_input("行程名称", req["title"], key=f"{prefix}_title", max_chars=300)
+        with date_column:
+            start = st.text_input("开始日期", req["start_date"], key=f"{prefix}_date", help="填写 YYYY-MM-DD，或今天、明天、后天。")
         anime_ids = st.multiselect("想巡礼的作品（最多三部）", list(works), default=req["anime_ids"], format_func=works.get, key=f"{prefix}_works")
         must = st.multiselect("必去场景所在地点", list(places), default=req["must_ids"], format_func=places.get, key=f"{prefix}_must")
         excluded = st.multiselect("不感兴趣的地点", list(places), default=req["excluded_ids"], format_func=places.get, key=f"{prefix}_excluded")
         pace_labels = {"relaxed": "轻松：少换片区、多休息和余量", "normal": "普通节奏"}
-        pace = st.selectbox("体力与节奏", list(pace_labels), index=list(pace_labels).index(req["pace"]), format_func=pace_labels.get, key=f"{prefix}_pace")
+        st.markdown("#### 按自己的节奏出发")
+        pace_column, mode_column = st.columns(2)
+        with pace_column:
+            pace = st.selectbox("体力与节奏", list(pace_labels), index=list(pace_labels).index(req["pace"]), format_func=pace_labels.get, key=f"{prefix}_pace")
         mode_labels = {"walk": "短途步行草案（估算）", "transit": "公交／铁路（须外部核查）"}
-        mode = st.selectbox("交通偏好", list(mode_labels), index=list(mode_labels).index(req["mode"]), format_func=mode_labels.get, key=f"{prefix}_mode")
+        with mode_column:
+            mode = st.selectbox("交通偏好", list(mode_labels), index=list(mode_labels).index(req["mode"]), format_func=mode_labels.get, key=f"{prefix}_mode")
         walking = st.number_input("每日步行预算（米）", 500, 20000, req["max_walk_m"], step=500, key=f"{prefix}_walk")
         days = []
         for index in range(count):
@@ -121,7 +129,7 @@ def _requirements_form(plan, catalog, prefix, *, disabled=False):
                 day["buffer_min"] = st.number_input("机动余量（分钟）", 0, 180, day["buffer_min"], step=5, key=f"{day_prefix}_buffer")
                 day["_start_text"], day["_end_text"] = start_time, end_time
                 days.append(day)
-        submitted = st.form_submit_button("确认条件并检查草案", disabled=disabled)
+        submitted = st.form_submit_button("确认条件并检查草案", disabled=disabled, type="primary")
     if not submitted:
         return None
     def collect():
@@ -663,7 +671,8 @@ def render_personal_trips(store, token, catalog, api_key=""):
         st.subheader("已保存的行程")
         trips = _attempt(lambda: store.list_personal_trips(token)) if token else []
         if not trips:
-            st.info("还没有已保存的行程。可从东京精选作品选点，或从手册创建草案。")
+            from components.ui import render_empty_trips
+            st.markdown(render_empty_trips(), unsafe_allow_html=True)
         for trip in trips or []:
             with st.container(border=True):
                 st.write(trip["plan"]["requirements"]["title"])

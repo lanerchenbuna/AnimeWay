@@ -13,7 +13,7 @@ _COPY = {
     "desk_reviewed": ("已做资料核查 · 现场试走与用户验证待完成", "Desk reviewed · field walks and user validation pending", "資料確認済み・現地試歩とユーザー検証は未完了"),
     "connections_reference": ("以下为来源方的接近参考；不是到精确机位的实测导航或整趟耗时。", "Source-provided approach reference; not a measured route to the camera position or total trip duration.", "出典によるアクセス目安です。撮影位置までの実測ナビや旅程全体の所要時間ではありません。"),
     "title": ("从喜欢的作品，开始一段巡礼", "Start with a story you love", "好きな作品から、巡礼を始めよう"),
-    "intro": ("东京试点 · 可以用自然语言生成 Qwen 巡礼路书；路线由高德服务核算，失败时明确回退为估算。", "Tokyo pilot · ask Qwen for a pilgrimage routebook; AMap supplies route legs, with estimates clearly labeled when unavailable.", "東京試行版 · Qwen に自然文で巡礼ルートを依頼できます。AMap が経路を計算し、利用できない場合は推定と明記します。"),
+    "intro": ("从东京精选作品与现实地点中选点。表单规划无需 API Key，公共交通时间与费用请在出发前核查。", "Explore curated Tokyo anime and real places. Local forms need no API key. Check transit times and fares before departure.", "東京の厳選作品と実在の場所から選べます。ローカルフォームは API キー不要です。公共交通の時間と運賃は出発前に確認してください。"),
     "discover": ("发现", "Discover", "見つける"),
     "trips": ("我的行程", "My trips", "旅の予定"),
     "wishlist": ("想去清单", "Wishlist", "行きたい場所"),

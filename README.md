@@ -25,21 +25,29 @@ AnimeWay 将作品与地点发现、东京精选手册和个人 Trip 接成一�
 
 ## 界面预览
 
-下方保留了项目原有的搜索与地点探索演示。截图拍摄于三入口导航调整前，展示的是历史界面；当前操作入口以本页的使用流程为准。
+当前界面以「规划行程、探索地点、我的行程」为主入口。统一的字体、按钮与分组表单让规划过程更清楚；侧栏支持明亮／深色切换，API 配置可按需展开。
 
-<img src="docs/media/animeway-flow.gif" width="100%" alt="AnimeWay 搜索作品、浏览地点与查看地点详情的操作演示">
+以下为 2026 年 11 月 7 日使用独立临时数据目录拍摄的真实运行画面。动图依次展示规划首页、需求表单、作品探索、作品手册、地点详情与行程列表。
 
-| 作品搜索入口 | 作品搜索结果 |
+<img src="docs/media/animeway-flow.gif" width="100%" alt="AnimeWay 新版规划、作品探索、地点详情和行程管理操作演示">
+
+| 规划首页 | 作品探索 |
 |---|---|
-| ![作品搜索入口](docs/media/agent-home.webp) | ![作品搜索结果](docs/media/work-search.webp) |
+| ![新版规划首页，包含开始规划入口与东京精选范围](docs/media/agent-home.webp) | ![作品探索页的搜索筛选与两列作品卡片](docs/media/work-search.webp) |
 
-| 地点列表 | 地点详情 |
+| 分组需求表单 | 作品手册 |
 |---|---|
-| ![地点列表](docs/media/place-list.webp) | ![地点详情](docs/media/place-detail.webp) |
+| ![按旅行目标和节奏分组的巡礼需求表单](docs/media/planner-form.webp) | ![孤独摇滚作品手册与可追溯的场景记录](docs/media/place-list.webp) |
 
-<p align="center"><img src="docs/media/mobile-home.webp" width="270" alt="手机宽度下的历史首页界面"><br><small>手机宽度示意；新界面仍需真实设备验收。</small></p>
+| 地点详情 | 我的行程 |
+|---|---|
+| ![地点详情中的访问说明、地图导航与场景来源](docs/media/place-detail.webp) | ![我的行程列表的入门空状态](docs/media/my-trips.webp) |
 
-截图中的作品封面由 Bangumi 实时提供，权利属于各自权利人；场景图片的展示依据仍须逐项核对。
+<img src="docs/media/dark-home.webp" width="100%" alt="AnimeWay 深色主题规划界面">
+
+<p align="center"><img src="docs/media/mobile-home.webp" width="270" alt="390px 手机视口中的新版规划首页，主操作在首屏可见"><br><small>390px 浏览器视口实测无横向溢出；真实设备与现场使用仍待验收。</small></p>
+
+截图采用项目已有的主视觉插画。作品与场景的来源、访问限制仍以页面说明为准；未经许可的上游场景图片不会在站内展示。
 
 ## 快速开始
 

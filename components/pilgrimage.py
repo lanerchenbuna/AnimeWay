@@ -6,6 +6,7 @@ Catalog objects are never mutated; a saved trip is an independent snapshot.
 from __future__ import annotations
 
 import hashlib
+import html
 import inspect
 import math
 import re
@@ -181,7 +182,8 @@ def _go(page: str, item_id: str | None = None) -> None:
     elif page in {"trip", "trips", "wishlist", "settings", "journal", "rediscovery"}:
         st.session_state.update(aw_my_view="legacy", aw_pending_tab="trips")
     else:
-        st.session_state.update(aw_explore_view="手册与地点", aw_pending_tab="explore")
+        # Apply the destination before the radio is created on the next run.
+        st.session_state.update(aw_pending_explore_view="手册与地点", aw_pending_tab="explore")
     if item_id is not None and page in _SELECTION_KEYS:
         st.session_state[_SELECTION_KEYS[page]] = item_id
     st.rerun()
@@ -199,7 +201,8 @@ def _back() -> None:
     elif page in {"trip", "trips", "wishlist", "settings", "journal", "rediscovery"}:
         st.session_state.update(aw_my_view="legacy", aw_pending_tab="trips")
     else:
-        st.session_state.update(aw_explore_view="手册与地点", aw_pending_tab="explore")
+        # Apply the destination before the radio is created on the next run.
+        st.session_state.update(aw_pending_explore_view="手册与地点", aw_pending_tab="explore")
     for key, value in previous.items():
         st.session_state[key] = value
     st.rerun()
@@ -392,14 +395,23 @@ def _discover(catalog: dict, store, token) -> None:
     ids = {item["id"] for item in locations}
     anime_ids = {str(item_id) for item in locations for item_id in item.get("anime_ids", [])}
     st.subheader(ptext("works"))
-    for anime in catalog.get("anime", []):
-        if str(anime["id"]) not in anime_ids:
-            continue
-        with st.container(border=True):
-            st.markdown(f"**{_name(anime)}**")
-            st.caption(str(anime.get("version") or anime.get("format") or ""))
-            if st.button(ptext("open_anime"), key=f"aw_work_{anime['id']}"):
-                _go("anime", anime["id"])
+    visible_works = [anime for anime in catalog.get("anime", []) if str(anime["id"]) in anime_ids]
+    for offset in range(0, len(visible_works), 2):
+        columns = st.columns(2)
+        for index, (column, anime) in enumerate(zip(columns, visible_works[offset:offset + 2]), offset + 1):
+            with column, st.container(border=True):
+                count = sum(str(anime["id"]) in map(str, place.get("anime_ids", [])) for place in locations)
+                name = html.escape(_name(anime))
+                version = html.escape(str(anime.get("version") or anime.get("format") or ""))
+                st.markdown(
+                    f'<article class="work-summary"><span class="work-summary__index">{index:02d} / {count} 处地点</span>'
+                    f'<h3 class="title-1">{name}</h3><p class="caption-2">{version}</p></article>',
+                    unsafe_allow_html=True,
+                )
+                if st.button(ptext("open_anime"), key=f"aw_work_{anime['id']}", width="stretch"):
+                    _go("anime", anime["id"])
+    if not visible_works:
+        st.info(ptext("query_empty"))
     if destination:
         place = destinations[destination]
         st.subheader(_name(place))

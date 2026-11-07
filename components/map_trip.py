@@ -11,7 +11,7 @@ def open_map(location_id):
     from core.map_explore import initial_state, navigate
     state = st.session_state.setdefault('awmap_state', initial_state())
     navigate(state, 'place', location_id=location_id)
-    st.session_state['aw_explore_view'] = '地图探索'
+    st.session_state['aw_pending_explore_view'] = '地图探索'
     st.session_state['aw_pending_tab'] = 'map'
     st.rerun()
 
