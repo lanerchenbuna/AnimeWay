@@ -2,7 +2,8 @@ import json
 import re
 from typing import Callable, Dict, List
 
-from core.prompts import RAG_RESPONSE_TEMPLATE, SYSTEM_PERSONA
+from core.prompts import RAG_RESPONSE_TEMPLATE
+from core.service_errors import ErrorCode, ServiceError
 
 
 def extract_json_list(text: str) -> List[str] | None:
@@ -29,8 +30,6 @@ def extract_json_list(text: str) -> List[str] | None:
 
 
 class GuideService:
-    FALLBACK_RECOMMENDATIONS = ["你的名字。", "孤独摇滚！", "轻音少女", "摇曳露营△", "冰菓"]
-
     def __init__(self, llm_call: Callable[[str, List[Dict] | None, str], str]):
         self.llm_call = llm_call
 
@@ -72,7 +71,6 @@ class GuideService:
         api_key: str = "",
     ) -> str:
         final_prompt = RAG_RESPONSE_TEMPLATE.format(
-            system_persona=SYSTEM_PERSONA,
             context_str=self.summarize_context(context_results),
             user_query=user_query,
         )
@@ -92,4 +90,5 @@ class GuideService:
         names = extract_json_list(raw)
         if names:
             return names[:count]
-        return self.FALLBACK_RECOMMENDATIONS[:count]
+        raise ServiceError(ErrorCode.PROVIDER_RESPONSE_INVALID,
+                           "AI 推荐格式无效，请稍后重试；不会使用默认作品冒充本次推荐")

@@ -8,34 +8,32 @@ from __future__ import annotations
 from copy import deepcopy
 from datetime import datetime
 import json
-import os
 import re
 
-from core.qwen import QwenAPIError, chat as qwen_chat
+from core.ai_service import AIPolicy, MAX_OUTPUT_TOKENS, request as ai_request
+from core.qwen import chat as qwen_chat
 from core.trip import TOKYO, _keys, candidates, edit_plan, evaluate, new_requirements, resolve_date, stop_spec, validate_plan
 
 
-MAX_OUTPUT_TOKENS = 1200
-
-
 def service_policy() -> dict:
-    def number(name, default):
-        try:
-            return max(0, int(os.getenv(name, str(default))))
-        except ValueError:
-            return 0
-    return {"daily_limit": number("ANIMEWAY_TRIP_AI_DAILY_CALLS", 20),
-            "owner_limit": number("ANIMEWAY_TRIP_AI_BROWSER_CALLS", 3),
-            "budget_units": number("ANIMEWAY_TRIP_AI_DAILY_MICROCNY", 0),
-            "reserve_units": number("ANIMEWAY_TRIP_AI_CALL_MICROCNY", 0)}
+    return AIPolicy.from_environment().as_dict()
 
 
 def enabled(api_key: str) -> bool:
-    policy = service_policy()
-    money_ok = (policy["budget_units"] == policy["reserve_units"] == 0) or (
-        policy["budget_units"] > 0 and policy["reserve_units"] > 0
-    )
-    return bool(api_key) and policy["daily_limit"] > 0 and policy["owner_limit"] > 0 and money_ok
+    return AIPolicy.from_environment().enabled(api_key)
+
+
+def _pilot_examples(catalog: dict) -> str:
+    titles = [f"《{item.get('cn') or item.get('name')}》" for item in catalog.get("anime", [])[:4] if item.get("cn") or item.get("name")]
+    return "、".join(titles) + (" 等试点作品" if len(catalog.get("anime", [])) > len(titles) else "") if titles else "《孤独摇滚！》或《你的名字。》"
+
+
+def _cap_candidate_pool(pool: list[dict], priority_ids: set[str], limit: int = 35) -> list[dict]:
+    if len(pool) <= limit:
+        return pool
+    prioritized = [point for point in pool if point["id"] in priority_ids]
+    remaining = [point for point in pool if point["id"] not in priority_ids]
+    return (prioritized + remaining)[:limit]
 
 
 def local_requirements(text: str, catalog: dict, *, now: datetime | None = None) -> dict:
@@ -51,7 +49,7 @@ def local_requirements(text: str, catalog: dict, *, now: datetime | None = None)
         if any(alias and alias.strip("！!。") in text for alias in aliases):
             names.append(anime["id"])
     if not names:
-        raise ValueError("没有识别到试点作品，请在文字中注明《孤独摇滚！》或《你的名字。》，或直接编辑下方需求卡；不会用无关作品补位")
+        raise ValueError(f"没有识别到试点作品，请在文字中注明{_pilot_examples(catalog)}，或直接编辑下方需求卡；不会用无关作品补位")
     req = new_requirements(resolve_date(date_match[0], now=now) if date_match else now.astimezone(TOKYO).date().isoformat(),
                            lookup[day_match[1]] if day_match else 2, anime_ids=names or None)
     req["pace"] = "relaxed" if any(word in text for word in ("轻松", "不赶", "不想赶", "不想太赶", "慢")) else "normal"
@@ -80,32 +78,19 @@ def preview_operations(archive, raw, catalog):
 
 
 def _request(store, token, trip_id, api_key, system, context, text):
-    if not enabled(api_key):
-        raise ValueError("AI 未配置 Key 或调用预算；可继续使用表单与人工编辑")
     if not isinstance(text, str) or not text.strip() or len(text) > 2000:
         raise ValueError("请用 1—2000 字描述修改")
     messages = [{"role": "system", "content": system}, {"role": "user", "content": json.dumps({"context": context, "request": text}, ensure_ascii=False)}]
-    if len(json.dumps(messages, ensure_ascii=False).encode()) > 24000:
-        raise ValueError("本次上下文过长，请缩小修改范围")
-    call_id = store.reserve_ai_call(token, trip_id, **service_policy())
-    success = False
-    try:
-        content = qwen_chat(api_key, messages, temperature=0, max_tokens=MAX_OUTPUT_TOKENS,
-                            response_format={"type": "json_object"}, timeout=(5, 20))
-        parsed = json.loads(content)
-        success = True
-        return parsed
-    except QwenAPIError as exc:
-        raise ValueError(f"DashScope 连接失败：{exc}；检查 API Key 地域与 Base URL") from exc
-    except (ValueError, KeyError, IndexError, TypeError) as exc:
-        raise ValueError("AI 超时、不可用或返回格式不正确；原行程未改变，可继续人工编辑") from exc
-    finally:
-        # A failed or timed-out call still consumes its reservation; no blind retries.
-        store.finish_ai_call(token, call_id, success)
+    return ai_request(store, token, api_key, messages, trip_id=trip_id,
+                      temperature=0, max_tokens=MAX_OUTPUT_TOKENS,
+                      response_format={"type": "json_object"}, parse=json.loads, client=qwen_chat)
 
 
 def request_edit(store, token, archive, text, catalog, api_key):
-    pool = candidates(archive["plan"], catalog)[:35]
+    active_ids = set(archive["plan"]["requirements"].get("must_ids", [])) | {
+        stop["location_id"] for day in archive["plan"]["days"] for stop in day["stops"]
+    }
+    pool = _cap_candidate_pool(candidates(archive["plan"], catalog), active_ids, 35)
     context = {"days": [{"date": day["date"], "end_min": day["end_min"], "stops": day["stops"]} for day in archive["plan"]["days"]],
                "candidates": [{"id": p["id"], "name": p["name"], "district": p["destination_id"]} for p in pool],
                "handled": [{"date": e["date"], "kind": e["kind"], "location_id": e["location_id"]} for e in archive["events"]]}
@@ -147,7 +132,7 @@ def request_itinerary(store, token, plan, catalog, api_key):
     if not required <= allowed:
         raise ValueError("必去地点不在当前可用候选中；请先检查访问状态或作品筛选")
     if len(pool) > 35:
-        pool = pool[:35]
+        pool = _cap_candidate_pool(pool, required, 35)
         allowed = {point["id"] for point in pool}
     if not required <= allowed:
         raise ValueError("必去地点超过本次 AI 草案可处理范围，请减少必去点")
@@ -239,7 +224,7 @@ def request_routebook(store, token, text, catalog, api_key):
 
     anime_ids = identifiers(raw["anime_ids"], work_ids)
     if anime_ids is None or not 1 <= len(anime_ids) <= 3:
-        raise ValueError("没有识别到试点作品；请写明《孤独摇滚！》或《你的名字。》")
+        raise ValueError(f"没有识别到试点作品；请写明{_pilot_examples(catalog)}")
     if raw["pace"] not in {"relaxed", "normal"} or raw["mode"] not in {"walk", "transit"}:
         raise ValueError("Qwen 返回了不支持的节奏或交通偏好")
     must = identifiers(raw["must_ids"], place_ids)

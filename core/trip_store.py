@@ -8,6 +8,7 @@ import uuid
 
 from core.private_store import PrivateStore, MAX_TRIPS, _identifier, _json, _now
 from core.trip import MAX_HISTORY, TOKYO, edit_plan, evaluate, preserve_execution, validate_archive, validate_plan
+from core.service_errors import ErrorCode, ServiceError
 
 
 class TripStore(PrivateStore):
@@ -17,7 +18,7 @@ class TripStore(PrivateStore):
     def __init__(self, path=None):
         super().__init__(path)
         with self._connection() as conn:
-            conn.execute("BEGIN IMMEDIATE")
+            self._begin(conn)
             conn.execute("""CREATE TABLE IF NOT EXISTS personal_trip_drafts (
                 owner TEXT NOT NULL REFERENCES identities(owner),
                 draft_id TEXT NOT NULL, revision INTEGER NOT NULL,
@@ -48,7 +49,7 @@ class TripStore(PrivateStore):
         draft_id, now = uuid.uuid4().hex, _now()
         with self._connection() as conn:
             owner = self._owner(conn, token)
-            conn.execute("BEGIN IMMEDIATE")
+            self._begin(conn)
             if conn.execute("SELECT count(*) FROM personal_trip_drafts WHERE owner=?", (owner,)).fetchone()[0] >= self.MAX_DRAFTS:
                 raise ValueError("未保存草案已达上限，请先保存或删除旧草案")
             conn.execute("INSERT INTO personal_trip_drafts VALUES(?,?,?,?,?,?)",
@@ -58,13 +59,13 @@ class TripStore(PrivateStore):
     def edit_personal_draft(self, token, draft_id, revision, operation, catalog):
         with self._connection() as conn:
             owner = self._owner(conn, token)
-            conn.execute("BEGIN IMMEDIATE")
+            self._begin(conn)
             row = conn.execute("SELECT * FROM personal_trip_drafts WHERE owner=? AND draft_id=?",
                                (owner, _identifier(draft_id))).fetchone()
             if not row:
-                raise ValueError("找不到此草案，请从草案列表重新打开")
+                raise ServiceError(ErrorCode.NOT_FOUND, "找不到此草案，请从草案列表重新打开")
             if type(revision) is not int or revision != row["revision"]:
-                raise ValueError("草案已在另一页面更新，请重新载入后操作")
+                raise ServiceError(ErrorCode.VERSION_CONFLICT, "草案已在另一页面更新，请重新载入后操作")
             plan, _ = edit_plan({"plan": json.loads(row["body"]), "state": "draft", "events": []},
                                 operation, catalog)
             now = _now()
@@ -78,11 +79,13 @@ class TripStore(PrivateStore):
             raise ValueError("每次最多三项局部修改")
         with self._connection() as conn:
             owner = self._owner(conn, token)
-            conn.execute("BEGIN IMMEDIATE")
+            self._begin(conn)
             row = conn.execute("SELECT * FROM personal_trip_drafts WHERE owner=? AND draft_id=?",
                                (owner, _identifier(draft_id))).fetchone()
-            if not row or type(revision) is not int or row["revision"] != revision:
-                raise ValueError("草案已变化，请重新载入后应用 AI 修改")
+            if not row:
+                raise ServiceError(ErrorCode.NOT_FOUND, "找不到此身份的草案")
+            if type(revision) is not int or row["revision"] != revision:
+                raise ServiceError(ErrorCode.VERSION_CONFLICT, "草案已变化，请重新载入后应用 AI 修改")
             archive = {"plan": json.loads(row["body"]), "state": "draft", "events": []}
             for operation in operations:
                 archive["plan"], _ = edit_plan(archive, operation, catalog, ai=True)
@@ -96,11 +99,13 @@ class TripStore(PrivateStore):
         now = _now()
         with self._connection() as conn:
             owner = self._owner(conn, token)
-            conn.execute("BEGIN IMMEDIATE")
+            self._begin(conn)
             row = conn.execute("SELECT revision,body FROM personal_trip_drafts WHERE owner=? AND draft_id=?",
                                (owner, _identifier(draft_id))).fetchone()
-            if not row or type(revision) is not int or row["revision"] != revision:
-                raise ValueError("草案已变化，请重新载入后保存")
+            if not row:
+                raise ServiceError(ErrorCode.NOT_FOUND, "找不到此身份的草案")
+            if type(revision) is not int or row["revision"] != revision:
+                raise ServiceError(ErrorCode.VERSION_CONFLICT, "草案已变化，请重新载入后保存")
             if conn.execute("SELECT count(*) FROM personal_trips WHERE owner=?", (owner,)).fetchone()[0] >= MAX_TRIPS:
                 raise ValueError("个人 Trip 数量已达上限，请先备份并删除不再使用的行程")
             archive = validate_archive({"id": draft_id, "revision": 1,
@@ -114,7 +119,7 @@ class TripStore(PrivateStore):
     def discard_personal_draft(self, token, draft_id, revision):
         with self._connection() as conn:
             owner = self._owner(conn, token)
-            conn.execute("BEGIN IMMEDIATE")
+            self._begin(conn)
             cursor = conn.execute("DELETE FROM personal_trip_drafts WHERE owner=? AND draft_id=? AND revision=?",
                                   (owner, _identifier(draft_id), revision))
             if not cursor.rowcount:
@@ -138,7 +143,7 @@ class TripStore(PrivateStore):
                                     "state": "draft", "plan": validate_plan(plan), "history": [], "events": []})
         with self._connection() as conn:
             owner = self._owner(conn, token)
-            conn.execute("BEGIN IMMEDIATE")
+            self._begin(conn)
             if conn.execute("SELECT count(*) FROM personal_trips WHERE owner=?", (owner,)).fetchone()[0] >= MAX_TRIPS:
                 raise ValueError("个人 Trip 数量已达上限，请先备份并删除不再使用的行程")
             conn.execute("INSERT INTO personal_trips VALUES(?,?,?)", (owner, archive["id"], _json(archive)))
@@ -148,13 +153,13 @@ class TripStore(PrivateStore):
     def _change(self, token, trip_id, revision, mutation, *, history=True):
         with self._connection() as conn:
             owner = self._owner(conn, token)
-            conn.execute("BEGIN IMMEDIATE")
+            self._begin(conn)
             row = conn.execute("SELECT body FROM personal_trips WHERE owner=? AND trip_id=?", (owner, _identifier(trip_id))).fetchone()
             if not row:
-                raise ValueError("找不到此身份的 Trip")
+                raise ServiceError(ErrorCode.NOT_FOUND, "找不到此身份的 Trip")
             archive = json.loads(row[0])
             if type(revision) is not int or revision != archive["revision"]:
-                raise ValueError("行程已在另一页面更新，请重新载入后操作")
+                raise ServiceError(ErrorCode.VERSION_CONFLICT, "行程已在另一页面更新，请重新载入后操作")
             before = deepcopy(archive["plan"])
             mutation(archive)
             if history:
@@ -221,28 +226,55 @@ class TripStore(PrivateStore):
     def delete_personal_trip(self, token, trip_id, revision):
         with self._connection() as conn:
             owner = self._owner(conn, token)
-            conn.execute("BEGIN IMMEDIATE")
+            self._begin(conn)
             row = conn.execute("SELECT body FROM personal_trips WHERE owner=? AND trip_id=?", (owner, _identifier(trip_id))).fetchone()
             if not row or type(revision) is not int or json.loads(row[0])["revision"] != revision:
                 raise ValueError("行程已变化或不存在，请重新载入")
+            if conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='route_shares'").fetchone():
+                conn.execute("UPDATE route_shares SET active=0 WHERE owner=? AND trip_id=?", (owner, trip_id))
             conn.execute("DELETE FROM personal_trips WHERE owner=? AND trip_id=?", (owner, trip_id))
 
-    def reserve_ai_call(self, token, trip_id, *, daily_limit, owner_limit, budget_units, reserve_units):
-        if (any(type(val) is not int for val in (daily_limit, owner_limit, budget_units, reserve_units))
-                or daily_limit <= 0 or owner_limit <= 0 or budget_units < 0 or reserve_units < 0
-                or ((budget_units == 0) != (reserve_units == 0))):
-            raise ValueError("AI 调用上限配置无效；可继续人工编辑")
+    def reserve_ai_call(self, token, trip_id, *, daily_limit, owner_limit, budget_units, reserve_units, byok=False):
+        if type(byok) is not bool:
+            raise ServiceError(ErrorCode.INVALID_INPUT, "AI 密钥模式参数无效")
+        if not byok and (
+            any(type(val) is not int for val in (daily_limit, owner_limit, budget_units, reserve_units))
+            or daily_limit <= 0
+            or owner_limit <= 0
+            or budget_units < 0
+            or reserve_units < 0
+            or ((budget_units == 0) != (reserve_units == 0))
+        ):
+            raise ServiceError(ErrorCode.SERVICE_DISABLED, "AI 调用上限配置无效；可继续人工编辑")
         today = datetime.now(TOKYO).date().isoformat()
         with self._connection() as conn:
             owner = self._owner(conn, token)
-            conn.execute("BEGIN IMMEDIATE")
-            if trip_id and not conn.execute("SELECT 1 FROM personal_trips WHERE owner=? AND trip_id=?", (owner, _identifier(trip_id))).fetchone():
-                raise ValueError("不能为其他身份的行程发起调用")
+            self._begin(conn)
+            if trip_id:
+                trip_id = _identifier(trip_id)
+                saved = conn.execute("SELECT 1 FROM personal_trips WHERE owner=? AND trip_id=?", (owner, trip_id)).fetchone()
+                draft = conn.execute("SELECT 1 FROM personal_trip_drafts WHERE owner=? AND draft_id=?", (owner, trip_id)).fetchone()
+                if not saved and not draft:
+                    raise ServiceError(ErrorCode.NOT_FOUND, "找不到此身份的行程或草案，不能发起调用")
+            if byok:
+                byok_cap = max(owner_limit if type(owner_limit) is int else 0, 120)
+                own_byok = conn.execute(
+                    "SELECT count(*) FROM service_usage WHERE service='trip_ai_byok' AND day=? AND owner=?",
+                    (today, owner),
+                ).fetchone()[0]
+                if own_byok >= byok_cap:
+                    raise ServiceError(ErrorCode.QUOTA_EXCEEDED, "今日自带密钥调用次数已达安全上限；请明日再试或继续人工编辑")
+                call_id = uuid.uuid4().hex
+                conn.execute(
+                    "INSERT INTO service_usage VALUES(?,?,?,?,?,?,?)",
+                    (call_id, owner, trip_id, "trip_ai_byok", today, 0, "reserved"),
+                )
+                return call_id
             total, reserved = conn.execute("SELECT count(*),coalesce(sum(reserved_units),0) FROM service_usage WHERE service='trip_ai' AND day=?", (today,)).fetchone()
             own = conn.execute("SELECT count(*) FROM service_usage WHERE service='trip_ai' AND day=? AND owner=?", (today, owner)).fetchone()[0]
             budget_exceeded = budget_units > 0 and reserved + reserve_units > budget_units
             if total >= daily_limit or own >= owner_limit or budget_exceeded:
-                raise ValueError("今日 AI 次数或预算已达上限；原行程保留，可继续人工编辑")
+                raise ServiceError(ErrorCode.QUOTA_EXCEEDED, "今日 AI 次数或预算已达上限；原行程保留，可继续人工编辑")
             call_id = uuid.uuid4().hex
             conn.execute("INSERT INTO service_usage VALUES(?,?,?,?,?,?,?)", (call_id, owner, trip_id, "trip_ai", today, reserve_units, "reserved"))
             return call_id
@@ -256,5 +288,6 @@ class TripStore(PrivateStore):
         with self._connection() as conn:
             owner = self._owner(conn, token)
             day = datetime.now(TOKYO).date().isoformat()
-            count, units = conn.execute("SELECT count(*),coalesce(sum(reserved_units),0) FROM service_usage WHERE owner=? AND day=?", (owner, day)).fetchone()
-            return {"day": day, "calls": count, "reserved_cny": units / 1_000_000}
+            count, units = conn.execute("SELECT count(*),coalesce(sum(reserved_units),0) FROM service_usage WHERE service='trip_ai' AND owner=? AND day=?", (owner, day)).fetchone()
+            byok_count = conn.execute("SELECT count(*) FROM service_usage WHERE service='trip_ai_byok' AND owner=? AND day=?", (owner, day)).fetchone()[0]
+            return {"day": day, "calls": count, "byok_calls": byok_count, "reserved_cny": units / 1_000_000}

@@ -1,6 +1,8 @@
 """UI text for map discovery, work/scene browsing and accessible fallback."""
 
-from components.i18n import current_locale
+from __future__ import annotations
+
+from components.i18n import register_tuple_catalog, translate_tuple
 
 MESSAGES = {
     "access_unknown": ("待核查", "Unverified", "未確認"),
@@ -144,11 +146,14 @@ MESSAGES = {
 }
 
 
-def mtext(key):
-    return MESSAGES[key][{"zh_CN": 0, "en_US": 1, "ja_JP": 2}.get(current_locale(), 0)]
+register_tuple_catalog("map", MESSAGES)
 
 
-def access_text(status):
+def mtext(key: str) -> str:
+    return translate_tuple("map", key, strict=True)
+
+
+def access_text(status: object) -> str:
     """Keep an unfamiliar source status readable and fail closed elsewhere."""
     key = "access_" + status if isinstance(status, str) else "access_unknown"
     return mtext(key if key in MESSAGES else "access_unknown")

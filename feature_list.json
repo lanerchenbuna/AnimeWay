@@ -1,0 +1,115 @@
+{
+  "project": "AnimeWay",
+  "version": "0.10.0",
+  "features": [
+    {
+      "id": "phase-1-4-core",
+      "name": "Phases 1-4 Tokyo Pilot Agent & Trip Lifecycle",
+      "description": "Unified 1-3 day Tokyo Trip model, durable Qwen tool-calling agent runtime, on-trip assistance, and fact-bound travelogue sharing.",
+      "status": "done",
+      "dependencies": [],
+      "evidence": "148 unit tests + 8 browser outbox scenarios passing (docs/agent-development.md)."
+    },
+    {
+      "id": "p0-security-and-locking",
+      "name": "P0 Security, Circuit Breaker, SQLite Locking & Contrast Hardening",
+      "description": "Remove pickle deserialization cache, fix HTTP 403 sync circuit breaker, eliminate inline CSS URL injection and orphan identities, cache per-rerun DDL/CSS/pilot I/O, push journal size calculation to SQL, and fix dark-mode primary button contrast.",
+      "status": "done",
+      "dependencies": [
+        "phase-1-4-core"
+      ],
+      "evidence": "tests/test_p0_hardening.py (154 Python tests, offline snapshot release, ruff, mypy passing)."
+    },
+    {
+      "id": "p1-architecture-context-harness",
+      "name": "P1 Layer Decoupling, 24KB Context Budget, Iframe Themes & Agent Harness",
+      "description": "Eliminate core->components reverse import, unify blocked() access checks, remove double evaluate(), compact tool schemas & UTF-8 history budget, fence untrusted HTML excerpts, preserve active tab across locale switches, add dark mode/states to map & journey iframes, expand mypy/ruff, and install coding-agent harness.",
+      "status": "done",
+      "dependencies": [
+        "p0-security-and-locking"
+      ],
+      "evidence": "./init.sh + tests/test_p1_architecture.py passing; validate-harness.mjs 100/100."
+    },
+    {
+      "id": "p1-unify-legacy-ai-and-i18n",
+      "name": "Retire Legacy AI Entrypoints & Consolidate Full-App i18n Catalog",
+      "description": "Retire legacy planner/guide/intent/pilgrimage_agent/journal_ai paths in favor of AgentRuntime, separate BYOK from shared server quota, and unify hardcoded Chinese strings in components/ under one i18n registry.",
+      "status": "done",
+      "dependencies": [
+        "p1-architecture-context-harness"
+      ],
+      "evidence": "./init.sh + tests/test_p1_ai_and_i18n.py passing (163 Python tests, 34 mypy files, ruff B+S, 8 browser scenarios)."
+    },
+    {
+      "id": "p1-etl-and-retrieval-tests",
+      "name": "Unit Test Coverage for data_factory ETL & SQLiteRetriever Ranking",
+      "description": "Add direct unit tests for data_factory/sync.py, snapshot.py, map_query.py, contributions.py, and fix SQLiteRetriever +12 baseline score & unordered city LIMIT.",
+      "status": "done",
+      "dependencies": [
+        "p1-architecture-context-harness"
+      ],
+      "evidence": "./init.sh + tests/test_p1_etl_and_retrieval.py passing (167 Python tests, 35 mypy files, ruff B+S, 8 browser scenarios)."
+    },
+    {
+      "id": "stage1-ops-and-dataset-hygiene",
+      "name": "Stage 1.1 Container Ops, SQLite Online Backup & Git Dataset Externalization",
+      "description": "Add pinned Dockerfile/.dockerignore, online SQLite backup & verification CLI (scripts/backup_private_db.py), pilot-seed fallback for fresh clones, and untrack 76MB raw/derived datasets from Git.",
+      "status": "done",
+      "dependencies": [
+        "p1-unify-legacy-ai-and-i18n",
+        "p1-etl-and-retrieval-tests"
+      ],
+      "evidence": "./init.sh + tests/test_stage1_ops.py passing (170 Python tests, 36 mypy files, ruff B+S, 8 browser scenarios; 5 large raw/derived blobs untracked via git rm --cached)."
+    },
+    {
+      "id": "stage1-unified-migration-bundle",
+      "name": "Stage 1.2 Cross-Device Unified Archive & Short-Lived One-Time Sync Code",
+      "description": "Unify saved Trips, unsaved drafts, travelogues, journal entries, and photos into one atomic portable bundle, plus 10-minute one-time encrypted/hashed sync codes without storing raw bearer tokens.",
+      "status": "done",
+      "dependencies": [
+        "stage1-ops-and-dataset-hygiene"
+      ],
+      "evidence": "./init.sh + tests/test_stage1_migration.py passing (172 Python tests, 38 mypy files, ruff B+S, 8 browser scenarios)."
+    },
+    {
+      "id": "stage1-practical-trip-exports",
+      "name": "Stage 1.3 Practical Trip Exports (Google Maps KML/CSV, ICS & Offline HTML)",
+      "description": "Add pure core/trip_export.py and Trip/Draft download actions for Google Maps KML & CSV, RFC 5545 Asia/Tokyo .ics calendar, and self-contained offline/printable HTML guidebook preserving fact boundaries.",
+      "status": "done",
+      "dependencies": [
+        "stage1-unified-migration-bundle"
+      ],
+      "evidence": "./init.sh + tests/test_stage1_exports.py passing (176 Python tests, 39 mypy files, ruff B+S, 8 browser scenarios)."
+    },
+    {
+      "id": "stage1-streamlined-first-screen-ux",
+      "name": "Stage 1.4 Streamlined First-Screen UX & Progressive Legacy Disclosure",
+      "description": "Simplify first-screen cognitive load by folding legacy one-liner search and read-only legacy handbook/archive controls into progressive secondary disclosures while surfacing cross-device sync in My Trips.",
+      "status": "done",
+      "dependencies": [
+        "stage1-practical-trip-exports"
+      ],
+      "evidence": "./init.sh + tests/test_stage1_ux.py passing (178 Python tests, 39 mypy files, ruff B+S, 8 browser scenarios; validate-harness.mjs 100/100)."
+    },
+    {
+      "id": "stage2-tokyo-pilot-catalog-expansion",
+      "name": "Stage 2 Wave-2 Tokyo Curated Catalog Expansion (8 -> 16 Works)",
+      "description": "Desk-review and expand knowledge_base/pilot/tokyo.json with 8 high-demand Tokyo anime (927, 58949, 100444, 10380, 364450, 431767, 454684, 362577), 4 new districts, 29 canonical public places (58 upstream records incl. 3 cross-work co-locations), and 8 prototype short routes; regenerate bbox inventory and document full review ledger.",
+      "status": "done",
+      "dependencies": [
+        "stage1-streamlined-first-screen-ux"
+      ],
+      "evidence": "./init.sh + tests/test_pilot_expansion_wave2.py + data_factory.release --offline passing (181 Python tests, 39 mypy files, ruff B+S, 8 browser scenarios; audit_data_scope 161/161 mapped)."
+    },
+    {
+      "id": "phase-5-live-validation-and-ops",
+      "name": "Phase 5 Live Provider Evals, Mobile Device & Tokyo Field Validation",
+      "description": "Complete licensing audit and execute live DashScope, NAVITIME, physical iOS/Android, and Tokyo field validation per docs/validation.md.",
+      "status": "pending",
+      "dependencies": [
+        "stage2-tokyo-pilot-catalog-expansion"
+      ],
+      "evidence": ""
+    }
+  ]
+}

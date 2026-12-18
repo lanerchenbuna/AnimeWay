@@ -1,11 +1,20 @@
 """Natural-language routebook orchestration using the personal Trip evaluator."""
 from __future__ import annotations
 
+from typing import Any
+
 from core.trip import evaluate
 from core.trip_ai import request_routebook
 
 
-def generate_routebook(text, *, store, token, catalog, qwen_key):
+def generate_routebook(
+    text: str,
+    *,
+    store: Any,
+    token: str | None,
+    catalog: dict[str, Any],
+    qwen_key: str,
+) -> dict[str, Any]:
     """Let Qwen select catalog stops; compute all transport locally in Trip."""
     draft = request_routebook(store, token, text, catalog, qwen_key)
     plan = draft["plan"]

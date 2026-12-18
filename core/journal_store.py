@@ -23,7 +23,7 @@ class JournalStore(TripStore):
     def __init__(self, path=None):
         super().__init__(path)
         with self._connection() as conn:
-            conn.execute("BEGIN IMMEDIATE")
+            self._begin(conn)
             conn.execute("CREATE TABLE IF NOT EXISTS journal_schema(version INTEGER NOT NULL)")
             version = conn.execute("SELECT version FROM journal_schema").fetchone()
             if version and version[0] != 1:
@@ -102,7 +102,7 @@ class JournalStore(TripStore):
         now = _now()
         with self._connection() as conn:
             owner = self._owner(conn, token)
-            conn.execute("BEGIN IMMEDIATE")
+            self._begin(conn)
             old = self._entry(conn, owner, entry_id) if entry_id else None
             if old and revision != old["revision"]:
                 raise ValueError("记录已在另一页面更新，请重新载入")
@@ -135,7 +135,7 @@ class JournalStore(TripStore):
             key = f"{trip_id}:{event['date']}:{event['location_id']}"
             with self._connection() as conn:
                 owner = self._owner(conn, token)
-                conn.execute("BEGIN IMMEDIATE")
+                self._begin(conn)
                 blocked = conn.execute("SELECT 1 FROM journal_tombstones WHERE owner=? AND source_key=?", (owner, key)).fetchone()
                 existing = any(json.loads(r[0])["source_key"] == key for r in conn.execute("SELECT body FROM journal_entries WHERE owner=?", (owner,)))
                 if blocked or existing:
@@ -161,7 +161,7 @@ class JournalStore(TripStore):
     def delete_entry(self, token, entry_id, revision):
         with self._connection() as conn:
             owner = self._owner(conn, token)
-            conn.execute("BEGIN IMMEDIATE")
+            self._begin(conn)
             item = self._entry(conn, owner, entry_id)
             if item["revision"] != revision:
                 raise ValueError("记录已更新，请重新载入后删除")
@@ -173,8 +173,17 @@ class JournalStore(TripStore):
     def photos(self, token, entry_id=None):
         with self._connection() as conn:
             owner = self._owner(conn, token)
-            rows = conn.execute("SELECT body,image FROM journal_photos WHERE owner=?", (owner,))
-            return [{**json.loads(r["body"]), "image": bytes(r["image"])} for r in rows if not entry_id or json.loads(r["body"])["entry_id"] == entry_id]
+            if entry_id:
+                rows = conn.execute(
+                    "SELECT body,image FROM journal_photos WHERE owner=? AND entry_id=? ORDER BY id",
+                    (owner, _identifier(entry_id)),
+                )
+            else:
+                rows = conn.execute(
+                    "SELECT body,image FROM journal_photos WHERE owner=? ORDER BY id",
+                    (owner,),
+                )
+            return [{**json.loads(r["body"]), "image": bytes(r["image"])} for r in rows]
 
     def save_photo(self, token, entry_id, raw, *, taken_on, rights, scope, scene_id="", caption="", replace_id=None, catalog):
         data = clean_photo(raw)
@@ -182,9 +191,9 @@ class JournalStore(TripStore):
                                "taken_on": taken_on, "rights": rights, "scope": scope, "caption": caption})
         with self._connection() as conn:
             owner = self._owner(conn, token)
-            conn.execute("BEGIN IMMEDIATE")
+            self._begin(conn)
             entry = self._entry(conn, owner, entry_id)
-            if scene_id and not any(s["id"] == scene_id and s["location_id"] == entry["location_id"] for s in catalog["scenes"]):
+            if scene_id and not any(s["id"] == scene_id and s["location_id"] == entry["location_id"] and not s.get("upstream_removed") for s in catalog["scenes"]):
                 raise ValueError("场景必须属于这条到访记录的地点")
             if replace_id:
                 if not conn.execute("SELECT 1 FROM journal_photos WHERE owner=? AND id=? AND entry_id=?", (owner, replace_id, entry_id)).fetchone():
@@ -200,7 +209,7 @@ class JournalStore(TripStore):
     def delete_photo(self, token, photo_id):
         with self._connection() as conn:
             owner = self._owner(conn, token)
-            conn.execute("BEGIN IMMEDIATE")
+            self._begin(conn)
             row = conn.execute("SELECT entry_id FROM journal_photos WHERE owner=? AND id=?", (owner, photo_id)).fetchone()
             if not row:
                 raise ValueError("找不到此身份的照片")
@@ -210,7 +219,7 @@ class JournalStore(TripStore):
     def photo_scope(self, token, photo_id, rights, scope):
         with self._connection() as conn:
             owner = self._owner(conn, token)
-            conn.execute("BEGIN IMMEDIATE")
+            self._begin(conn)
             row = conn.execute("SELECT body FROM journal_photos WHERE owner=? AND id=?", (owner, photo_id)).fetchone()
             if not row:
                 raise ValueError("找不到此身份的照片")
@@ -256,7 +265,7 @@ class JournalStore(TripStore):
         share_id = secrets.token_urlsafe(24)
         with self._connection() as conn:
             owner = self._owner(conn, token)
-            conn.execute("BEGIN IMMEDIATE")
+            self._begin(conn)
             row = conn.execute("SELECT body FROM personal_trips WHERE owner=? AND trip_id=?", (owner, trip_id)).fetchone()
             if not row or json.loads(row[0])["revision"] != revision:
                 raise ValueError("Trip 已变化，请重新预览")
@@ -295,6 +304,10 @@ class JournalStore(TripStore):
                     except (OSError, ValueError, sqlite3.Error, TypeError, KeyError):
                         return None
             current_places = places(current)
+            if result.get("kind") == "travelogue":
+                from core.travelogue_store import public_travelogue_valid
+                if not public_travelogue_valid(conn, row["owner"], share_id, current):
+                    return None
             if any(blocked(current_places.get(s['location_id'])) for day in result['days'] for s in day['stops']):
                 return None
             for day in result['days']:
@@ -331,7 +344,8 @@ class JournalStore(TripStore):
         works = list(dict.fromkeys(a for i in ids for a in places[i]["anime_ids"]))
         plan = empty_plan(new_requirements(start_date, len(shared["days"]), anime_ids=works, title=shared["title"]))
         for day, source in zip(plan["days"], shared["days"]):
-            day["stops"] = [{**stop_spec(s["location_id"], required=s["required"]), "stay_min": s["stay_min"]} for s in source["stops"]]
+            day["stops"] = [{**stop_spec(s["location_id"], required=s["required"]),
+                             "stay_min": s["stay_min"] if s["stay_min"] is not None else stop_spec(s["location_id"])["stay_min"]} for s in source["stops"]]
         plan["requirements"]["must_ids"] = [s["location_id"] for d in shared["days"] for s in d["stops"] if s["required"]]
         from core.trip import evaluate
         return {"plan": plan, "check": evaluate(plan, catalog)}
@@ -341,9 +355,13 @@ class JournalStore(TripStore):
         # Recheck revocation and create the Trip under the same write transaction.
         with self._connection() as conn:
             owner = self._owner(conn, token)
-            conn.execute("BEGIN IMMEDIATE")
+            self._begin(conn)
             if not conn.execute("SELECT 1 FROM route_shares WHERE id=? AND active=1", (share_id,)).fetchone():
                 raise ValueError("分享已撤下")
+            # Travelogue visibility also depends on current footprint confirmation.
+            current_plan = self.preview_copy_share(share_id, start_date, catalog)["plan"]
+            if current_plan != plan:
+                raise ValueError("分享依据已变化，请重新预览")
             from core.trip import validate_archive
             now = _now()
             trip = validate_archive({"id": uuid.uuid4().hex, "revision": 1, "state": "draft", "created_at": now, "updated_at": now, "plan": plan, "history": [], "events": []})
@@ -358,7 +376,7 @@ class JournalStore(TripStore):
         # Same transaction as deletion; never leave an unintended active public copy.
         with self._connection() as conn:
             owner = self._owner(conn, token)
-            conn.execute("BEGIN IMMEDIATE")
+            self._begin(conn)
             row = conn.execute("SELECT body FROM personal_trips WHERE owner=? AND trip_id=?", (owner, trip_id)).fetchone()
             if not row or json.loads(row[0])["revision"] != revision:
                 raise ValueError("Trip 已变化或不存在")
@@ -397,14 +415,47 @@ class JournalStore(TripStore):
                 "preferences": self._prefs(conn, owner),
                 "deleted_sources": [r[0] for r in conn.execute("SELECT source_key FROM journal_tombstones WHERE owner=? ORDER BY source_key", (owner,))]}
 
+    def _journal_byte_size(self, conn, owner) -> int:
+        deleted = [
+            r[0]
+            for r in conn.execute(
+                "SELECT source_key FROM journal_tombstones WHERE owner=? ORDER BY source_key",
+                (owner,),
+            )
+        ]
+        shell = {
+            "schema_version": 1,
+            "entries": [],
+            "photos": [],
+            "preferences": self._prefs(conn, owner),
+            "deleted_sources": deleted,
+        }
+        size = len(_json(shell).encode("utf-8"))
+        entry_count, entry_bytes = conn.execute(
+            "SELECT count(*), coalesce(sum(length(CAST(body AS BLOB))), 0) "
+            "FROM journal_entries WHERE owner=?",
+            (owner,),
+        ).fetchone()
+        size += entry_bytes + max(0, entry_count - 1)
+        photo_count, photo_body_bytes, photo_b64_bytes = conn.execute(
+            "SELECT count(*), coalesce(sum(length(CAST(body AS BLOB))), 0), "
+            "coalesce(sum(((length(image) + 2) / 3) * 4), 0) "
+            "FROM journal_photos WHERE owner=?",
+            (owner,),
+        ).fetchone()
+        # Inserting ,"data":"<b64>" into each non-empty photo JSON object adds 10 bytes + b64 length.
+        size += photo_body_bytes + photo_b64_bytes + (10 * photo_count) + max(0, photo_count - 1)
+        return size
+
     def _journal_size(self, conn, owner):
-        if len(_json(self._journal_payload(conn, owner)).encode()) > MAX_JOURNAL_BACKUP:
+        if self._journal_byte_size(conn, owner) > MAX_JOURNAL_BACKUP:
             raise ValueError("记录与照片备份超过 16 MiB，请先备份并整理；原数据保留")
 
     def export_journal(self, token):
         with self._connection() as conn:
             owner = self._owner(conn, token)
-            conn.execute("BEGIN")
+            if not conn.in_transaction:
+                conn.execute("BEGIN")
             return _json(self._journal_payload(conn, owner))
 
     def import_journal(self, token, raw, *, preview=False):
@@ -438,7 +489,11 @@ class JournalStore(TripStore):
         digest = hashlib.sha256(_json(data).encode()).hexdigest()
         with self._connection() as conn:
             owner = self._owner(conn, token)
-            conn.execute("BEGIN" if preview else "BEGIN IMMEDIATE")
+            if preview:
+                if not conn.in_transaction:
+                    conn.execute("BEGIN")
+            else:
+                self._begin(conn)
             if preview:
                 return {"entries": entries, "photos": [meta for meta, _ in photos], "digest": digest,
                         "already_imported": bool(conn.execute("SELECT 1 FROM journal_imports WHERE owner=? AND digest=?", (owner, digest)).fetchone())}

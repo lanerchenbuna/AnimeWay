@@ -26,6 +26,7 @@ def init_session_state() -> None:
         "is_rec_result": False,
         "last_rec_query": "",
         "locale": DEFAULT_LOCALE,
+        "aw_theme": "明亮",
     }
     for key, value in defaults.items():
         if key not in st.session_state:

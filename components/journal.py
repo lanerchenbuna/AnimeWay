@@ -153,7 +153,7 @@ def _photos_and_text(store, token, catalog, api_key):
                     st.session_state.pop("awj_ai_short_preview", None)
                     st.rerun()
     photos = store.photos(token, entry_id)
-    scenes = {"": "暂不配对具体场景", **{s["id"]: s["title"] for s in catalog["scenes"] if s["location_id"] == entry["location_id"]}}
+    scenes = {"": "暂不配对具体场景", **{s["id"]: s["title"] for s in catalog["scenes"] if s["location_id"] == entry["location_id"] and not s.get("upstream_removed")}}
     with st.expander("上传／替换个人照片"):
         st.caption("移除 EXIF/GPS；不自动识别机位或验真。每张原图 ≤8 MiB／2000 万像素，保存压缩 JPEG，每身份最多 50 张。原作图不会进入公开合成图。")
         with st.form("awj_photo_form", clear_on_submit=True):
@@ -197,8 +197,8 @@ def _photos_and_text(store, token, catalog, api_key):
                     sharing = st.checkbox("允许以后明确选择分享", value=photo["scope"]=="share_allowed")
                     submitted = st.form_submit_button("更新范围并撤下旧分享")
                 if submitted:
-                    def update_scope():
-                        store.photo_scope(token, photo["id"], rights, "share_allowed" if sharing else "private")
+                    def update_scope(pid=photo["id"], next_rights=rights, allow_share=sharing):
+                        store.photo_scope(token, pid, next_rights, "share_allowed" if allow_share else "private")
                         return True
                     if _attempt(update_scope):
                         st.rerun()
@@ -267,13 +267,20 @@ def render_public_share(store, token, catalog, share_id):
         st.warning("此分享不存在或已撤下")
         return
     st.text(public["title"])
+    retrospective = public.get("kind") == "travelogue"
+    if retrospective:
+        st.caption("用户已确认到访的巡礼回顾；不自动附带原旅行日期或私人感想，标题由分享者核对。")
     st.text(public["text"])
     st.caption(public["warning"])
     places = _place_names(catalog)
     for day in public["days"]:
         st.subheader(f"第 {day['day']} 天")
         for stop in day["stops"]:
-            st.write(f"{places.get(stop['location_id'], stop['name'])} · {'核心' if stop['required'] else '可选'} · 停留建议 {stop['stay_min']} 分钟")
+            if retrospective:
+                stay = "实际停留未知" if stop["stay_min"] is None else f"用户记录的实际停留 {stop['stay_min']} 分钟"
+                st.write(f"{places.get(stop['location_id'], stop['name'])} · 确认到访 · {stay}")
+            else:
+                st.write(f"{places.get(stop['location_id'], stop['name'])} · {'核心' if stop['required'] else '可选'} · 停留建议 {stop['stay_min']} 分钟")
     for data in public["photos"]:
         photo_inline(data, label="分享者明确公开的本人照片")
     from core.place_links import places as current_places
@@ -335,7 +342,7 @@ def render_contributions(store, token, catalog):
                     evidence = st.text_input("更新证据链接", value=item["body"]["evidence_url"])
                     submitted = st.form_submit_button("补充后重新提交")
                 if submitted:
-                    _attempt(lambda i=item: c.supplement(store, token, i["id"], description, evidence))
+                    _attempt(lambda i=item, desc=description, ev=evidence: c.supplement(store, token, i["id"], desc, ev))
                     st.rerun()
 
 

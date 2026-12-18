@@ -7,6 +7,7 @@ separate states. Loading a record does not promote any of those states.
 from __future__ import annotations
 
 from copy import deepcopy
+from functools import lru_cache
 import json
 from pathlib import Path
 import re
@@ -18,13 +19,10 @@ PILOT_PATH = Path(__file__).resolve().parents[1] / "knowledge_base" / "pilot" / 
 CONTENT_LEVELS = {"basic", "selection", "route"}
 
 
-def load_pilot() -> dict[str, Any]:
-    """Read the checked-in snapshot, returning a fresh, user-editable copy.
-
-    Do not cache this across content withdrawals or expose mutable global data.
-    Malformed or newer schemas fail explicitly instead of silently losing data.
-    """
-    with PILOT_PATH.open(encoding="utf-8") as handle:
+@lru_cache(maxsize=4)
+def _read_validated_pilot(path_str: str, mtime_ns: int, size: int) -> dict[str, Any]:
+    del mtime_ns, size
+    with Path(path_str).open(encoding="utf-8") as handle:
         data: dict[str, Any] = json.load(handle)
     if data.get("schema_version") != 1:
         raise ValueError("Unsupported pilot content schema; preserve the existing snapshot.")
@@ -32,6 +30,16 @@ def load_pilot() -> dict[str, Any]:
         if not isinstance(data.get(key), list):
             raise ValueError(f"Missing pilot content collection: {key}")
     return data
+
+
+def load_pilot() -> dict[str, Any]:
+    """Read the checked-in snapshot, returning a fresh, user-editable copy.
+
+    Cached by path, mtime and byte size so disk changes take effect immediately
+    while callers always receive an isolated deep copy.
+    """
+    stat = PILOT_PATH.stat()
+    return deepcopy(_read_validated_pilot(str(PILOT_PATH), stat.st_mtime_ns, stat.st_size))
 
 
 def _get(collection: str, item_id: str) -> dict[str, Any] | None:
@@ -52,6 +60,74 @@ def get_route(route_id: str) -> dict[str, Any] | None:
 
 def _norm(value: Any) -> str:
     return re.sub(r"[\W_]+", "", unicodedata.normalize("NFKC", str(value)).casefold())
+
+
+def belongs_to_destination(
+    location: dict[str, Any],
+    destination_id: str,
+    destinations: dict[str, dict[str, Any]],
+) -> bool:
+    current = location.get("destination_id")
+    visited: set[str] = set()
+    while isinstance(current, str) and current and current not in visited:
+        if current == destination_id:
+            return True
+        visited.add(current)
+        current = destinations.get(current, {}).get("parent_id")
+    return False
+
+
+def filter_locations(
+    catalog: dict[str, Any],
+    query: str = "",
+    destination_id: str = "",
+) -> list[dict[str, Any]]:
+    """One result set feeds map, selector and list (including destination ancestry)."""
+    term = _norm(query)
+    destinations = {str(item["id"]): item for item in catalog.get("destinations", [])}
+    works = {str(item["id"]): item for item in catalog.get("anime", [])}
+    if destination_id and destination_id not in destinations:
+        return []
+
+    def names(item: dict[str, Any]) -> list[Any]:
+        return [item.get(key, "") for key in ("name", "cn", "jp", "en")] + list(
+            item.get("aliases", [])
+        )
+
+    matching_destinations = {
+        item_id
+        for item_id, value in destinations.items()
+        if term and term in {_norm(name) for name in names(value)}
+    }
+    matching_works = {
+        item_id
+        for item_id, value in works.items()
+        if term and term in {_norm(name) for name in names(value)}
+    }
+    result: list[dict[str, Any]] = []
+    for location in catalog.get("locations", []):
+        if location.get("withdrawn"):
+            continue
+        if destination_id and not belongs_to_destination(location, destination_id, destinations):
+            continue
+        if not term:
+            result.append(location)
+            continue
+        if matching_destinations:
+            matches = any(
+                belongs_to_destination(location, item_id, destinations)
+                for item_id in matching_destinations
+            )
+        elif matching_works:
+            matches = bool(matching_works.intersection(map(str, location.get("anime_ids", []))))
+        else:
+            fields = names(location)
+            for item_id in location.get("anime_ids", []):
+                fields.extend(names(works.get(str(item_id), {})))
+            matches = any(term in _norm(field) for field in fields)
+        if matches:
+            result.append(location)
+    return result
 
 
 def search_pilot(

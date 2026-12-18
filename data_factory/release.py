@@ -6,7 +6,7 @@ from pathlib import Path
 from core.map_catalog import build_map_catalog
 from core.pilot import load_pilot
 from core.public_snapshot import resolve_snapshot
-from data_factory.build_kb import build_knowledge_base, load_json, ANITABI_FILE
+from data_factory.build_kb import ANITABI_FILE, build_knowledge_base, load_json, pilot_seed_records
 from data_factory.map_reconcile import reconcile_catalog
 from data_factory.snapshot import publish_snapshot, rollback_snapshot
 from data_factory.sync import digest_json
@@ -23,9 +23,16 @@ def _previous(root):
 
 
 def publish_offline(root=DEFAULT_ROOT, *, payload=None, raw=None, editorial=None):
-    """Bootstrap from the saved source snapshot; never claims a content refresh."""
+    """Bootstrap from the saved source snapshot (or curated pilot seed when raw crawls are externalized); never claims a content refresh."""
     previous = _previous(root)
-    raw = (previous['raw'] if previous else load_json(ANITABI_FILE, [])) if raw is None else raw
+    curated = load_pilot() if editorial is None else editorial
+    if raw is None:
+        if previous:
+            raw = previous['raw']
+        elif Path(ANITABI_FILE).exists():
+            raw = load_json(ANITABI_FILE, [])
+        else:
+            _, raw = pilot_seed_records(curated)
     payload = build_knowledge_base(write=False, raw_spots=raw) if payload is None else payload
     if previous and digest_json(previous['raw']) != digest_json(raw):
         raise ValueError('Offline rebuild cannot bypass review of changed source data; use a refresh bundle')
@@ -33,7 +40,7 @@ def publish_offline(root=DEFAULT_ROOT, *, payload=None, raw=None, editorial=None
     if previous:
         payload['stats']['source_metadata']['anitabi'].pop('checksum_sha256', None)
         payload['stats']['source_metadata']['anitabi']['path'] = 'raw.json'
-    catalog = build_map_catalog(payload, load_pilot() if editorial is None else editorial)
+    catalog = build_map_catalog(payload, curated)
     catalog = reconcile_catalog(catalog, previous['catalog'] if previous else None)
     report = {'schema_version': 1, 'mode': 'offline_rebuild', 'publishable': True, 'failures': [],
               'raw_checksum': digest_json(raw), 'content_refreshed': False}

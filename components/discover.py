@@ -1,5 +1,4 @@
 import streamlit as st
-import re
 
 from components.i18n import current_locale, tr
 from components.state import (
@@ -59,23 +58,8 @@ def _handle_prompt(prompt: str, agent, dashscope_key: str, catalog=None, *, amap
         for message in st.session_state["messages"]
     ]
     append_message("user", prompt)
-    if re.search(r"路书|规划.{0,8}(行程|路线)|安排.{0,8}(行程|巡礼)|巡礼.{0,8}(路线|行程)|生成.{0,8}(路线|行程)|行程规划", prompt):
-        if not dashscope_key:
-            result = {"mode": "answer", "response": "生成智能路书需要 DashScope / Qwen API Key。请在左侧 DashScope Key 中填写后，再告诉我作品、日期和旅行节奏。"}
-        elif not token or not store or not catalog:
-            result = {"mode": "answer", "response": "本地身份或地点资料尚未就绪，请刷新页面后重试。"}
-        else:
-            try:
-                from core.pilgrimage_agent import generate_routebook
-                with st.spinner("Qwen 正在筛选地点，系统正在统一评估交通与时间…"):
-                    preview = generate_routebook(prompt, store=store, token=token, catalog=catalog,
-                                                 qwen_key=dashscope_key)
-                result = {"mode": "routebook", "response": "我已经根据作品资料生成一份可核查的巡礼路书草案。你可以先查看地点、场景图和交通段，再保存为个人 Trip。",
-                          "trip_preview": preview}
-            except (ValueError, OSError) as exc:
-                result = {"mode": "answer", "response": f"这次没有生成可用路书：{exc}\n\n你可以补充作品名、东京出发日期或缩短天数后重试。"}
-    else:
-        result = agent.run(prompt, api_key=dashscope_key, history=history)
+    result = agent.run(prompt, api_key=dashscope_key, history=history,
+                       store=store, token=token, catalog=catalog)
     query = result.get("query", prompt)
     mode = result.get("mode", "answer")
 
@@ -121,6 +105,7 @@ def _compact_result(result: dict, user_query: str) -> dict:
         "recommendations": result.get("recommendations", []),
         "thought": result.get("thought", ""),
         "requires_api_key": bool(result.get("requires_api_key")),
+        "error": result.get("error"),
         "trip_preview": result.get("trip_preview"),
         "locale": current_locale(),
     }
@@ -263,8 +248,13 @@ def _render_candidates(retriever, catalog=None) -> None:
 
 def _render_search_results(amap_key: str, catalog=None) -> None:
     if catalog is not None:
-        st.session_state["search_results"] = [p for p in normalize_legacy_points(st.session_state.get("search_results", []), catalog)
-            if not p.get("withdrawn") and (p.get("access") or {}).get("status") not in {"closed", "prohibited"}]
+        from core.place_links import blocked
+
+        st.session_state["search_results"] = [
+            p
+            for p in normalize_legacy_points(st.session_state.get("search_results", []), catalog)
+            if not blocked(p)
+        ]
     if not st.session_state["search_results"]:
         return
 

@@ -1,7 +1,7 @@
 """Interface copy for the small, source-backed pilgrimage handbook flow."""
 from __future__ import annotations
 
-from components.i18n import current_locale
+from components.i18n import register_tuple_catalog, translate_tuple
 
 # Keep identifiers, saved content and navigation independent of translated labels.
 _COPY = {
@@ -135,8 +135,8 @@ _COPY = {
 }
 
 
+register_tuple_catalog("pilgrimage", _COPY)
+
+
 def ptext(key: str, *, locale: str | None = None, **params: object) -> str:
-    selected = locale or current_locale()
-    index = {"zh_CN": 0, "en_US": 1, "ja_JP": 2}.get(selected, 0)
-    template = _COPY.get(key, (key, key, key))[index]
-    return template.format(**params)
+    return translate_tuple("pilgrimage", key, locale=locale, **params)

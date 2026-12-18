@@ -89,10 +89,10 @@ hr { border-color: var(--border-primary); }
 .planner-hero__copy > p { max-width: 680px; margin: 0; color: var(--text-secondary); }
 .planner-hero__action { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s16); margin-top: var(--s24); }
 .planner-hero__action > span { color: var(--text-secondary); }
-.primary-link { display: inline-flex; align-items: center; justify-content: center; gap: var(--s24); padding: var(--s8) var(--s12); min-height: 44px; border: 1px solid var(--action-primary); border-radius: var(--r8); color: var(--text-inverted); background: var(--action-primary); text-decoration: none; transition: transform 500ms var(--aw-curve); }
+.primary-link { display: inline-flex; align-items: center; justify-content: center; gap: var(--s24); padding: var(--s8) var(--s12); min-height: 44px; border: 1px solid var(--action-primary); border-radius: var(--r8); color: var(--text-inverted); background: var(--action-primary); text-decoration: none; transition: transform 500ms var(--aw-curve), background-color 250ms var(--aw-curve), border-color 250ms var(--aw-curve), color 250ms var(--aw-curve); }
 .primary-link:hover { color: var(--text-inverted); background: var(--action-hover); text-decoration: none; transform: translateY(-2px); }
 .primary-link:active { transform: scale(.98); background: var(--action-pressed); }
-.hero-facts { display: flex; gap: var(--s32); margin-top: var(--s32); }
+.hero-facts { display: flex; flex-wrap: wrap; gap: var(--s32); margin-top: var(--s32); }
 .hero-facts > div { display: flex; gap: var(--s4); flex-direction: column; }
 .hero-facts strong { color: var(--text-primary); font-variant-numeric: tabular-nums; }
 .hero-facts span { color: var(--text-secondary); }
@@ -114,14 +114,14 @@ hr { border-color: var(--border-primary); }
 .bag-item small { display: block; color: var(--text-secondary); font-size: 12px; line-height: 16px; }
 /* Controls retain native Streamlit behavior with a shared visual language. */
 div.stButton > button, div.stFormSubmitButton > button, [data-testid="stLinkButton"] a, [data-testid="stDownloadButton"] button {
-    min-height: 44px; padding: var(--s8) var(--s12); border: 1px solid var(--border-control); border-radius: var(--r8); background: var(--surface-secondary); color: var(--text-primary); box-shadow: none; transition: transform 500ms var(--aw-curve);
+    min-height: 44px; padding: var(--s8) var(--s12); border: 1px solid var(--border-control); border-radius: var(--r8); background: var(--surface-secondary); color: var(--text-primary); box-shadow: none; transition: transform 500ms var(--aw-curve), background-color 250ms var(--aw-curve), border-color 250ms var(--aw-curve), color 250ms var(--aw-curve);
 }
 div.stButton > button p, div.stFormSubmitButton > button p, [data-testid="stLinkButton"] a p, [data-testid="stDownloadButton"] button p { font-size: 14px; line-height: 20px; font-weight: 600; color: inherit; }
 div.stButton > button:hover, div.stFormSubmitButton > button:hover, [data-testid="stLinkButton"] a:hover, [data-testid="stDownloadButton"] button:hover { color: var(--text-action); border-color: var(--text-action); background: var(--surface-selected); transform: translateY(-2px); }
 div.stButton > button:active, div.stFormSubmitButton > button:active, [data-testid="stLinkButton"] a:active { transform: scale(.98); }
 button[kind="primary"], button[data-testid="stBaseButton-primary"], button[data-testid="stBaseButton-primaryFormSubmit"] { color: var(--text-inverted) !important; background: var(--action-primary) !important; border-color: var(--action-primary) !important; }
-button[kind="primary"]:hover, button[data-testid="stBaseButton-primary"]:hover { background: var(--action-hover) !important; }
-body:has(.aw-theme-dark) .primary-link, body:has(.aw-theme-dark) button[kind="primary"], body:has(.aw-theme-dark) .app-brand__symbol { color: #181818 !important; }
+button[kind="primary"]:hover, button[data-testid="stBaseButton-primary"]:hover, button[data-testid="stBaseButton-primaryFormSubmit"]:hover { background: var(--action-hover) !important; }
+body:has(.aw-theme-dark) .primary-link, body:has(.aw-theme-dark) button[kind="primary"], body:has(.aw-theme-dark) button[data-testid="stBaseButton-primary"], body:has(.aw-theme-dark) button[data-testid="stBaseButton-primaryFormSubmit"], body:has(.aw-theme-dark) .app-brand__symbol { color: #181818 !important; }
 button:disabled, button:disabled:hover { opacity: .5; transform: none !important; cursor: not-allowed; }
 button:focus-visible, input:focus-visible, textarea:focus-visible, [role="tab"]:focus-visible, [role="radio"]:focus-visible, summary:focus-visible, a:focus-visible, [tabindex="-1"]:focus-visible { outline: 2px solid var(--focus) !important; outline-offset: var(--s4); }
 [data-baseweb="input"], [data-baseweb="textarea"], [data-baseweb="select"] > div { background: var(--surface-secondary) !important; color: var(--text-primary) !important; border: 1px solid var(--border-control) !important; border-radius: var(--r8) !important; }
@@ -183,8 +183,9 @@ input::placeholder, textarea::placeholder { color: var(--text-secondary) !import
 /* Legacy discovery cards use the same surfaces and type hierarchy. */
 .spot-card { margin: var(--s24) 0 var(--s8); overflow: hidden; border: 1px solid var(--border-primary); border-radius: var(--r16); background: var(--surface-secondary); }
 .spot-card__media { position: relative; min-height: 160px; overflow: hidden; background: var(--surface-subtle); }
-.spot-card__preview { min-height: 240px; background-position: center; background-size: cover; }
-.spot-card__preview span { display: inline-block; margin: var(--s12); padding: var(--s8); border-radius: var(--r4); background: #181818; color: white; font-size: 12px; line-height: 16px; }
+.spot-card__preview { position: relative; min-height: 240px; }
+.spot-card__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.spot-card__preview span { position: relative; z-index: 1; display: inline-block; margin: var(--s12); padding: var(--s8); border-radius: var(--r4); background: #181818; color: white; font-size: 12px; line-height: 16px; }
 .spot-card__index { position: absolute; right: var(--s16); bottom: var(--s16); padding: var(--s4) var(--s8); border-radius: var(--r4); background: var(--surface-secondary); color: var(--text-action); font-size: 12px; line-height: 16px; }
 .spot-card__fallback { display: grid; min-height: 160px; place-items: center; color: var(--text-secondary); font-size: 12px; line-height: 16px; }
 .spot-card__body { padding: var(--s24); }
@@ -193,7 +194,9 @@ input::placeholder, textarea::placeholder { color: var(--text-secondary) !import
 .location-badge, .anime-tag { display: inline-flex; padding: var(--s4) var(--s8); border-radius: var(--r4); background: var(--surface-selected); color: var(--text-action); font-size: 12px; line-height: 16px; }
 .spot-card__tags { display: flex; flex-wrap: wrap; gap: var(--s8); margin-top: var(--s12); }
 .spot-card__description { color: var(--text-secondary); margin-top: var(--s16); font-size: 14px; line-height: 20px; }
-.nav-btn { display: inline-flex; align-items: center; min-height: 44px; margin-top: var(--s16); padding: var(--s8) var(--s12); border: 1px solid var(--border-control); border-radius: var(--r8); color: var(--text-action); text-decoration: none; font-size: 14px; line-height: 20px; font-weight: 600; }
+.nav-btn { display: inline-flex; align-items: center; gap: var(--s8); min-height: 44px; margin-top: var(--s16); padding: var(--s8) var(--s12); border: 1px solid var(--border-control); border-radius: var(--r8); color: var(--text-action); background: var(--surface-secondary); text-decoration: none; font-size: 14px; line-height: 20px; font-weight: 600; transition: transform 500ms var(--aw-curve), background-color 250ms var(--aw-curve), border-color 250ms var(--aw-curve); }
+.nav-btn:hover { background: var(--surface-selected); border-color: var(--text-action); text-decoration: none; transform: translateY(-2px); }
+.nav-btn:active { transform: scale(.98); }
 .agent-box { display: flex; align-items: center; gap: var(--s16); padding: var(--s24); border: 1px solid var(--border-primary); border-radius: var(--r12); background: var(--surface-secondary); }
 .agent-box__label { color: var(--text-action); font-size: 12px; line-height: 16px; }
 .agent-box__message { color: var(--text-secondary); font-size: 14px; line-height: 20px; }
@@ -226,8 +229,8 @@ input::placeholder, textarea::placeholder { color: var(--text-secondary) !import
     .hero-facts { justify-content: space-between; gap: var(--s12); }
     .hero-facts .caption-2 { font-size: 12px; line-height: 16px; }
     .planner-hero__visual figcaption { bottom: var(--s16); left: var(--s16); right: var(--s16); }
-    .stTabs [role="tablist"] { width: 100%; gap: 0; }
-    .stTabs [role="tab"] { flex: 1; padding: var(--s8); white-space: nowrap; }
+    .stTabs [role="tablist"] { width: 100%; gap: var(--s4); overflow-x: auto; }
+    .stTabs [role="tab"] { flex: 1 0 auto; padding: var(--s8) var(--s12); white-space: nowrap; }
     .agent-steps { gap: var(--s12); justify-content: space-between; }
     .agent-steps > div { flex-direction: column; align-items: flex-start; gap: var(--s4); font-size: 12px; line-height: 16px; }
     .empty-state { padding: var(--s32) var(--s16); }
@@ -246,7 +249,6 @@ input::placeholder, textarea::placeholder { color: var(--text-secondary) !import
 .stApp .app-brand { color: var(--text-primary) !important; text-decoration: none !important; }
 .stApp .primary-link, .stApp .primary-link:hover { color: var(--text-inverted) !important; text-decoration: none !important; }
 body:has(.aw-theme-dark) .stApp .primary-link { color: #181818 !important; }
-.stApp .stTabs [role="tablist"] { border-bottom: 1px solid var(--border-primary); }
 .stApp .stTabs [role="tab"] [data-testid="stMarkdownContainer"] { color: inherit; }
 [data-testid="stTextInputRootElement"], [data-testid="stNumberInputContainer"],
 [data-testid="stSelectbox"] [role="group"], [data-testid="stTextArea"] textarea {

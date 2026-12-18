@@ -75,6 +75,24 @@ def clock(value: int | None) -> str:
     return ("次日 " if value >= 1440 else "") + f"{value // 60 % 24:02d}:{value % 60:02d}"
 
 
+def default_event_time(day_date: str, *, now: datetime | None = None) -> str:
+    """Only today's selected date may default to the actual local clock."""
+    now = now or datetime.now(TOKYO)
+    if now.tzinfo is None:
+        raise ValueError("现场时间需要明确时区")
+    local = now.astimezone(TOKYO)
+    return local.strftime("%H:%M") if day_date == local.date().isoformat() else ""
+
+
+def validate_event_time(day: dict, at_min: int, *, latest_min: int = 0) -> int:
+    _int(at_min, 0, 1439)
+    if at_min < day["start_min"]:
+        raise ValueError("现场时间不能早于所选日期的计划开始时间；请核对时间或先调整计划")
+    if at_min < latest_min:
+        raise ValueError("当天事件时间不能倒退")
+    return at_min
+
+
 def validate_anchor(raw: dict) -> dict:
     _keys(raw, {"name", "location_id", "lat", "lon", "confirmed"})
     result = {"name": _text(raw.get("name", "住宿／起终点待确认")), "location_id": _text(raw.get("location_id", "")),
@@ -240,29 +258,49 @@ def _issue(code, message, *, severity="review", day="", location_id=""):
     return {"code": code, "message": message, "severity": severity, "date": day, "location_id": location_id}
 
 
-def _evaluate_day(day, req, catalog, events):
+def _evaluate_day(day, req, catalog, events, journey=None):
     places = {p["id"]: p for p in catalog["locations"]}
     issues, rows = [], []
     day_events = [e for e in events if e["date"] == day["date"]]
     terminal = {e["location_id"]: e for e in day_events if e["kind"] in {"visit", "skip", "closed"}}
     ended = any(e["kind"] == "end_day" for e in day_events) or any(e["kind"] == "end_trip" for e in events)
     start, end = resolve_anchor(day["start"], catalog), resolve_anchor(day["end"], catalog)
-    for label, anchor in (("起点", start), ("终点", end)):
+    actual = (journey or {}).get("origin")
+    actual = actual if actual and actual["date"] == day["date"] else None
+    for label, anchor in (("起点", actual or start), ("终点", end)):
         if not anchor:
             issues.append(_issue("anchor_unknown", f"{label}未确认，不能声称从住宿出发或按时回到终点", day=day["date"]))
     elapsed, provisional, cursor = day["start_min"], False, start
     moving, waiting, staying, walking, meals, breaks, buffer = 0, 0, 0, 0, 0, 0, day["buffer_min"]
+    travel, split_unknown = 0, False
     unknown_move, unknown_walk, districts, continuous_walk = False, False, set(), 0
     legs, known_fare, unknown_fare = [], 0, False
 
+    def duration(leg):
+        if leg.get("usable") and leg.get("travel_min") is not None:
+            return leg["travel_min"]
+        return None if leg["move_min"] is None or leg["wait_min"] is None else leg["move_min"] + leg["wait_min"]
+
+    def route(origin, destination, mode, **kwargs):
+        leg = connection(origin, destination, mode, catalog, day_date=day["date"], **kwargs)
+        if not journey:
+            return leg
+        from core.journey import evidenced_leg
+        return evidenced_leg(leg, journey)
+
     def include_leg(leg):
-        nonlocal moving, waiting, walking, unknown_move, unknown_walk, known_fare, unknown_fare
+        nonlocal moving, waiting, walking, unknown_move, unknown_walk, known_fare, unknown_fare, travel, split_unknown
         legs.append(leg)
-        if leg["move_min"] is None or leg["wait_min"] is None:
+        total = duration(leg)
+        if total is None:
             unknown_move = True
         else:
-            moving += leg["move_min"]
-            waiting += leg["wait_min"]
+            travel += total
+            if leg["move_min"] is None or leg["wait_min"] is None:
+                split_unknown = True
+            else:
+                moving += leg["move_min"]
+                waiting += leg["wait_min"]
         if leg["walk_m"] is None:
             unknown_walk = True
         else:
@@ -275,9 +313,11 @@ def _evaluate_day(day, req, catalog, events):
     fixed_budget = sum(s["stay_min"] for s in pending) + day["meal_min"] + day["break_min"] + buffer
     if day_events:
         elapsed = max(day["start_min"], max(e["at_min"] for e in day_events))
+    if actual:
+        elapsed = max(elapsed, actual["at_min"])
     if fixed_budget > day["end_min"] - elapsed and not ended:
         issues.append(_issue("fixed_time_conflict", "剩余停留、用餐、休息与余量已超过截止时间，即使不计交通也无法满足；请删可选站或增加时间", severity="conflict", day=day["date"]))
-    for index, stop in enumerate(day["stops"]):
+    for _index, stop in enumerate(day["stops"]):
         point = places.get(stop["location_id"])
         outcome = terminal.get(stop["location_id"])
         if outcome:
@@ -302,13 +342,15 @@ def _evaluate_day(day, req, catalog, events):
                         issues.append(_issue("closed_weekday", "可信开放资料显示当天休息，无法安排入内；可改日期或另核公共区域外观", severity="conflict", day=day["date"], location_id=point["id"]))
                 else:
                     issues.append(_issue("entry_unverified", "试点尚无已核验的入店开放时间／周休日数据，不能保证入内；可改为公共区域外观或核查后调整", day=day["date"], location_id=point["id"]))
+        if actual and stop is pending[0]:
+            cursor = actual
         leg_mode = stop.get("leg_mode") or req["mode"]
-        leg = connection(cursor, point, leg_mode, catalog, day_date=day["date"],
+        leg = route(cursor, point, leg_mode,
                          departure_min=None if unknown_move else elapsed,
                          overridden=bool(stop.get("leg_mode")))
         include_leg(leg)
-        if leg["move_min"] is not None and leg["wait_min"] is not None:
-            elapsed += leg["move_min"] + (leg["wait_min"] or 0)
+        if duration(leg) is not None:
+            elapsed += duration(leg)
         provisional = provisional or not leg["exact"] or unknown_move
         continuous_walk += leg["walk_m"] or 0
         appointment = stop["appointment_min"]
@@ -350,13 +392,15 @@ def _evaluate_day(day, req, catalog, events):
                      "stop": stop, "meal_min": meal, "break_min": rest})
         cursor = point
     return_mode = day.get("return_mode") or req["mode"]
-    return_leg = connection(cursor, end, return_mode, catalog, day_date=day["date"],
+    if actual and not pending:
+        cursor = actual
+    return_leg = route(cursor, end, return_mode,
                             departure_min=None if unknown_move else elapsed,
                             overridden=bool(day.get("return_mode")))
     if not ended:
         include_leg(return_leg)
-        if return_leg["move_min"] is not None and return_leg["wait_min"] is not None:
-            elapsed += return_leg["move_min"] + (return_leg["wait_min"] or 0)
+        if duration(return_leg) is not None:
+            elapsed += duration(return_leg)
         elapsed += buffer
         # Empty days still reserve explicitly requested time blocks.
         if not pending:
@@ -368,12 +412,20 @@ def _evaluate_day(day, req, catalog, events):
             issues.append(_issue("estimated_overrun", f"草案预计超过截止时间 {elapsed - day['end_min']} 分钟；请删可选站、增加时间或改变交通", day=day["date"]))
         if walking > req["max_walk_m"]:
             issues.append(_issue("walking_budget", "步行估算超过每日体力预算，请缩短路线或主动更改交通方式", day=day["date"]))
+        if unknown_walk:
+            issues.append(_issue("walking_unknown", "完整步行距离未知（可能缺站内步行），不能确认满足体力预算", day=day["date"]))
+        if split_unknown:
+            issues.append(_issue("transport_breakdown_unknown", "提供方只给出交通总时长，移动与候车／换乘尚未拆分", day=day["date"]))
+        if unknown_fare:
+            issues.append(_issue("transport_fare_unknown", "完整交通费用未知；参考运价不等于实际总费用", day=day["date"]))
         if req["pace"] == "relaxed" and (len(districts) > 1 or day["buffer_min"] < 30 or day["break_min"] < 20):
             issues.append(_issue("pace_mismatch", "轻松偏好建议一天一个片区、至少 20 分钟休息和 30 分钟余量；当前条件偏紧", day=day["date"]))
-    unknown_legs = sum(leg["move_min"] is None or leg["wait_min"] is None for leg in legs)
+    unknown_legs = sum(duration(leg) is None for leg in legs)
     return {"date": day["date"], "rows": rows, "return_leg": return_leg, "legs": legs, "issues": issues,
-            "finish_min": None if unknown_move or ended else elapsed, "totals": {"moving_min": None if unknown_move else moving,
-            "waiting_min": None if unknown_move else waiting, "known_moving_min": moving,
+            "actual_origin_used": bool(actual),
+            "finish_min": None if unknown_move or ended else elapsed, "totals": {"moving_min": None if unknown_move or split_unknown else moving,
+            "waiting_min": None if unknown_move or split_unknown else waiting, "known_travel_min": travel,
+            "travel_min": None if unknown_move else travel, "known_moving_min": moving,
             "known_waiting_min": waiting, "unknown_legs": unknown_legs,
             "stay_min": staying, "meal_min": meals, "break_min": breaks,
             "buffer_min": buffer, "walk_m": walking, "walk_complete": not unknown_walk,
@@ -382,18 +434,30 @@ def _evaluate_day(day, req, catalog, events):
             "ended": ended, "next_id": pending[0]["location_id"] if pending and not ended else None}
 
 
-def evaluate(plan: dict, catalog: dict, events=None, previous=None) -> dict:
+def evaluate(plan: dict, catalog: dict, events=None, previous=None, *, journey=None) -> dict:
     plan = validate_plan(plan)
     events = events or []
     req = plan["requirements"]
     previous = {day["date"]: day for day in (previous or {}).get("days", [])}
     evaluated = []
+    catalog_digest = hashlib.sha256(json.dumps(catalog, sort_keys=True).encode()).hexdigest()
+    today_iso = datetime.now(TOKYO).date().isoformat()
+    req_sig = {k: v for k, v in req.items() if k != "title"}
     # Source changes invalidate checks; no third-party routes are cached here.
     for day in plan["days"]:
-        signature = hashlib.sha256(json.dumps([POLICY_VERSION, day, {k: v for k, v in req.items() if k != "title"}, catalog,
-                                              [e for e in events if e["date"] == day["date"] or e["kind"] == "end_trip"], datetime.now(TOKYO).date().isoformat()], sort_keys=True).encode()).hexdigest()
+        day_events = [e for e in events if e["date"] == day["date"] or e["kind"] == "end_trip"]
+        signature = hashlib.sha256(
+            json.dumps(
+                [POLICY_VERSION, day, req_sig, catalog_digest, day_events, journey, today_iso],
+                sort_keys=True,
+            ).encode()
+        ).hexdigest()
         prior = previous.get(day["date"])
-        evaluated.append(prior if prior and prior.get("signature") == signature else {**_evaluate_day(day, req, catalog, events), "signature": signature})
+        evaluated.append(
+            prior
+            if prior and prior.get("signature") == signature and not journey
+            else {**_evaluate_day(day, req, catalog, events, journey), "signature": signature}
+        )
     issues = [issue for day in evaluated for issue in day["issues"]]
     selected = {s["location_id"] for day in plan["days"] for s in day["stops"]}
     for item in set(req["must_ids"]) - selected:
@@ -562,9 +626,7 @@ def _validate_archive(raw: dict) -> dict:
             handled.add(event["location_id"])
         elif event["location_id"] != "":
             raise ValueError("此事件不应引用地点")
-        at_min = _int(event["at_min"], day["start_min"], 1439)
-        if at_min < latest.get(event["date"], 0):
-            raise ValueError("当天事件时间不能倒退")
+        at_min = validate_event_time(day, event["at_min"], latest_min=latest.get(event["date"], 0))
         latest[event["date"]] = at_min
         stamp = datetime.fromisoformat(_text(event["recorded_at"], 80))
         if stamp.tzinfo is None:

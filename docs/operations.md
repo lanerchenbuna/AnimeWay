@@ -12,11 +12,18 @@ uv sync --frozen
 uv run streamlit run app.py --server.address 127.0.0.1 --server.port 8501 --server.headless true --server.maxUploadSize 16 --browser.gatherUsageStats false
 ```
 
+也可用仓库根目录的 `Dockerfile` 构建非 root 容器镜像（镜像内默认构建离线快照至 `/app/knowledge_base/releases`，私人库挂载至 `/data`）：
+
+```bash
+docker build -t animeway:pilot .
+docker run --rm -p 8501:8501 -v /absolute/path/to/animeway-data:/data animeway:pilot
+```
+
 数据目录必须可写并在服务重启、容器重建后保留。公开服务需要部署方配置可达地址、TLS 和 Streamlit WebSocket 转发；设置 `ANIMEWAY_PUBLIC_URL` 为实际站点根 URL 后，页面才会生成绝对分享链接。不要将私人目录配置为静态资源目录。
 
 | 数据 | 默认位置／范围 |
 |---|---|
-| 私人身份、愿望、手册、Trip、未保存 Trip 草案、记录、照片、分享、额度与审核 | `ANIMEWAY_DATA_DIR/private.sqlite3`；未设置目录时使用项目 `.animeway` |
+| 私人身份、愿望、手册、Trip、草案、记录、照片、分享、额度、审核与 Agent 会话／任务／提案／收据 | `ANIMEWAY_DATA_DIR/private.sqlite3`；未设置目录时使用项目 `.animeway` |
 | SQLite WAL／共享内存 | 数据库旁的 `-wal`、`-shm` 文件，由 SQLite 管理 |
 | 历史路线缓存 | 旧版可能留下 `route_cache.sqlite3`；当前应用不再读取或写入，升级时保留作历史备份后再决定清理 |
 | 用户主动提交的旧 AI 反馈 | 显式数据目录或系统临时目录的 `animeway` 子目录，JSONL 文件 |
@@ -38,6 +45,12 @@ uv run streamlit run app.py --server.address 127.0.0.1 --server.port 8501 --serv
 
 两者均不含身份凭据、服务 Key、后台队列和公开分享权限；没有跨设备编辑同步。**未保存 Trip 草案仅在当前私人数据库中自动暂存，不包含在用户 JSON 备份中**；换浏览器或清除匿名身份前应先正式保存 Trip。导出的旅行日期、住宿信息与照片仍是用户私人内容，应由用户自行保管。
 
+Agent 会话、任务、提案与幂等收据也不在用户 JSON 备份中；同一浏览器身份、服务端完整数据库和持久目录保留时才能继续原对话。Agent 表使用独立 `agent_schema=1`，首次使用事务内创建，不重建原库或重置额度。服务器备份与恢复需包含这些表；未知 Agent schema 明确报错。
+
+第三阶段首次使用创建 `journey_contexts / journey_receipts / journey_queries`，不改变基础 `user_version=2`。实际坐标与查询缓存、现场幂等收据不进用户 JSON 备份；完整 SQLite 备份应包含它们。手机未同步命令保存在原浏览器，服务端备份无法恢复尚未提交的本地项。Trip 删除级联清除现场上下文与收据。
+
+第四阶段创建独立 `travelogue_schema=1` 和 `travelogue_drafts / travelogue_shares / travelogue_receipts`；基础 `user_version=2`、`journal_schema=1` 不变。已有 Trip／记录 JSON 不包含新游记与发布收据，游记可下载私人文本；恢复服务需包含新表的完整 SQLite 一致备份。游记最多每身份 100 份、32 KB／份、1,000 个发布收据；有效分享仍最多 20 份。正文和发布边界、来源失效及照片权利见[出行后闭环](after-trip.md)。不需额外 Key 或外部图片服务。
+
 **服务端备份需要完整数据库。** 用户 JSON 无法恢复原身份、审核覆盖变更或公开分享。升级前使用 SQLite 一致备份，或停服并确认事务完成后保存完整数据库状态；不要在运行时只复制主文件而忽略 WAL。
 
 第四阶段退出旧手册创建后，可对现有私人库执行**只读汇总审计**：
@@ -48,7 +61,13 @@ uv run python -m scripts.audit_legacy_trips --db /absolute/path/to/animeway-data
 
 命令只输出旧副本、可转换／不可转换站点、资料变化和个人 Trip 数量，不输出身份、标题、地点名称，也不迁移或修改数据。先备份，再在部署环境抽样核对旧副本转换；本地开发库为空不能代表生产库。
 
-有 SQLite 命令行工具时，可向一个全新的备份路径执行在线备份，例如：
+推荐使用内置在线热备脚本（基于 SQLite `backup()` API、自动校验 `PRAGMA integrity_check` 与外键一致性、支持按 `--keep` 裁剪旧备份）：
+
+```bash
+uv run python -m scripts.backup_private_db --db /absolute/path/to/animeway-data/private.sqlite3 --dest-dir /absolute/path/to/backups --keep 14
+```
+
+也可使用 SQLite 命令行工具向独立备份目录执行在线备份：
 
 ```bash
 sqlite3 /absolute/path/to/animeway-data/private.sqlite3 ".backup '/absolute/path/to/backups/private-before-upgrade.sqlite3'"
@@ -71,7 +90,7 @@ sqlite3 /absolute/path/to/backups/private-before-upgrade.sqlite3 'PRAGMA integri
 
 ## AI 配额与发送内容
 
-自然语言路书、个人 Trip 需求整理与局部修改共用 `core/trip_ai.py` 的配额账本，通过 `core/qwen.py` 调用 DashScope OpenAI 兼容接口，默认模型为 `qwen-turbo`。API Key 默认按北京地域兼容入口发送；地域 Key 不匹配时需用 `DASHSCOPE_COMPATIBLE_BASE_URL` 指向 Key 所属地域的完整 `/compatible-mode/v1` Base URL。仅配置 `DASHSCOPE_API_KEY` 和调用次数上限即可启用：
+自然语言路书、个人 Trip 需求整理与修改、记录建议，以及旧推荐、攻略和聊天共用 `core/ai_service.py` 的策略与既有 `trip_ai` 额度账本，通过 `core/qwen.py` 调用 DashScope OpenAI 兼容接口，默认模型为 `qwen-turbo`。AI 调用需要有效私人身份，本地作品／地点检索不调用模型，也不消耗额度。API Key 默认按北京地域兼容入口发送；地域 Key 不匹配时需用 `DASHSCOPE_COMPATIBLE_BASE_URL` 指向 Key 所属地域的完整 `/compatible-mode/v1` Base URL。仅配置 `DASHSCOPE_API_KEY` 和调用次数上限即可启用：
 
 | 环境变量 | 默认值 | 含义 |
 |---|---:|---|
@@ -88,11 +107,20 @@ sqlite3 /absolute/path/to/backups/private-before-upgrade.sqlite3 'PRAGMA integri
 - 需求整理发送用户主动输入的文本、日期上下文和有限作品信息；文本中用户自己写入的个人信息会随请求发送。
 - Trip 修改发送有限的站点、日期／时间、候选名称、已处理状态和当前指令，不发送完整历史、匿名凭据或住宿坐标。
 - 记录整理只重排程序生成的已确认短句；再次发现只选择有效候选。不发送照片或私人笔记。
+- 攻略／聊天发送当前输入、至多最近六条有效对话和有限检索摘要；用户自己输入的私人信息会随请求发送，默认不读取私人记录、照片或住宿坐标。显式 AI 意图分析最多使用最近三条对话；普通分流目前使用本地规则，不额外调用模型。
+- 连续规划发送当前指令、至多最近六条对话、所选 Trip 的必要选择与执行信息、精选作品和按需工具结果。住宿起终点、完整规划历史、私人笔记、照片和凭据不自动发送；模型仅能查询与提出提案。明确确认／取消／保存由服务端执行，不让模型授予自身写入权限。
+- 第四阶段可发送当前 Trip 的有效确认事实、实际停留、照片数量和来源场景；私人感想、足迹笔记／短文、照片字节／说明与其他 Trip 完整足迹清单不发送。模型只选排事实 ID；游记正文程序生成。无需 Key 的回顾／整理／下一次候选表单消耗工具预算，模型调用为零。
 - AI 提案经过字段、对象、锁定和已执行内容检查，确认后才能写入；AI 不能发布分享、生成到访或改写交通事实。
 
-Qwen 自然语言路书入口使用 `ANIMEWAY_TRIP_AI_DAILY_CALLS` 与 `ANIMEWAY_TRIP_AI_BROWSER_CALLS` 计数。其它旧版搜索、问答和建议仍走兼容入口，公开部署应在边缘代理配置调用限额和消费提醒。自然语言路书与个人 Trip 使用统一的本地交通评估：短途步行是估算，日本公交／铁路时间与费用保持未知。`AMAP_API_KEY` 只用于旧搜索的地点地址补充，不提供个人 Trip 的路线证据。
+所有应用 AI 入口使用上述计数，保留原有账本与环境变量名，升级不会重置当日额度；未保存草案也按 owner 校验后进入该账本。提供方超时、限流、无效响应与本地额度不足有独立错误码，不自动重试。账本 succeeded 只代表响应文本／JSON 解析成功，后续语义校验或用户任务完成需另行判断。自然语言路书与个人 Trip 使用统一的本地交通评估：短途步行是估算，日本公交／铁路时间与费用保持未知。`AMAP_API_KEY` 只用于旧搜索的地点地址补充，不提供个人 Trip 的路线证据。
+
+连续规划另设每任务预算：`ANIMEWAY_AGENT_MODEL_STEPS=3`（最多可设 8）、`ANIMEWAY_AGENT_TOOL_STEPS=8`（最多 32）、`ANIMEWAY_AGENT_INPUT_BYTES=72000`（最多 192000，累计输入含工具声明）。每轮仍限 24,000 字节和 1,200 output token。任务创建时固化预算，恢复或修改环境变量不重置原任务；达到预算后需缩小目标、新建请求。默认每日身份 3 次／全局 20 次不变，一次 agent 请求可能调用多次模型。
+
+「恢复上次请求」使用 checkpoint 和已提交收据；遇到模型响应未提交的中断时，需要用户明确恢复才重发，失败预留不退回。突然停止的 worker 最多占用 60 秒租约，模型请求期间不持有数据库写事务。提案有效期 24 小时，受当前 Trip 版本、绑定与规划资料 fingerprint 约束；资料或选择变化后需重新生成。新输入会替代旧任务并使旧提案失效。
 
 ## 内容纠错与审核
+
+出行中提供方配置、来源边界、查询配额与交通验收流程集中在[第三阶段使用说明](journey-assistance.md)。`NAVITIME_RAPIDAPI_KEY` 只在服务器配置；`ANIMEWAY_TRANSIT_ACCEPTANCE` 默认空，未取得真实验收不启用抵达计算。非商业试点可设 `ANIMEWAY_WEATHER_ENABLED=1`，默认关闭；不自动读取 `.env`。天气和官方页面真实连通已验证，未取得铁路 Key 与真机验收。停用铁路时移除 Key 或准入路径并重启；停用天气设 `0`，外部官方链接与手动起点仍可用。
 
 管理脚本只供有数据库访问权的维护者本地执行，不应暴露为无鉴权网页接口。
 

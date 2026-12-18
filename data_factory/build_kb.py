@@ -67,11 +67,84 @@ def build_rag_content(meta: Dict[str, Any], spots: List[Spot]) -> str:
     return " ".join(str(part) for part in parts if part).lower()
 
 
+def pilot_seed_records(editorial: Dict[str, Any] | None = None) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Fallback seed derived strictly from reviewed Tokyo pilot data when external raw crawls are absent."""
+    if editorial is None:
+        from core.pilot import load_pilot
+
+        editorial = load_pilot()
+    meta_rows: list[dict[str, Any]] = []
+    for work in editorial.get("anime", []):
+        meta_rows.append(
+            {
+                "id": int(work["id"]),
+                "name_cn": work.get("cn") or work.get("name") or "",
+                "name_jp": work.get("jp") or "",
+                "type": work.get("version") or "pilot",
+                "description": work.get("summary") or "",
+                "tags": work.get("aliases") or [],
+            }
+        )
+    spot_rows: list[dict[str, Any]] = []
+    seen_upstream: set[tuple[str, str]] = set()
+    for place in editorial.get("locations", []):
+        upstreams = place.get("upstream") or []
+        if upstreams:
+            for upstream in upstreams:
+                work_id = str(upstream["anime_id"])
+                rec_id = str(upstream["record_id"])
+                if (work_id, rec_id) in seen_upstream:
+                    continue
+                seen_upstream.add((work_id, rec_id))
+                spot_rows.append(
+                    {
+                        "id": rec_id,
+                        "anime_id": int(work_id),
+                        "name": upstream.get("original_name") or place["name"],
+                        "lat": upstream.get("lat", place["lat"]),
+                        "lon": upstream.get("lon", place["lon"]),
+                        "city": upstream.get("original_city") or "东京都",
+                    }
+                )
+        else:
+            for work_id in place.get("anime_ids", []):
+                rec_id = f"pilot-{place['id']}"
+                if (str(work_id), rec_id) in seen_upstream:
+                    continue
+                seen_upstream.add((str(work_id), rec_id))
+                spot_rows.append(
+                    {
+                        "id": rec_id,
+                        "anime_id": int(work_id),
+                        "name": place["name"],
+                        "lat": place["lat"],
+                        "lon": place["lon"],
+                        "city": "东京都",
+                    }
+                )
+    return meta_rows, spot_rows
+
+
 def build_knowledge_base(write: bool = True, *, raw_spots: list | None = None) -> Dict[str, Any]:
+    has_raw_meta_files = os.path.exists(MANUAL_FILE) or os.path.exists(BANGUMI_FILE)
+    has_raw_spots_file = os.path.exists(ANITABI_FILE)
+    used_pilot_fallback = False
+
     raw_meta = []
-    raw_meta.extend(load_json(MANUAL_FILE, []))
-    raw_meta.extend(load_json(BANGUMI_FILE, []))
-    raw_spots = load_json(ANITABI_FILE, []) if raw_spots is None else raw_spots
+    if has_raw_meta_files:
+        raw_meta.extend(load_json(MANUAL_FILE, []))
+        raw_meta.extend(load_json(BANGUMI_FILE, []))
+    else:
+        pilot_meta, _ = pilot_seed_records()
+        raw_meta.extend(pilot_meta)
+        used_pilot_fallback = True
+
+    if raw_spots is None:
+        if has_raw_spots_file:
+            raw_spots = load_json(ANITABI_FILE, [])
+        else:
+            _, raw_spots = pilot_seed_records()
+            used_pilot_fallback = True
 
     spots_map: Dict[int, List[Spot]] = {}
     skipped_spots = 0
@@ -172,6 +245,7 @@ def build_knowledge_base(write: bool = True, *, raw_spots: list | None = None) -
             "license": "project-provided",
             "checksum_sha256": file_checksum(MANUAL_FILE),
         },
+        "bootstrap_mode": "pilot_seed_fallback" if used_pilot_fallback else "raw_files",
     }
     stats = {
         "schema_version": "3",

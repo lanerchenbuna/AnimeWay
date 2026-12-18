@@ -14,12 +14,26 @@ import os
 from pathlib import Path
 import time
 
+from data_factory.crawler import BLOCKED_STATUS_CODES
 from data_factory.normalization import (
     extract_lat_lon, image_point_id, normalize_point_metadata, normalize_spot,
 )
 
 # Marks an upstream throttle (Cloudflare 403) so a run can stop instead of grinding.
 BLOCKED_ERROR_PREFIX = 'http_403'
+
+
+def _is_blocked_result(result: dict) -> bool:
+    if (
+        result.get('lite_http_status') in BLOCKED_STATUS_CODES
+        or result.get('detail_http_status') in BLOCKED_STATUS_CODES
+    ):
+        return True
+    for error in result.get('failures', []):
+        normalized = str(error).strip().casefold().replace(' ', '_')
+        if normalized.startswith(BLOCKED_ERROR_PREFIX):
+            return True
+    return False
 
 
 def digest_json(value) -> str:
@@ -371,7 +385,7 @@ def refresh_subjects(subjects: list, raw: list, state: dict, *, refresh_ids=None
             next_state[work_id] = {**previous, 'status': 'failed', 'attempted_at': attempted_at,
                                    'error': str(exc), 'retries': int(previous.get('retries', 0)) + 1}
         reports[work_id] = result
-        if any(str(error).startswith(BLOCKED_ERROR_PREFIX) for error in result.get('failures', [])):
+        if _is_blocked_result(result):
             # Waiting out the throttle once per remaining work would multiply the wait
             # without adding evidence, so the run stops and reports what it never tried.
             for key in sorted(selected - set(reports), key=int):

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "version": "tokyo-pilot-2026-09-30",
-  "updated_at": "2026-09-30",
+  "version": "tokyo-pilot-2026-12-18",
+  "updated_at": "2026-12-18",
   "scope": "Tokyo pilot only",
   "anime": [
     {
@@ -265,6 +265,239 @@
         "loc-tokyo-yoyogi-event-square",
         "loc-tokyo-yoyogi-keyaki",
         "loc-tokyo-harajuku-station-east"
+      ]
+    },
+    {
+      "id": "927",
+      "name": "秒速5厘米",
+      "cn": "秒速5厘米",
+      "jp": "秒速5センチメートル",
+      "aliases": [
+        "秒速五厘米",
+        "5 Centimeters per Second",
+        "秒5"
+      ],
+      "version": "剧场动画（2007）",
+      "summary": "参宫桥至代代木八幡街区与御茶之水圣桥；铁路平交道口仅限外侧安全人行区观察。",
+      "source_url": "https://anitabi.cn/map?bangumiId=927",
+      "scene_ids": [
+        "scene-927-229d30a47178",
+        "scene-927-386e28ce35bc",
+        "scene-927-1d7358527095",
+        "scene-927-149001bb12c7",
+        "scene-927-636d8e71f17f",
+        "scene-927-0207f993eb8a",
+        "scene-927-e3c2a0303962",
+        "scene-927-aa804647c606"
+      ],
+      "representative_location_ids": [
+        "loc-tokyo-sangubashi-park",
+        "loc-tokyo-sangubashi-crossing-1",
+        "loc-tokyo-yoyogi-hachiman-shrine",
+        "loc-tokyo-hijiribashi"
+      ]
+    },
+    {
+      "id": "58949",
+      "name": "言叶之庭",
+      "cn": "言叶之庭",
+      "jp": "言の葉の庭",
+      "aliases": [
+        "The Garden of Words",
+        "言叶"
+      ],
+      "version": "剧场动画（2013）",
+      "summary": "新宿御苑千駄ヶ谷门至日本庭园凉亭短线；属收费国民公园，出发前需核查开园时刻与周休日。",
+      "source_url": "https://anitabi.cn/map?bangumiId=58949",
+      "scene_ids": [
+        "scene-58949-bf4f67c9d747",
+        "scene-58949-9eaf5d4a94e0",
+        "scene-58949-cc92483a4ca3",
+        "scene-58949-6f4fb6e6737a",
+        "scene-58949-95f5263de460",
+        "scene-58949-8b10a2ed1612",
+        "scene-58949-ea0c85256055",
+        "scene-58949-dac8fe724e5b"
+      ],
+      "representative_location_ids": [
+        "loc-tokyo-shinjuku-gyoen-sendagaya-gate",
+        "loc-tokyo-shinjuku-gyoen-azumaya",
+        "loc-tokyo-shinjuku-gyoen-kyu-goryotei",
+        "loc-tokyo-shinjuku-gyoen-shinjuku-gate"
+      ]
+    },
+    {
+      "id": "100444",
+      "name": "四月是你的谎言",
+      "cn": "四月是你的谎言",
+      "jp": "四月は君の嘘",
+      "aliases": [
+        "四谎",
+        "Your Lie in April",
+        "君嘘"
+      ],
+      "version": "TV 动画（2014）",
+      "summary": "练马站周边与石神井公园、大泉学园公共绿地；已剔除学校、医院及私人住宅街点位。",
+      "source_url": "https://anitabi.cn/map?bangumiId=100444",
+      "scene_ids": [
+        "scene-100444-3d29e387ac46",
+        "scene-100444-44ee34514d36",
+        "scene-100444-90630cfb7501",
+        "scene-100444-fbf0b43fa05f",
+        "scene-100444-806de7b702e2",
+        "scene-100444-65ff3484c082",
+        "scene-100444-3e8109f50d64"
+      ],
+      "representative_location_ids": [
+        "loc-tokyo-nerima-heisei-tsutsuji-park",
+        "loc-tokyo-shakujii-park",
+        "loc-tokyo-izumi-kobushi-park",
+        "loc-tokyo-hikarigaoka-park"
+      ]
+    },
+    {
+      "id": "10380",
+      "name": "命运石之门",
+      "cn": "命运石之门",
+      "jp": "STEINS;GATE",
+      "aliases": [
+        "石头门",
+        "Steins Gate",
+        "シュタインズ・ゲート",
+        "シュタゲ"
+      ],
+      "version": "TV 动画（2011）",
+      "summary": "秋叶原电气街口、UDX 步行连廊、芳林公园与柳森神社；商业楼屋顶与闭店旧址不纳入规划。",
+      "source_url": "https://anitabi.cn/map?bangumiId=10380",
+      "scene_ids": [
+        "scene-10380-6f39d21352f2",
+        "scene-10380-1b3506a33d5c",
+        "scene-10380-b3cc96b2d021",
+        "scene-10380-b0fe4ed91822",
+        "scene-10380-692d5d115685",
+        "scene-10380-3e4cd5321a2c",
+        "scene-10380-091c642019db",
+        "scene-10380-a7bec3dc9be0"
+      ],
+      "representative_location_ids": [
+        "loc-tokyo-akihabara-electric-town-plaza",
+        "loc-tokyo-akihabara-udx-deck",
+        "loc-tokyo-chiyoda-horin-park",
+        "loc-tokyo-yanagimori-shrine-fureai"
+      ]
+    },
+    {
+      "id": "364450",
+      "name": "莉可丽丝",
+      "cn": "莉可丽丝",
+      "jp": "リコリス・リコイル",
+      "aliases": [
+        "Lycoris Recoil",
+        "リコリコ",
+        "莉可丽丝 Recoil"
+      ],
+      "version": "TV 动画（2022）",
+      "summary": "墨田区锦糸公园、押上晴空街道广场与隅田公园常设公共空间；已排除结束的快闪活动点。",
+      "source_url": "https://anitabi.cn/map?bangumiId=364450",
+      "scene_ids": [
+        "scene-364450-1bcff4d7ccde",
+        "scene-364450-81d6e7a95dce",
+        "scene-364450-370584d19fdc",
+        "scene-364450-6ca1e6927c02",
+        "scene-364450-b787a40b5c45",
+        "scene-364450-906dc20b0aec",
+        "scene-364450-e71f1ce20eeb",
+        "scene-364450-52e3bb500c82",
+        "scene-364450-7321ac2b70ce"
+      ],
+      "representative_location_ids": [
+        "loc-tokyo-kinshi-park",
+        "loc-tokyo-oshiage-soramachi-plaza",
+        "loc-tokyo-sumida-park-makurabashi",
+        "loc-tokyo-ryogoku-info-exterior"
+      ]
+    },
+    {
+      "id": "431767",
+      "name": "GIRLS BAND CRY",
+      "cn": "GIRLS BAND CRY",
+      "jp": "ガールズバンドクライ",
+      "aliases": [
+        "GBC",
+        "哭泣少女乐队",
+        "ガルクラ"
+      ],
+      "version": "TV 动画（2024）",
+      "summary": "仅收录经逐点核查位于东京都内的下北泽、涩谷、北之丸武道馆外与石神井公园公共点位；川崎市点位不在东京试点范围内。",
+      "source_url": "https://anitabi.cn/map?bangumiId=431767",
+      "scene_ids": [
+        "scene-431767-d928ce823454",
+        "scene-431767-89e9ff0b538d",
+        "scene-431767-91176ae594b0",
+        "scene-431767-7c7e0e644d54",
+        "scene-431767-6a86f9841781",
+        "scene-431767-ef87b5ce3714"
+      ],
+      "representative_location_ids": [
+        "loc-tokyo-nippon-budokan-front",
+        "loc-tokyo-mikan-shimokita",
+        "loc-tokyo-shibuya-sakuragaoka-slope",
+        "loc-tokyo-shakujii-park"
+      ]
+    },
+    {
+      "id": "454684",
+      "name": "BanG Dream! Ave Mujica",
+      "cn": "BanG Dream! Ave Mujica",
+      "jp": "BanG Dream! Ave Mujica",
+      "aliases": [
+        "Ave Mujica",
+        "颂乐人偶",
+        "ムジカ"
+      ],
+      "version": "TV 动画（2025）",
+      "summary": "东池袋、千登世桥都电沿线及北之丸田安门至日本武道馆外步道；可与同片区《MyGO!!!!!》组合规划。",
+      "source_url": "https://anitabi.cn/map?bangumiId=454684",
+      "scene_ids": [
+        "scene-454684-50e9ad9f56c2",
+        "scene-454684-2cc1752bc12a",
+        "scene-454684-d0d30f9d9f3d",
+        "scene-454684-81d879969581",
+        "scene-454684-a8031a82a991",
+        "scene-454684-3a63b45d4bb7",
+        "scene-454684-1103098ebd0c",
+        "scene-454684-06210041d99e"
+      ],
+      "representative_location_ids": [
+        "loc-tokyo-sunshine-city-stairs",
+        "loc-tokyo-chitose-bridge",
+        "loc-tokyo-kitanomaru-tayasumon",
+        "loc-tokyo-nippon-budokan-front"
+      ]
+    },
+    {
+      "id": "362577",
+      "name": "铃芽之旅",
+      "cn": "铃芽之旅",
+      "jp": "すずめの戸締まり",
+      "aliases": [
+        "铃芽户缔",
+        "Suzume",
+        "すずめ"
+      ],
+      "version": "剧场动画（2022）",
+      "summary": "御茶之水站外御茶之水桥、圣桥与文京区立元町公园短线；机动车高速隧道点位已剔除。",
+      "source_url": "https://anitabi.cn/map?bangumiId=362577",
+      "scene_ids": [
+        "scene-362577-b08bc2a5513f",
+        "scene-362577-ccec951d66fa",
+        "scene-362577-64cb62ea0270",
+        "scene-362577-83e26738fbab"
+      ],
+      "representative_location_ids": [
+        "loc-tokyo-ochanomizu-bridge",
+        "loc-tokyo-hijiribashi",
+        "loc-tokyo-bunkyo-motomachi-park"
       ]
     }
   ],
@@ -5826,6 +6059,2101 @@
         }
       ],
       "source_version": 1
+    },
+    {
+      "id": "loc-tokyo-sangubashi-park",
+      "name": "渋谷区立参宮橋公園",
+      "lat": 35.6791,
+      "lon": 139.6923,
+      "city": "东京都",
+      "destination_id": "harajuku",
+      "anime_ids": [
+        "927"
+      ],
+      "scene_ids": [
+        "scene-927-229d30a47178",
+        "scene-927-386e28ce35bc",
+        "scene-927-1d7358527095"
+      ],
+      "source_url": "https://anitabi.cn/map?bangumiId=927",
+      "source_ids": [
+        "anitabi-927"
+      ],
+      "reviewed_at": "2026-12-18",
+      "content_level": "basic",
+      "upstream": [
+        {
+          "provider": "anitabi",
+          "anime_id": "927",
+          "record_id": "229d30a471788319617d04501254eb584d33a137",
+          "source_url": "https://anitabi.cn/map?bangumiId=927",
+          "source_snapshot": "2026-07-24",
+          "original_city": "日本",
+          "original_name": "参宮橋公園の桜",
+          "lat": 35.6791,
+          "lon": 139.6923
+        },
+        {
+          "provider": "anitabi",
+          "anime_id": "927",
+          "record_id": "386e28ce35bc34a97ba07020a2966fe97541b654",
+          "source_url": "https://anitabi.cn/map?bangumiId=927",
+          "source_snapshot": "2026-07-24",
+          "original_city": "日本",
+          "original_name": "参宮橋公園のブランコ",
+          "lat": 35.6791,
+          "lon": 139.6925
+        },
+        {
+          "provider": "anitabi",
+          "anime_id": "927",
+          "record_id": "1d7358527095c86ed3e87e4e4f437a7eee25f071",
+          "source_url": "https://anitabi.cn/map?bangumiId=927",
+          "source_snapshot": "2026-07-24",
+          "original_city": "日本",
+          "original_name": "参宮橋公園前三叉路",
+          "lat": 35.6792,
+          "lon": 139.6921
+        }
+      ],
+      "aliases": [],
+      "access": {
+        "summary": "涩谷区立街区公园；邻近住宅区，请保持安静、不占用儿童游具或拍摄居民。 出发前复查官方说明与现场告示。",
+        "status": "unknown",
+        "source_url": "https://www.city.shibuya.tokyo.jp/",
+        "checked_at": "2026-12-18",
+        "hours": null,
+        "fees": null
+      },
+      "viewpoint": "来源坐标用于定位现实地点，未独立核实原作对应机位；只能从允许停留的公共区域观察。",
+      "entry": "按现场标识使用公共入口；闸内、收费园区、封闭区域及活动区不因本条目而免票或默认开放。",
+      "geography": {
+        "status": "desk_reviewed",
+        "scope": "东京都行政范围内具体公共设施或街面；来源点坐标未验证为入口或机位",
+        "method": "逐条核对本地 Anitabi 快照点位名称、坐标与区政府／管理机构资料，剔除神奈川县川崎市与埼玉县点位",
+        "source_url": "https://www.city.shibuya.tokyo.jp/",
+        "checked_at": "2026-12-18"
+      },
+      "withdrawn": false,
+      "change_log": [
+        {
+          "date": "2026-12-18",
+          "summary": "第二轮东京桌面审查纳入；访问细则与具体机位仍待现场核查。"
+        }
+      ],
+      "source_version": 1
+    },
+    {
+      "id": "loc-tokyo-sangubashi-crossing-1",
+      "name": "小田急線 参宮橋1号踏切外侧道路",
+      "lat": 35.6777,
+      "lon": 139.6929,
+      "city": "东京都",
+      "destination_id": "harajuku",
+      "anime_ids": [
+        "927"
+      ],
+      "scene_ids": [
+        "scene-927-149001bb12c7",
+        "scene-927-636d8e71f17f"
+      ],
+      "source_url": "https://anitabi.cn/map?bangumiId=927",
+      "source_ids": [
+        "anitabi-927"
+      ],
+      "reviewed_at": "2026-12-18",
+      "content_level": "basic",
+      "upstream": [
+        {
+          "provider": "anitabi",
+          "anime_id": "927",
+          "record_id": "149001bb12c729281061cbddbd9a0a6f71977e24",
+          "source_url": "https://anitabi.cn/map?bangumiId=927",
+          "source_snapshot": "2026-07-24",
+          "original_city": "日本",
+          "original_name": "参宮橋1号踏切（向こうに明里)",
+          "lat": 35.6777,
+          "lon": 139.6929
+        },
+        {
+          "provider": "anitabi",
+          "anime_id": "927",
+          "record_id": "636d8e71f17f75b03e0cfde61cab7ea9f9fbd712",
+          "source_url": "https://anitabi.cn/map?bangumiId=927",
+          "source_snapshot": "2026-07-24",
+          "original_city": "日本",
+          "original_name": "参宮橋1号踏切（向こうに貴樹)",
+          "lat": 35.6776,
+          "lon": 139.693
+        }
+      ],
+      "aliases": [],
+      "access": {
+        "summary": "运行中铁路平交道口；严禁在轨道、遮断机内侧停留或使用脚架拍摄，仅限外侧人行安全区快速通行观察。 出发前复查官方说明与现场告示。",
+        "status": "unknown",
+        "source_url": "https://www.odakyu.jp/",
+        "checked_at": "2026-12-18",
+        "hours": null,
+        "fees": null
+      },
+      "viewpoint": "来源坐标用于定位现实地点，未独立核实原作对应机位；只能从允许停留的公共区域观察。",
+      "entry": "按现场标识使用公共入口；闸内、收费园区、封闭区域及活动区不因本条目而免票或默认开放。",
+      "geography": {
+        "status": "desk_reviewed",
+        "scope": "东京都行政范围内具体公共设施或街面；来源点坐标未验证为入口或机位",
+        "method": "逐条核对本地 Anitabi 快照点位名称、坐标与区政府／管理机构资料，剔除神奈川县川崎市与埼玉县点位",
+        "source_url": "https://www.odakyu.jp/",
+        "checked_at": "2026-12-18"
+      },
+      "withdrawn": false,
+      "change_log": [
+        {
+          "date": "2026-12-18",
+          "summary": "第二轮东京桌面审查纳入；访问细则与具体机位仍待现场核查。"
+        }
+      ],
+      "source_version": 1
+    },
+    {
+      "id": "loc-tokyo-yoyogi-hachiman-shrine",
+      "name": "代々木八幡宮 鸟居与参道阶梯",
+      "lat": 35.6711,
+      "lon": 139.6884,
+      "city": "东京都",
+      "destination_id": "harajuku",
+      "anime_ids": [
+        "927"
+      ],
+      "scene_ids": [
+        "scene-927-0207f993eb8a",
+        "scene-927-e3c2a0303962"
+      ],
+      "source_url": "https://anitabi.cn/map?bangumiId=927",
+      "source_ids": [
+        "anitabi-927"
+      ],
+      "reviewed_at": "2026-12-18",
+      "content_level": "basic",
+      "upstream": [
+        {
+          "provider": "anitabi",
+          "anime_id": "927",
+          "record_id": "0207f993eb8ab4db8c6456cb5b8cf73e5ad8fa62",
+          "source_url": "https://anitabi.cn/map?bangumiId=927",
+          "source_snapshot": "2026-07-24",
+          "original_city": "日本",
+          "original_name": "代々木八幡の鳥居",
+          "lat": 35.6711,
+          "lon": 139.6884
+        },
+        {
+          "provider": "anitabi",
+          "anime_id": "927",
+          "record_id": "e3c2a0303962aa45409a6bbaa7e667dc59b99c78",
+          "source_url": "https://anitabi.cn/map?bangumiId=927",
+          "source_snapshot": "2026-07-24",
+          "original_city": "日本",
+          "original_name": "代々木八幡へ続く階段",
+          "lat": 35.6706,
+          "lon": 139.6894
+        }
+      ],
+      "aliases": [],
+      "access": {
+        "summary": "宗教场所公共参道；请遵守参拜礼仪与摄影告示，祭典或法事期间避免驻足拍摄。 出发前复查官方说明与现场告示。",
+        "status": "unknown",
+        "source_url": "https://www.city.shibuya.tokyo.jp/",
+        "checked_at": "2026-12-18",
+        "hours": null,
+        "fees": null
+      },
+      "viewpoint": "来源坐标用于定位现实地点，未独立核实原作对应机位；只能从允许停留的公共区域观察。",
+      "entry": "按现场标识使用公共入口；闸内、收费园区、封闭区域及活动区不因本条目而免票或默认开放。",
+      "geography": {
+        "status": "desk_reviewed",
+        "scope": "东京都行政范围内具体公共设施或街面；来源点坐标未验证为入口或机位",
+        "method": "逐条核对本地 Anitabi 快照点位名称、坐标与区政府／管理机构资料，剔除神奈川县川崎市与埼玉县点位",
+        "source_url": "https://www.city.shibuya.tokyo.jp/",
+        "checked_at": "2026-12-18"
+      },
+      "withdrawn": false,
+      "change_log": [
+        {
+          "date": "2026-12-18",
+          "summary": "第二轮东京桌面审查纳入；访问细则与具体机位仍待现场核查。"
+        }
+      ],
+      "source_version": 1
+    },
+    {
+      "id": "loc-tokyo-hijiribashi",
+      "name": "聖橋",
+      "lat": 35.6997,
+      "lon": 139.7654,
+      "city": "东京都",
+      "destination_id": "ochanomizu",
+      "anime_ids": [
+        "927",
+        "362577"
+      ],
+      "scene_ids": [
+        "scene-927-aa804647c606",
+        "scene-362577-b08bc2a5513f"
+      ],
+      "source_url": "https://anitabi.cn/map?bangumiId=927",
+      "source_ids": [
+        "anitabi-927",
+        "anitabi-362577",
+        "chiyoda-city-parks-bridges"
+      ],
+      "reviewed_at": "2026-12-18",
+      "content_level": "basic",
+      "upstream": [
+        {
+          "provider": "anitabi",
+          "anime_id": "927",
+          "record_id": "aa804647c606588149ad9e20bda3d3635f8e31ba",
+          "source_url": "https://anitabi.cn/map?bangumiId=927",
+          "source_snapshot": "2026-07-24",
+          "original_city": "日本",
+          "original_name": "聖橋",
+          "lat": 35.6997,
+          "lon": 139.7654
+        },
+        {
+          "provider": "anitabi",
+          "anime_id": "362577",
+          "record_id": "b08bc2a5513f94c49c4c88e736770bfbf5db9918",
+          "source_url": "https://anitabi.cn/map?bangumiId=362577",
+          "source_snapshot": "2026-07-24",
+          "original_city": "日本",
+          "original_name": "聖橋",
+          "lat": 35.7002,
+          "lon": 139.765
+        }
+      ],
+      "aliases": [],
+      "access": {
+        "summary": "跨越神田川的公共道路桥梁，同时关联《秒速5厘米》与《铃芽之旅》；人行道较窄且行人密集，请勿倚靠栏杆久留阻碍通行。 出发前复查官方说明与现场告示。",
+        "status": "unknown",
+        "source_url": "https://www.city.chiyoda.lg.jp/shisetsu/koen/017.html",
+        "checked_at": "2026-12-18",
+        "hours": null,
+        "fees": null
+      },
+      "viewpoint": "来源坐标用于定位现实地点，未独立核实原作对应机位；只能从允许停留的公共区域观察。",
+      "entry": "按现场标识使用公共入口；闸内、收费园区、封闭区域及活动区不因本条目而免票或默认开放。",
+      "geography": {
+        "status": "desk_reviewed",
+        "scope": "东京都行政范围内具体公共设施或街面；来源点坐标未验证为入口或机位",
+        "method": "逐条核对本地 Anitabi 快照点位名称、坐标与区政府／管理机构资料，剔除神奈川县川崎市与埼玉县点位",
+        "source_url": "https://www.city.chiyoda.lg.jp/shisetsu/koen/017.html",
+        "checked_at": "2026-12-18"
+      },
+      "withdrawn": false,
+      "change_log": [
+        {
+          "date": "2026-12-18",
+          "summary": "第二轮东京桌面审查纳入；访问细则与具体机位仍待现场核查。"
+        },
+        {
+          "date": "2026-12-18",
+          "summary": "跨作品共址归并：同一现实公共设施关联多部作品上游记录。"
+        }
+      ],
+      "source_version": 1
+    },
+    {
+      "id": "loc-tokyo-shinjuku-gyoen-sendagaya-gate",
+      "name": "新宿御苑 千駄ヶ谷門",
+      "lat": 35.6822,
+      "lon": 139.7087,
+      "city": "东京都",
+      "destination_id": "shinjuku",
+      "anime_ids": [
+        "58949"
+      ],
+      "scene_ids": [
+        "scene-58949-bf4f67c9d747",
+        "scene-58949-9eaf5d4a94e0"
+      ],
+      "source_url": "https://anitabi.cn/map?bangumiId=58949",
+      "source_ids": [
+        "anitabi-58949",
+        "shinjuku-gyoen-env"
+      ],
+      "reviewed_at": "2026-12-18",
+      "content_level": "basic",
+      "upstream": [
+        {
+          "provider": "anitabi",
+          "anime_id": "58949",
+          "record_id": "bf4f67c9d7470c0145e7de36d661da0dbea0e045",
+          "source_url": "https://anitabi.cn/map?bangumiId=58949",
+          "source_snapshot": "2026-07-24",
+          "original_city": "新宿区",
+          "original_name": "千駄ヶ谷門",
+          "lat": 35.6822,
+          "lon": 139.7087
+        },
+        {
+          "provider": "anitabi",
+          "anime_id": "58949",
+          "record_id": "9eaf5d4a94e02df908fbb9e1d2e7a2e61c602758",
+          "source_url": "https://anitabi.cn/map?bangumiId=58949",
+          "source_snapshot": "2026-07-24",
+          "original_city": "新宿区",
+          "original_name": "千駄ヶ谷門付近",
+          "lat": 35.6829,
+          "lon": 139.7086
+        }
+      ],
+      "aliases": [],
+      "access": {
+        "summary": "环境省所管收费国民公园入口；有开闭园时刻、最后入园截止与周休日（通常周一，特别开园期除外），出发前须查官网。 出发前复查官方说明与现场告示。",
+        "status": "unknown",
+        "source_url": "https://www.env.go.jp/garden/shinjukugyoen/index.html",
+        "checked_at": "2026-12-18",
+        "hours": null,
+        "fees": null
+      },
+      "viewpoint": "来源坐标用于定位现实地点，未独立核实原作对应机位；只能从允许停留的公共区域观察。",
+      "entry": "按现场标识使用公共入口；闸内、收费园区、封闭区域及活动区不因本条目而免票或默认开放。",
+      "geography": {
+        "status": "desk_reviewed",
+        "scope": "东京都行政范围内具体公共设施或街面；来源点坐标未验证为入口或机位",
+        "method": "逐条核对本地 Anitabi 快照点位名称、坐标与区政府／管理机构资料，剔除神奈川县川崎市与埼玉县点位",
+        "source_url": "https://www.env.go.jp/garden/shinjukugyoen/index.html",
+        "checked_at": "2026-12-18"
+      },
+      "withdrawn": false,
+      "change_log": [
+        {
+          "date": "2026-12-18",
+          "summary": "第二轮东京桌面审查纳入；访问细则与具体机位仍待现场核查。"
+        }
+      ],
+      "source_version": 1
+    },
+    {
+      "id": "loc-tokyo-shinjuku-gyoen-azumaya",
+      "name": "新宿御苑 日本庭園 東屋与紫藤棚周边",
+      "lat": 35.6847,
+      "lon": 139.7081,
+      "city": "东京都",
+      "destination_id": "shinjuku",
+      "anime_ids": [
+        "58949"
+      ],
+      "scene_ids": [
+        "scene-58949-cc92483a4ca3",
+        "scene-58949-6f4fb6e6737a",
+        "scene-58949-95f5263de460"
+      ],
+      "source_url": "https://anitabi.cn/map?bangumiId=58949",
+      "source_ids": [
+        "anitabi-58949",
+        "shinjuku-gyoen-env"
+      ],
+      "reviewed_at": "2026-12-18",
+      "content_level": "basic",
+      "upstream": [
+        {
+          "provider": "anitabi",
+          "anime_id": "58949",
+          "record_id": "cc92483a4ca3a972ba1804a5e301daa75383da2a",
+          "source_url": "https://anitabi.cn/map?bangumiId=58949",
+          "source_snapshot": "2026-07-24",
+          "original_city": "新宿区",
+          "original_name": "東屋",
+          "lat": 35.6847,
+          "lon": 139.7081
+        },
+        {
+          "provider": "anitabi",
+          "anime_id": "58949",
+          "record_id": "6f4fb6e6737aff44d2c56ff1592db01e50f57e24",
+          "source_url": "https://anitabi.cn/map?bangumiId=58949",
+          "source_snapshot": "2026-07-24",
+          "original_city": "新宿区",
+          "original_name": "藤棚",
+          "lat": 35.6847,
+          "lon": 139.7083
+        },
+        {
+          "provider": "anitabi",
+          "anime_id": "58949",
+          "record_id": "95f5263de460270073082614ea034af80e912c04",
+          "source_url": "https://anitabi.cn/map?bangumiId=58949",
+          "source_snapshot": "2026-07-24",
+          "original_city": "新宿区",
+          "original_name": "タカオの渡る橋",
+          "lat": 35.6857,
+          "lon": 139.7059
+        }
+      ],
+      "aliases": [],
+      "access": {
+        "summary": "位于新宿御苑收费园区内；需购票并在开园时段入园，雨天或旺季游客较多，请勿独占凉亭或使用商业摄影器材。 出发前复查官方说明与现场告示。",
+        "status": "unknown",
+        "source_url": "https://www.env.go.jp/garden/shinjukugyoen/index.html",
+        "checked_at": "2026-12-18",
+        "hours": null,
+        "fees": null
+      },
+      "viewpoint": "来源坐标用于定位现实地点，未独立核实原作对应机位；只能从允许停留的公共区域观察。",
+      "entry": "按现场标识使用公共入口；闸内、收费园区、封闭区域及活动区不因本条目而免票或默认开放。",
+      "geography": {
+        "status": "desk_reviewed",
+        "scope": "东京都行政范围内具体公共设施或街面；来源点坐标未验证为入口或机位",
+        "method": "逐条核对本地 Anitabi 快照点位名称、坐标与区政府／管理机构资料，剔除神奈川县川崎市与埼玉县点位",
+        "source_url": "https://www.env.go.jp/garden/shinjukugyoen/index.html",
+        "checked_at": "2026-12-18"
+      },
+      "withdrawn": false,
+      "change_log": [
+        {
+          "date": "2026-12-18",
+          "summary": "第二轮东京桌面审查纳入；访问细则与具体机位仍待现场核查。"
+        }
+      ],
+      "source_version": 1
+    },
+    {
+      "id": "loc-tokyo-shinjuku-gyoen-kyu-goryotei",
+      "name": "新宿御苑 旧御涼亭周边",
+      "lat": 35.6845,
+      "lon": 139.7087,
+      "city": "东京都",
+      "destination_id": "shinjuku",
+      "anime_ids": [
+        "58949"
+      ],
+      "scene_ids": [
+        "scene-58949-8b10a2ed1612"
+      ],
+      "source_url": "https://anitabi.cn/map?bangumiId=58949",
+      "source_ids": [
+        "anitabi-58949",
+        "shinjuku-gyoen-env"
+      ],
+      "reviewed_at": "2026-12-18",
+      "content_level": "basic",
+      "upstream": [
+        {
+          "provider": "anitabi",
+          "anime_id": "58949",
+          "record_id": "8b10a2ed161242165694f50980f01ff3e582b9d1",
+          "source_url": "https://anitabi.cn/map?bangumiId=58949",
+          "source_snapshot": "2026-07-24",
+          "original_city": "新宿区",
+          "original_name": "旧御涼亭",
+          "lat": 35.6845,
+          "lon": 139.7087
+        }
+      ],
+      "aliases": [],
+      "access": {
+        "summary": "位于新宿御苑收费园区内；历史建筑内部开放时段与外围修缮均以园方当日告示为准。 出发前复查官方说明与现场告示。",
+        "status": "unknown",
+        "source_url": "https://www.env.go.jp/garden/shinjukugyoen/index.html",
+        "checked_at": "2026-12-18",
+        "hours": null,
+        "fees": null
+      },
+      "viewpoint": "来源坐标用于定位现实地点，未独立核实原作对应机位；只能从允许停留的公共区域观察。",
+      "entry": "按现场标识使用公共入口；闸内、收费园区、封闭区域及活动区不因本条目而免票或默认开放。",
+      "geography": {
+        "status": "desk_reviewed",
+        "scope": "东京都行政范围内具体公共设施或街面；来源点坐标未验证为入口或机位",
+        "method": "逐条核对本地 Anitabi 快照点位名称、坐标与区政府／管理机构资料，剔除神奈川县川崎市与埼玉县点位",
+        "source_url": "https://www.env.go.jp/garden/shinjukugyoen/index.html",
+        "checked_at": "2026-12-18"
+      },
+      "withdrawn": false,
+      "change_log": [
+        {
+          "date": "2026-12-18",
+          "summary": "第二轮东京桌面审查纳入；访问细则与具体机位仍待现场核查。"
+        }
+      ],
+      "source_version": 1
+    },
+    {
+      "id": "loc-tokyo-shinjuku-gyoen-shinjuku-gate",
+      "name": "新宿御苑 新宿門",
+      "lat": 35.6886,
+      "lon": 139.7071,
+      "city": "东京都",
+      "destination_id": "shinjuku",
+      "anime_ids": [
+        "58949"
+      ],
+      "scene_ids": [
+        "scene-58949-ea0c85256055",
+        "scene-58949-dac8fe724e5b"
+      ],
+      "source_url": "https://anitabi.cn/map?bangumiId=58949",
+      "source_ids": [
+        "anitabi-58949",
+        "shinjuku-gyoen-env"
+      ],
+      "reviewed_at": "2026-12-18",
+      "content_level": "basic",
+      "upstream": [
+        {
+          "provider": "anitabi",
+          "anime_id": "58949",
+          "record_id": "ea0c852560554d9286eb84b0c182c2d3a3126063",
+          "source_url": "https://anitabi.cn/map?bangumiId=58949",
+          "source_snapshot": "2026-07-24",
+          "original_city": "新宿区",
+          "original_name": "新宿御苑 新宿門",
+          "lat": 35.6886,
+          "lon": 139.7071
+        },
+        {
+          "provider": "anitabi",
+          "anime_id": "58949",
+          "record_id": "dac8fe724e5bb06500b447046c7f18cf7707177b",
+          "source_url": "https://anitabi.cn/map?bangumiId=58949",
+          "source_snapshot": "2026-07-24",
+          "original_city": "新宿区",
+          "original_name": "新宿門",
+          "lat": 35.6883,
+          "lon": 139.7076
+        }
+      ],
+      "aliases": [],
+      "access": {
+        "summary": "新宿御苑北西侧出入口；花季可能实施预约或单向通行，出发前须核对环境省官网。 出发前复查官方说明与现场告示。",
+        "status": "unknown",
+        "source_url": "https://www.env.go.jp/garden/shinjukugyoen/index.html",
+        "checked_at": "2026-12-18",
+        "hours": null,
+        "fees": null
+      },
+      "viewpoint": "来源坐标用于定位现实地点，未独立核实原作对应机位；只能从允许停留的公共区域观察。",
+      "entry": "按现场标识使用公共入口；闸内、收费园区、封闭区域及活动区不因本条目而免票或默认开放。",
+      "geography": {
+        "status": "desk_reviewed",
+        "scope": "东京都行政范围内具体公共设施或街面；来源点坐标未验证为入口或机位",
+        "method": "逐条核对本地 Anitabi 快照点位名称、坐标与区政府／管理机构资料，剔除神奈川县川崎市与埼玉县点位",
+        "source_url": "https://www.env.go.jp/garden/shinjukugyoen/index.html",
+        "checked_at": "2026-12-18"
+      },
+      "withdrawn": false,
+      "change_log": [
+        {
+          "date": "2026-12-18",
+          "summary": "第二轮东京桌面审查纳入；访问细则与具体机位仍待现场核查。"
+        }
+      ],
+      "source_version": 1
+    },
+    {
+      "id": "loc-tokyo-nerima-heisei-tsutsuji-park",
+      "name": "練馬区立平成つつじ公園与文化中心前广场",
+      "lat": 35.739,
+      "lon": 139.653,
+      "city": "东京都",
+      "destination_id": "nerima",
+      "anime_ids": [
+        "100444"
+      ],
+      "scene_ids": [
+        "scene-100444-3d29e387ac46",
+        "scene-100444-44ee34514d36",
+        "scene-100444-90630cfb7501"
+      ],
+      "source_url": "https://anitabi.cn/map?bangumiId=100444",
+      "source_ids": [
+        "anitabi-100444",
+        "nerima-city-parks"
+      ],
+      "reviewed_at": "2026-12-18",
+      "content_level": "basic",
+      "upstream": [
+        {
+          "provider": "anitabi",
+          "anime_id": "100444",
+          "record_id": "3d29e387ac46a7e9015fd6c93d504b740f12b2c8",
+          "source_url": "https://anitabi.cn/map?bangumiId=100444",
+          "source_snapshot": "2026-07-24",
+          "original_city": "练马区",
+          "original_name": "平成つつじ公園",
+          "lat": 35.739,
+          "lon": 139.653
+        },
+        {
+          "provider": "anitabi",
+          "anime_id": "100444",
+          "record_id": "44ee34514d3670755097ac6523b8ec3a21a65f5f",
+          "source_url": "https://anitabi.cn/map?bangumiId=100444",
+          "source_snapshot": "2026-07-24",
+          "original_city": "练马区",
+          "original_name": "藤和ホール",
+          "lat": 35.7392,
+          "lon": 139.6538
+        },
+        {
+          "provider": "anitabi",
+          "anime_id": "100444",
+          "record_id": "90630cfb7501b13adf293c2911c717b83430dd97",
+          "source_url": "https://anitabi.cn/map?bangumiId=100444",
+          "source_snapshot": "2026-07-24",
+          "original_city": "练马区",
+          "original_name": "待ち合わせ場所と演奏場所になります",
+          "lat": 35.7382,
+          "lon": 139.6533
+        }
+      ],
+      "aliases": [],
+      "access": {
+        "summary": "练马站北口区立公园与文化设施外侧公共区域；文化中心馆内演出区域仅限持票观众，草案仅含户外公园范围。 出发前复查官方说明与现场告示。",
+        "status": "unknown",
+        "source_url": "https://www.city.nerima.tokyo.jp/shisetsu/koen/index.html",
+        "checked_at": "2026-12-18",
+        "hours": null,
+        "fees": null
+      },
+      "viewpoint": "来源坐标用于定位现实地点，未独立核实原作对应机位；只能从允许停留的公共区域观察。",
+      "entry": "按现场标识使用公共入口；闸内、收费园区、封闭区域及活动区不因本条目而免票或默认开放。",
+      "geography": {
+        "status": "desk_reviewed",
+        "scope": "东京都行政范围内具体公共设施或街面；来源点坐标未验证为入口或机位",
+        "method": "逐条核对本地 Anitabi 快照点位名称、坐标与区政府／管理机构资料，剔除神奈川县川崎市与埼玉县点位",
+        "source_url": "https://www.city.nerima.tokyo.jp/shisetsu/koen/index.html",
+        "checked_at": "2026-12-18"
+      },
+      "withdrawn": false,
+      "change_log": [
+        {
+          "date": "2026-12-18",
+          "summary": "第二轮东京桌面审查纳入；访问细则与具体机位仍待现场核查。"
+        }
+      ],
+      "source_version": 1
+    },
+    {
+      "id": "loc-tokyo-shakujii-park",
+      "name": "都立石神井公園",
+      "lat": 35.7389,
+      "lon": 139.5971,
+      "city": "东京都",
+      "destination_id": "nerima",
+      "anime_ids": [
+        "100444",
+        "431767"
+      ],
+      "scene_ids": [
+        "scene-100444-fbf0b43fa05f",
+        "scene-100444-806de7b702e2",
+        "scene-431767-d928ce823454"
+      ],
+      "source_url": "https://anitabi.cn/map?bangumiId=100444",
+      "source_ids": [
+        "anitabi-100444",
+        "anitabi-431767",
+        "tokyo-park-shakujii-hikarigaoka"
+      ],
+      "reviewed_at": "2026-12-18",
+      "content_level": "basic",
+      "upstream": [
+        {
+          "provider": "anitabi",
+          "anime_id": "100444",
+          "record_id": "fbf0b43fa05f8b71896aba27e1fe9c82b0829d85",
+          "source_url": "https://anitabi.cn/map?bangumiId=100444",
+          "source_snapshot": "2026-07-24",
+          "original_city": "练马区",
+          "original_name": "石神井公園",
+          "lat": 35.7389,
+          "lon": 139.5971
+        },
+        {
+          "provider": "anitabi",
+          "anime_id": "100444",
+          "record_id": "806de7b702e283e043eccab89213046247c23449",
+          "source_url": "https://anitabi.cn/map?bangumiId=100444",
+          "source_snapshot": "2026-07-24",
+          "original_city": "练马区",
+          "original_name": "石神井公园管理所附近",
+          "lat": 35.7388,
+          "lon": 139.5972
+        },
+        {
+          "provider": "anitabi",
+          "anime_id": "431767",
+          "record_id": "d928ce82345420c82fe6dd5a2858004f9b82b13d",
+          "source_url": "https://anitabi.cn/map?bangumiId=431767",
+          "source_snapshot": "2026-07-24",
+          "original_city": "川崎市",
+          "original_name": "都立石神井公園",
+          "lat": 35.7394,
+          "lon": 139.6013
+        }
+      ],
+      "aliases": [],
+      "access": {
+        "summary": "练马区都立公园，同时关联《四月是你的谎言》与《GIRLS BAND CRY》；水岸步道开放，游船等附属设施营业时间另查。 出发前复查官方说明与现场告示。",
+        "status": "unknown",
+        "source_url": "https://www.tokyo-park.or.jp/park/shakujii/index.html",
+        "checked_at": "2026-12-18",
+        "hours": null,
+        "fees": null
+      },
+      "viewpoint": "来源坐标用于定位现实地点，未独立核实原作对应机位；只能从允许停留的公共区域观察。",
+      "entry": "按现场标识使用公共入口；闸内、收费园区、封闭区域及活动区不因本条目而免票或默认开放。",
+      "geography": {
+        "status": "desk_reviewed",
+        "scope": "东京都行政范围内具体公共设施或街面；来源点坐标未验证为入口或机位",
+        "method": "逐条核对本地 Anitabi 快照点位名称、坐标与区政府／管理机构资料，剔除神奈川县川崎市与埼玉县点位",
+        "source_url": "https://www.tokyo-park.or.jp/park/shakujii/index.html",
+        "checked_at": "2026-12-18"
+      },
+      "withdrawn": false,
+      "change_log": [
+        {
+          "date": "2026-12-18",
+          "summary": "第二轮东京桌面审查纳入；访问细则与具体机位仍待现场核查。"
+        },
+        {
+          "date": "2026-12-18",
+          "summary": "跨作品共址归并：同一现实公共设施关联多部作品上游记录。"
+        }
+      ],
+      "source_version": 1
+    },
+    {
+      "id": "loc-tokyo-izumi-kobushi-park",
+      "name": "練馬区立泉こぶし公園",
+      "lat": 35.7487,
+      "lon": 139.5898,
+      "city": "东京都",
+      "destination_id": "nerima",
+      "anime_ids": [
+        "100444"
+      ],
+      "scene_ids": [
+        "scene-100444-65ff3484c082"
+      ],
+      "source_url": "https://anitabi.cn/map?bangumiId=100444",
+      "source_ids": [
+        "anitabi-100444",
+        "nerima-city-parks"
+      ],
+      "reviewed_at": "2026-12-18",
+      "content_level": "basic",
+      "upstream": [
+        {
+          "provider": "anitabi",
+          "anime_id": "100444",
+          "record_id": "65ff3484c082a71d52c6bc522befcb795c23ad6c",
+          "source_url": "https://anitabi.cn/map?bangumiId=100444",
+          "source_snapshot": "2026-07-24",
+          "original_city": "练马区",
+          "original_name": "泉こぶし公園",
+          "lat": 35.7487,
+          "lon": 139.5898
+        }
+      ],
+      "aliases": [],
+      "access": {
+        "summary": "大泉学园片区小型住宅街公园；严禁喧哗、夜间打扰周边居民或拍摄周边私宅与孩童。 出发前复查官方说明与现场告示。",
+        "status": "unknown",
+        "source_url": "https://www.city.nerima.tokyo.jp/shisetsu/koen/index.html",
+        "checked_at": "2026-12-18",
+        "hours": null,
+        "fees": null
+      },
+      "viewpoint": "来源坐标用于定位现实地点，未独立核实原作对应机位；只能从允许停留的公共区域观察。",
+      "entry": "按现场标识使用公共入口；闸内、收费园区、封闭区域及活动区不因本条目而免票或默认开放。",
+      "geography": {
+        "status": "desk_reviewed",
+        "scope": "东京都行政范围内具体公共设施或街面；来源点坐标未验证为入口或机位",
+        "method": "逐条核对本地 Anitabi 快照点位名称、坐标与区政府／管理机构资料，剔除神奈川县川崎市与埼玉县点位",
+        "source_url": "https://www.city.nerima.tokyo.jp/shisetsu/koen/index.html",
+        "checked_at": "2026-12-18"
+      },
+      "withdrawn": false,
+      "change_log": [
+        {
+          "date": "2026-12-18",
+          "summary": "第二轮东京桌面审查纳入；访问细则与具体机位仍待现场核查。"
+        }
+      ],
+      "source_version": 1
+    },
+    {
+      "id": "loc-tokyo-hikarigaoka-park",
+      "name": "都立光が丘公園",
+      "lat": 35.7679,
+      "lon": 139.6289,
+      "city": "东京都",
+      "destination_id": "nerima",
+      "anime_ids": [
+        "100444"
+      ],
+      "scene_ids": [
+        "scene-100444-3e8109f50d64"
+      ],
+      "source_url": "https://anitabi.cn/map?bangumiId=100444",
+      "source_ids": [
+        "anitabi-100444",
+        "tokyo-park-shakujii-hikarigaoka"
+      ],
+      "reviewed_at": "2026-12-18",
+      "content_level": "basic",
+      "upstream": [
+        {
+          "provider": "anitabi",
+          "anime_id": "100444",
+          "record_id": "3e8109f50d647afd1cbb7486c231ce614651c37a",
+          "source_url": "https://anitabi.cn/map?bangumiId=100444",
+          "source_snapshot": "2026-07-24",
+          "original_city": "练马区",
+          "original_name": "光が丘公園",
+          "lat": 35.7679,
+          "lon": 139.6289
+        }
+      ],
+      "aliases": [],
+      "access": {
+        "summary": "练马区大型都立公园公共区域；活动日局部草坪或步道管制以现场告示为准。 出发前复查官方说明与现场告示。",
+        "status": "unknown",
+        "source_url": "https://www.tokyo-park.or.jp/park/shakujii/index.html",
+        "checked_at": "2026-12-18",
+        "hours": null,
+        "fees": null
+      },
+      "viewpoint": "来源坐标用于定位现实地点，未独立核实原作对应机位；只能从允许停留的公共区域观察。",
+      "entry": "按现场标识使用公共入口；闸内、收费园区、封闭区域及活动区不因本条目而免票或默认开放。",
+      "geography": {
+        "status": "desk_reviewed",
+        "scope": "东京都行政范围内具体公共设施或街面；来源点坐标未验证为入口或机位",
+        "method": "逐条核对本地 Anitabi 快照点位名称、坐标与区政府／管理机构资料，剔除神奈川县川崎市与埼玉县点位",
+        "source_url": "https://www.tokyo-park.or.jp/park/shakujii/index.html",
+        "checked_at": "2026-12-18"
+      },
+      "withdrawn": false,
+      "change_log": [
+        {
+          "date": "2026-12-18",
+          "summary": "第二轮东京桌面审查纳入；访问细则与具体机位仍待现场核查。"
+        }
+      ],
+      "source_version": 1
+    },
+    {
+      "id": "loc-tokyo-akihabara-electric-town-plaza",
+      "name": "秋葉原駅電気街口与ラジオ会館前街面",
+      "lat": 35.6981,
+      "lon": 139.7725,
+      "city": "东京都",
+      "destination_id": "akihabara",
+      "anime_ids": [
+        "10380"
+      ],
+      "scene_ids": [
+        "scene-10380-6f39d21352f2",
+        "scene-10380-1b3506a33d5c",
+        "scene-10380-b3cc96b2d021"
+      ],
+      "source_url": "https://anitabi.cn/map?bangumiId=10380",
+      "source_ids": [
+        "anitabi-10380"
+      ],
+      "reviewed_at": "2026-12-18",
+      "content_level": "basic",
+      "upstream": [
+        {
+          "provider": "anitabi",
+          "anime_id": "10380",
+          "record_id": "6f39d21352f2497fcdf2194e1646a1e288d58fab",
+          "source_url": "https://anitabi.cn/map?bangumiId=10380",
+          "source_snapshot": "2026-07-24",
+          "original_city": "千代田区",
+          "original_name": "秋葉原駅（電気街口）",
+          "lat": 35.6981,
+          "lon": 139.7725
+        },
+        {
+          "provider": "anitabi",
+          "anime_id": "10380",
+          "record_id": "1b3506a33d5c09d7866b4171aa6dfddfd3b32323",
+          "source_url": "https://anitabi.cn/map?bangumiId=10380",
+          "source_snapshot": "2026-07-24",
+          "original_city": "千代田区",
+          "original_name": "秋葉原駅電気街口（西側）",
+          "lat": 35.6991,
+          "lon": 139.7725
+        },
+        {
+          "provider": "anitabi",
+          "anime_id": "10380",
+          "record_id": "b3cc96b2d021cb5f1b144a9c1987084e5fe08a66",
+          "source_url": "https://anitabi.cn/map?bangumiId=10380",
+          "source_snapshot": "2026-07-24",
+          "original_city": "千代田区",
+          "original_name": "秋葉原​ラジオ​会館",
+          "lat": 35.6981,
+          "lon": 139.7718
+        }
+      ],
+      "aliases": [],
+      "access": {
+        "summary": "仅将秋叶原站电气街口外公共广场及大楼外观纳入；商业大楼屋顶非日常开放区域，请勿阻碍店铺出入口。 出发前复查官方说明与现场告示。",
+        "status": "unknown",
+        "source_url": "https://www.jreast.co.jp/",
+        "checked_at": "2026-12-18",
+        "hours": null,
+        "fees": null
+      },
+      "viewpoint": "来源坐标用于定位现实地点，未独立核实原作对应机位；只能从允许停留的公共区域观察。",
+      "entry": "按现场标识使用公共入口；闸内、收费园区、封闭区域及活动区不因本条目而免票或默认开放。",
+      "geography": {
+        "status": "desk_reviewed",
+        "scope": "东京都行政范围内具体公共设施或街面；来源点坐标未验证为入口或机位",
+        "method": "逐条核对本地 Anitabi 快照点位名称、坐标与区政府／管理机构资料，剔除神奈川县川崎市与埼玉县点位",
+        "source_url": "https://www.jreast.co.jp/",
+        "checked_at": "2026-12-18"
+      },
+      "withdrawn": false,
+      "change_log": [
+        {
+          "date": "2026-12-18",
+          "summary": "第二轮东京桌面审查纳入；访问细则与具体机位仍待现场核查。"
+        }
+      ],
+      "source_version": 1
+    },
+    {
+      "id": "loc-tokyo-akihabara-udx-deck",
+      "name": "秋葉原UDX外侧歩行者デッキ与陆桥",
+      "lat": 35.6995,
+      "lon": 139.7727,
+      "city": "东京都",
+      "destination_id": "akihabara",
+      "anime_ids": [
+        "10380"
+      ],
+      "scene_ids": [
+        "scene-10380-b0fe4ed91822",
+        "scene-10380-692d5d115685"
+      ],
+      "source_url": "https://anitabi.cn/map?bangumiId=10380",
+      "source_ids": [
+        "anitabi-10380",
+        "chiyoda-city-parks-bridges"
+      ],
+      "reviewed_at": "2026-12-18",
+      "content_level": "basic",
+      "upstream": [
+        {
+          "provider": "anitabi",
+          "anime_id": "10380",
+          "record_id": "b0fe4ed91822f35578ecf328e9ffe67684902c10",
+          "source_url": "https://anitabi.cn/map?bangumiId=10380",
+          "source_snapshot": "2026-07-24",
+          "original_city": "千代田区",
+          "original_name": "UDX ダイビル周辺2（陸橋）",
+          "lat": 35.6995,
+          "lon": 139.7727
+        },
+        {
+          "provider": "anitabi",
+          "anime_id": "10380",
+          "record_id": "692d5d1156858a90527681abe95a407c979e738e",
+          "source_url": "https://anitabi.cn/map?bangumiId=10380",
+          "source_snapshot": "2026-07-24",
+          "original_city": "千代田区",
+          "original_name": "UDX ダイビル周辺3（陸橋下）",
+          "lat": 35.6995,
+          "lon": 139.7723
+        }
+      ],
+      "aliases": [],
+      "access": {
+        "summary": "连接秋叶原站北侧的半户外步行连廊；物业管理范围内禁止三脚架或商业摄影，遇活动封闭按引导绕行。 出发前复查官方说明与现场告示。",
+        "status": "unknown",
+        "source_url": "https://www.city.chiyoda.lg.jp/shisetsu/koen/017.html",
+        "checked_at": "2026-12-18",
+        "hours": null,
+        "fees": null
+      },
+      "viewpoint": "来源坐标用于定位现实地点，未独立核实原作对应机位；只能从允许停留的公共区域观察。",
+      "entry": "按现场标识使用公共入口；闸内、收费园区、封闭区域及活动区不因本条目而免票或默认开放。",
+      "geography": {
+        "status": "desk_reviewed",
+        "scope": "东京都行政范围内具体公共设施或街面；来源点坐标未验证为入口或机位",
+        "method": "逐条核对本地 Anitabi 快照点位名称、坐标与区政府／管理机构资料，剔除神奈川县川崎市与埼玉县点位",
+        "source_url": "https://www.city.chiyoda.lg.jp/shisetsu/koen/017.html",
+        "checked_at": "2026-12-18"
+      },
+      "withdrawn": false,
+      "change_log": [
+        {
+          "date": "2026-12-18",
+          "summary": "第二轮东京桌面审查纳入；访问细则与具体机位仍待现场核查。"
+        }
+      ],
+      "source_version": 1
+    },
+    {
+      "id": "loc-tokyo-chiyoda-horin-park",
+      "name": "千代田区立芳林公園",
+      "lat": 35.7017,
+      "lon": 139.7698,
+      "city": "东京都",
+      "destination_id": "akihabara",
+      "anime_ids": [
+        "10380"
+      ],
+      "scene_ids": [
+        "scene-10380-3e4cd5321a2c"
+      ],
+      "source_url": "https://anitabi.cn/map?bangumiId=10380",
+      "source_ids": [
+        "anitabi-10380",
+        "chiyoda-city-parks-bridges"
+      ],
+      "reviewed_at": "2026-12-18",
+      "content_level": "basic",
+      "upstream": [
+        {
+          "provider": "anitabi",
+          "anime_id": "10380",
+          "record_id": "3e4cd5321a2cba415bb64f6dc6429bcb3e45f431",
+          "source_url": "https://anitabi.cn/map?bangumiId=10380",
+          "source_snapshot": "2026-07-24",
+          "original_city": "千代田区",
+          "original_name": "千代田区立芳林公園",
+          "lat": 35.7017,
+          "lon": 139.7698
+        }
+      ],
+      "aliases": [],
+      "access": {
+        "summary": "外神田片区区立公园（毗邻小学）；有开闭园时段与园区使用规则，严禁向校园方向拍摄或打扰学童。 出发前复查官方说明与现场告示。",
+        "status": "unknown",
+        "source_url": "https://www.city.chiyoda.lg.jp/shisetsu/koen/017.html",
+        "checked_at": "2026-12-18",
+        "hours": null,
+        "fees": null
+      },
+      "viewpoint": "来源坐标用于定位现实地点，未独立核实原作对应机位；只能从允许停留的公共区域观察。",
+      "entry": "按现场标识使用公共入口；闸内、收费园区、封闭区域及活动区不因本条目而免票或默认开放。",
+      "geography": {
+        "status": "desk_reviewed",
+        "scope": "东京都行政范围内具体公共设施或街面；来源点坐标未验证为入口或机位",
+        "method": "逐条核对本地 Anitabi 快照点位名称、坐标与区政府／管理机构资料，剔除神奈川县川崎市与埼玉县点位",
+        "source_url": "https://www.city.chiyoda.lg.jp/shisetsu/koen/017.html",
+        "checked_at": "2026-12-18"
+      },
+      "withdrawn": false,
+      "change_log": [
+        {
+          "date": "2026-12-18",
+          "summary": "第二轮东京桌面审查纳入；访问细则与具体机位仍待现场核查。"
+        }
+      ],
+      "source_version": 1
+    },
+    {
+      "id": "loc-tokyo-yanagimori-shrine-fureai",
+      "name": "神田ふれあい橋与柳森神社",
+      "lat": 35.6967,
+      "lon": 139.7734,
+      "city": "东京都",
+      "destination_id": "akihabara",
+      "anime_ids": [
+        "10380"
+      ],
+      "scene_ids": [
+        "scene-10380-091c642019db",
+        "scene-10380-a7bec3dc9be0"
+      ],
+      "source_url": "https://anitabi.cn/map?bangumiId=10380",
+      "source_ids": [
+        "anitabi-10380",
+        "chiyoda-city-parks-bridges"
+      ],
+      "reviewed_at": "2026-12-18",
+      "content_level": "basic",
+      "upstream": [
+        {
+          "provider": "anitabi",
+          "anime_id": "10380",
+          "record_id": "091c642019db2fce654979593ad99aae3448fd85",
+          "source_url": "https://anitabi.cn/map?bangumiId=10380",
+          "source_snapshot": "2026-07-24",
+          "original_city": "千代田区",
+          "original_name": "柳森神社",
+          "lat": 35.6967,
+          "lon": 139.7734
+        },
+        {
+          "provider": "anitabi",
+          "anime_id": "10380",
+          "record_id": "a7bec3dc9be027467760a8faf1fa13a8cca97ead",
+          "source_url": "https://anitabi.cn/map?bangumiId=10380",
+          "source_snapshot": "2026-07-24",
+          "original_city": "千代田区",
+          "original_name": "神田ふれあい橋",
+          "lat": 35.6968,
+          "lon": 139.7732
+        }
+      ],
+      "aliases": [],
+      "access": {
+        "summary": "神田川步行桥与南岸神社境内；桥面较窄，请礼让通勤行人并遵守神社参拜与安静要求。 出发前复查官方说明与现场告示。",
+        "status": "unknown",
+        "source_url": "https://www.city.chiyoda.lg.jp/shisetsu/koen/017.html",
+        "checked_at": "2026-12-18",
+        "hours": null,
+        "fees": null
+      },
+      "viewpoint": "来源坐标用于定位现实地点，未独立核实原作对应机位；只能从允许停留的公共区域观察。",
+      "entry": "按现场标识使用公共入口；闸内、收费园区、封闭区域及活动区不因本条目而免票或默认开放。",
+      "geography": {
+        "status": "desk_reviewed",
+        "scope": "东京都行政范围内具体公共设施或街面；来源点坐标未验证为入口或机位",
+        "method": "逐条核对本地 Anitabi 快照点位名称、坐标与区政府／管理机构资料，剔除神奈川县川崎市与埼玉县点位",
+        "source_url": "https://www.city.chiyoda.lg.jp/shisetsu/koen/017.html",
+        "checked_at": "2026-12-18"
+      },
+      "withdrawn": false,
+      "change_log": [
+        {
+          "date": "2026-12-18",
+          "summary": "第二轮东京桌面审查纳入；访问细则与具体机位仍待现场核查。"
+        }
+      ],
+      "source_version": 1
+    },
+    {
+      "id": "loc-tokyo-kinshi-park",
+      "name": "墨田区立錦糸公園",
+      "lat": 35.6989,
+      "lon": 139.8152,
+      "city": "东京都",
+      "destination_id": "sumida",
+      "anime_ids": [
+        "364450"
+      ],
+      "scene_ids": [
+        "scene-364450-1bcff4d7ccde",
+        "scene-364450-81d6e7a95dce",
+        "scene-364450-370584d19fdc"
+      ],
+      "source_url": "https://anitabi.cn/map?bangumiId=364450",
+      "source_ids": [
+        "anitabi-364450",
+        "sumida-city-parks"
+      ],
+      "reviewed_at": "2026-12-18",
+      "content_level": "basic",
+      "upstream": [
+        {
+          "provider": "anitabi",
+          "anime_id": "364450",
+          "record_id": "1bcff4d7ccde40ceb3c000953924bea0f7f4a600",
+          "source_url": "https://anitabi.cn/map?bangumiId=364450",
+          "source_snapshot": "2026-07-24",
+          "original_city": "东京都",
+          "original_name": "錦糸公園",
+          "lat": 35.6989,
+          "lon": 139.8152
+        },
+        {
+          "provider": "anitabi",
+          "anime_id": "364450",
+          "record_id": "81d6e7a95dce7b36d2827daf764615bc2c4ed6e9",
+          "source_url": "https://anitabi.cn/map?bangumiId=364450",
+          "source_snapshot": "2026-07-24",
+          "original_city": "东京都",
+          "original_name": "锦糸公园",
+          "lat": 35.6989,
+          "lon": 139.8152
+        },
+        {
+          "provider": "anitabi",
+          "anime_id": "364450",
+          "record_id": "370584d19fdc5da9f4092b7cf0409a4e1b3ff35e",
+          "source_url": "https://anitabi.cn/map?bangumiId=364450",
+          "source_snapshot": "2026-07-24",
+          "original_city": "东京都",
+          "original_name": "錦糸町錦糸公園",
+          "lat": 35.699,
+          "lon": 139.8149
+        }
+      ],
+      "aliases": [],
+      "access": {
+        "summary": "锦糸町站北口区立公园公共草坪与步道；球场等预约设施不因本条目开放。 出发前复查官方说明与现场告示。",
+        "status": "unknown",
+        "source_url": "https://www.city.sumida.lg.jp/shisetsu_info/koen/kunai_park_annai/sumida_park/kinshi.html",
+        "checked_at": "2026-12-18",
+        "hours": null,
+        "fees": null
+      },
+      "viewpoint": "来源坐标用于定位现实地点，未独立核实原作对应机位；只能从允许停留的公共区域观察。",
+      "entry": "按现场标识使用公共入口；闸内、收费园区、封闭区域及活动区不因本条目而免票或默认开放。",
+      "geography": {
+        "status": "desk_reviewed",
+        "scope": "东京都行政范围内具体公共设施或街面；来源点坐标未验证为入口或机位",
+        "method": "逐条核对本地 Anitabi 快照点位名称、坐标与区政府／管理机构资料，剔除神奈川县川崎市与埼玉县点位",
+        "source_url": "https://www.city.sumida.lg.jp/shisetsu_info/koen/kunai_park_annai/sumida_park/kinshi.html",
+        "checked_at": "2026-12-18"
+      },
+      "withdrawn": false,
+      "change_log": [
+        {
+          "date": "2026-12-18",
+          "summary": "第二轮东京桌面审查纳入；访问细则与具体机位仍待现场核查。"
+        }
+      ],
+      "source_version": 1
+    },
+    {
+      "id": "loc-tokyo-oshiage-soramachi-plaza",
+      "name": "押上駅前・東京ソラマチひろば公共广场",
+      "lat": 35.7105,
+      "lon": 139.8132,
+      "city": "东京都",
+      "destination_id": "sumida",
+      "anime_ids": [
+        "364450"
+      ],
+      "scene_ids": [
+        "scene-364450-6ca1e6927c02",
+        "scene-364450-b787a40b5c45",
+        "scene-364450-906dc20b0aec"
+      ],
+      "source_url": "https://anitabi.cn/map?bangumiId=364450",
+      "source_ids": [
+        "anitabi-364450"
+      ],
+      "reviewed_at": "2026-12-18",
+      "content_level": "basic",
+      "upstream": [
+        {
+          "provider": "anitabi",
+          "anime_id": "364450",
+          "record_id": "6ca1e6927c02657d71417895935f516f445ac4f1",
+          "source_url": "https://anitabi.cn/map?bangumiId=364450",
+          "source_snapshot": "2026-07-24",
+          "original_city": "东京都",
+          "original_name": "押上駅前",
+          "lat": 35.7105,
+          "lon": 139.8132
+        },
+        {
+          "provider": "anitabi",
+          "anime_id": "364450",
+          "record_id": "b787a40b5c45842c66c2027b6cc6f80fd41f3a01",
+          "source_url": "https://anitabi.cn/map?bangumiId=364450",
+          "source_snapshot": "2026-07-24",
+          "original_city": "东京都",
+          "original_name": "ソラマチひろば",
+          "lat": 35.7098,
+          "lon": 139.8115
+        },
+        {
+          "provider": "anitabi",
+          "anime_id": "364450",
+          "record_id": "906dc20b0aecfa0e68e3fc60b3c9e080e40711c5",
+          "source_url": "https://anitabi.cn/map?bangumiId=364450",
+          "source_snapshot": "2026-07-24",
+          "original_city": "东京都",
+          "original_name": "スカイツリー（作中：旧電波塔）",
+          "lat": 35.71,
+          "lon": 139.8106
+        }
+      ],
+      "aliases": [],
+      "access": {
+        "summary": "押上站外与晴空街道地面公共广场外观；展望台与水族馆需另行购票预约，不包含在本公共外观条目中。 出发前复查官方说明与现场告示。",
+        "status": "unknown",
+        "source_url": "https://www.tokyo-solamachi.jp/",
+        "checked_at": "2026-12-18",
+        "hours": null,
+        "fees": null
+      },
+      "viewpoint": "来源坐标用于定位现实地点，未独立核实原作对应机位；只能从允许停留的公共区域观察。",
+      "entry": "按现场标识使用公共入口；闸内、收费园区、封闭区域及活动区不因本条目而免票或默认开放。",
+      "geography": {
+        "status": "desk_reviewed",
+        "scope": "东京都行政范围内具体公共设施或街面；来源点坐标未验证为入口或机位",
+        "method": "逐条核对本地 Anitabi 快照点位名称、坐标与区政府／管理机构资料，剔除神奈川县川崎市与埼玉县点位",
+        "source_url": "https://www.tokyo-solamachi.jp/",
+        "checked_at": "2026-12-18"
+      },
+      "withdrawn": false,
+      "change_log": [
+        {
+          "date": "2026-12-18",
+          "summary": "第二轮东京桌面审查纳入；访问细则与具体机位仍待现场核查。"
+        }
+      ],
+      "source_version": 1
+    },
+    {
+      "id": "loc-tokyo-sumida-park-makurabashi",
+      "name": "墨田区立隅田公園与枕橋周边",
+      "lat": 35.7137,
+      "lon": 139.8049,
+      "city": "东京都",
+      "destination_id": "sumida",
+      "anime_ids": [
+        "364450"
+      ],
+      "scene_ids": [
+        "scene-364450-e71f1ce20eeb",
+        "scene-364450-52e3bb500c82"
+      ],
+      "source_url": "https://anitabi.cn/map?bangumiId=364450",
+      "source_ids": [
+        "anitabi-364450",
+        "sumida-city-parks"
+      ],
+      "reviewed_at": "2026-12-18",
+      "content_level": "basic",
+      "upstream": [
+        {
+          "provider": "anitabi",
+          "anime_id": "364450",
+          "record_id": "e71f1ce20eebb4d0819a9404b01ebf88fb103ef1",
+          "source_url": "https://anitabi.cn/map?bangumiId=364450",
+          "source_snapshot": "2026-07-24",
+          "original_city": "东京都",
+          "original_name": "隅田公園　魚つり場",
+          "lat": 35.7137,
+          "lon": 139.8049
+        },
+        {
+          "provider": "anitabi",
+          "anime_id": "364450",
+          "record_id": "52e3bb500c82356b8f41a20eda97156ef4a3b059",
+          "source_url": "https://anitabi.cn/map?bangumiId=364450",
+          "source_snapshot": "2026-07-24",
+          "original_city": "东京都",
+          "original_name": "枕橋",
+          "lat": 35.7112,
+          "lon": 139.8022
+        }
+      ],
+      "aliases": [],
+      "access": {
+        "summary": "隅田川东岸常设公园与枕桥公共步道（不含已结束的期间限定活动摊位）；花火大会及樱花季以现场管制为准。 出发前复查官方说明与现场告示。",
+        "status": "unknown",
+        "source_url": "https://www.city.sumida.lg.jp/shisetsu_info/koen/kunai_park_annai/sumida_park/kinshi.html",
+        "checked_at": "2026-12-18",
+        "hours": null,
+        "fees": null
+      },
+      "viewpoint": "来源坐标用于定位现实地点，未独立核实原作对应机位；只能从允许停留的公共区域观察。",
+      "entry": "按现场标识使用公共入口；闸内、收费园区、封闭区域及活动区不因本条目而免票或默认开放。",
+      "geography": {
+        "status": "desk_reviewed",
+        "scope": "东京都行政范围内具体公共设施或街面；来源点坐标未验证为入口或机位",
+        "method": "逐条核对本地 Anitabi 快照点位名称、坐标与区政府／管理机构资料，剔除神奈川县川崎市与埼玉县点位",
+        "source_url": "https://www.city.sumida.lg.jp/shisetsu_info/koen/kunai_park_annai/sumida_park/kinshi.html",
+        "checked_at": "2026-12-18"
+      },
+      "withdrawn": false,
+      "change_log": [
+        {
+          "date": "2026-12-18",
+          "summary": "第二轮东京桌面审查纳入；访问细则与具体机位仍待现场核查。"
+        }
+      ],
+      "source_version": 1
+    },
+    {
+      "id": "loc-tokyo-ryogoku-info-exterior",
+      "name": "両国駅西口公共街面（観光案内所前）",
+      "lat": 35.6962,
+      "lon": 139.7926,
+      "city": "东京都",
+      "destination_id": "sumida",
+      "anime_ids": [
+        "364450"
+      ],
+      "scene_ids": [
+        "scene-364450-7321ac2b70ce"
+      ],
+      "source_url": "https://anitabi.cn/map?bangumiId=364450",
+      "source_ids": [
+        "anitabi-364450"
+      ],
+      "reviewed_at": "2026-12-18",
+      "content_level": "basic",
+      "upstream": [
+        {
+          "provider": "anitabi",
+          "anime_id": "364450",
+          "record_id": "7321ac2b70ce9062ff741f884f4ccb92aafc9906",
+          "source_url": "https://anitabi.cn/map?bangumiId=364450",
+          "source_snapshot": "2026-07-24",
+          "original_city": "东京都",
+          "original_name": "両国観光案内所",
+          "lat": 35.6962,
+          "lon": 139.7926
+        }
+      ],
+      "aliases": [],
+      "access": {
+        "summary": "两国站西口外侧公共人行区域；馆内咨询与餐饮店铺营业时间需另行核查。 出发前复查官方说明与现场告示。",
+        "status": "unknown",
+        "source_url": "https://www.jreast.co.jp/",
+        "checked_at": "2026-12-18",
+        "hours": null,
+        "fees": null
+      },
+      "viewpoint": "来源坐标用于定位现实地点，未独立核实原作对应机位；只能从允许停留的公共区域观察。",
+      "entry": "按现场标识使用公共入口；闸内、收费园区、封闭区域及活动区不因本条目而免票或默认开放。",
+      "geography": {
+        "status": "desk_reviewed",
+        "scope": "东京都行政范围内具体公共设施或街面；来源点坐标未验证为入口或机位",
+        "method": "逐条核对本地 Anitabi 快照点位名称、坐标与区政府／管理机构资料，剔除神奈川县川崎市与埼玉县点位",
+        "source_url": "https://www.jreast.co.jp/",
+        "checked_at": "2026-12-18"
+      },
+      "withdrawn": false,
+      "change_log": [
+        {
+          "date": "2026-12-18",
+          "summary": "第二轮东京桌面审查纳入；访问细则与具体机位仍待现场核查。"
+        }
+      ],
+      "source_version": 1
+    },
+    {
+      "id": "loc-tokyo-mikan-shimokita",
+      "name": "ミカン下北 外侧公共阶梯",
+      "lat": 35.6614,
+      "lon": 139.6682,
+      "city": "东京都",
+      "destination_id": "shimokitazawa",
+      "anime_ids": [
+        "431767"
+      ],
+      "scene_ids": [
+        "scene-431767-89e9ff0b538d"
+      ],
+      "source_url": "https://anitabi.cn/map?bangumiId=431767",
+      "source_ids": [
+        "anitabi-431767"
+      ],
+      "reviewed_at": "2026-12-18",
+      "content_level": "basic",
+      "upstream": [
+        {
+          "provider": "anitabi",
+          "anime_id": "431767",
+          "record_id": "89e9ff0b538d6e29975d1dca6ba470c1424c92d8",
+          "source_url": "https://anitabi.cn/map?bangumiId=431767",
+          "source_snapshot": "2026-07-24",
+          "original_city": "川崎市",
+          "original_name": "ミカン下北 階段",
+          "lat": 35.6614,
+          "lon": 139.6682
+        }
+      ],
+      "aliases": [],
+      "access": {
+        "summary": "京王井之头线下北泽站高架下商业街外侧阶梯（东京都世田谷区；上游误标川崎市）；通道狭窄，请勿阻塞楼梯与店铺入口。 出发前复查官方说明与现场告示。",
+        "status": "unknown",
+        "source_url": "https://www.city.setagaya.lg.jp/",
+        "checked_at": "2026-12-18",
+        "hours": null,
+        "fees": null
+      },
+      "viewpoint": "来源坐标用于定位现实地点，未独立核实原作对应机位；只能从允许停留的公共区域观察。",
+      "entry": "按现场标识使用公共入口；闸内、收费园区、封闭区域及活动区不因本条目而免票或默认开放。",
+      "geography": {
+        "status": "desk_reviewed",
+        "scope": "东京都行政范围内具体公共设施或街面；来源点坐标未验证为入口或机位",
+        "method": "逐条核对本地 Anitabi 快照点位名称、坐标与区政府／管理机构资料，剔除神奈川县川崎市与埼玉县点位",
+        "source_url": "https://www.city.setagaya.lg.jp/",
+        "checked_at": "2026-12-18"
+      },
+      "withdrawn": false,
+      "change_log": [
+        {
+          "date": "2026-12-18",
+          "summary": "第二轮东京桌面审查纳入；访问细则与具体机位仍待现场核查。"
+        }
+      ],
+      "source_version": 1
+    },
+    {
+      "id": "loc-tokyo-shibuya-sakuragaoka-slope",
+      "name": "渋谷さくら坂",
+      "lat": 35.6565,
+      "lon": 139.7008,
+      "city": "东京都",
+      "destination_id": "shibuya",
+      "anime_ids": [
+        "431767"
+      ],
+      "scene_ids": [
+        "scene-431767-91176ae594b0"
+      ],
+      "source_url": "https://anitabi.cn/map?bangumiId=431767",
+      "source_ids": [
+        "anitabi-431767"
+      ],
+      "reviewed_at": "2026-12-18",
+      "content_level": "basic",
+      "upstream": [
+        {
+          "provider": "anitabi",
+          "anime_id": "431767",
+          "record_id": "91176ae594b0b94ba9f6c07bef346e45acf0ac7f",
+          "source_url": "https://anitabi.cn/map?bangumiId=431767",
+          "source_snapshot": "2026-07-24",
+          "original_city": "川崎市",
+          "original_name": "さくら坂",
+          "lat": 35.6565,
+          "lon": 139.7008
+        }
+      ],
+      "aliases": [],
+      "access": {
+        "summary": "涩谷站南西侧樱丘町公共坡道（东京都涩谷区）；坡道有车辆通行，严禁踏入车行道拍摄。 出发前复查官方说明与现场告示。",
+        "status": "unknown",
+        "source_url": "https://www.city.shibuya.tokyo.jp/",
+        "checked_at": "2026-12-18",
+        "hours": null,
+        "fees": null
+      },
+      "viewpoint": "来源坐标用于定位现实地点，未独立核实原作对应机位；只能从允许停留的公共区域观察。",
+      "entry": "按现场标识使用公共入口；闸内、收费园区、封闭区域及活动区不因本条目而免票或默认开放。",
+      "geography": {
+        "status": "desk_reviewed",
+        "scope": "东京都行政范围内具体公共设施或街面；来源点坐标未验证为入口或机位",
+        "method": "逐条核对本地 Anitabi 快照点位名称、坐标与区政府／管理机构资料，剔除神奈川县川崎市与埼玉县点位",
+        "source_url": "https://www.city.shibuya.tokyo.jp/",
+        "checked_at": "2026-12-18"
+      },
+      "withdrawn": false,
+      "change_log": [
+        {
+          "date": "2026-12-18",
+          "summary": "第二轮东京桌面审查纳入；访问细则与具体机位仍待现场核查。"
+        }
+      ],
+      "source_version": 1
+    },
+    {
+      "id": "loc-tokyo-shibuya-spain-slope",
+      "name": "渋谷スペイン坂",
+      "lat": 35.6615,
+      "lon": 139.6988,
+      "city": "东京都",
+      "destination_id": "shibuya",
+      "anime_ids": [
+        "431767"
+      ],
+      "scene_ids": [
+        "scene-431767-7c7e0e644d54"
+      ],
+      "source_url": "https://anitabi.cn/map?bangumiId=431767",
+      "source_ids": [
+        "anitabi-431767"
+      ],
+      "reviewed_at": "2026-12-18",
+      "content_level": "basic",
+      "upstream": [
+        {
+          "provider": "anitabi",
+          "anime_id": "431767",
+          "record_id": "7c7e0e644d541d3769f81ccedcf3f14f64aef5d0",
+          "source_url": "https://anitabi.cn/map?bangumiId=431767",
+          "source_snapshot": "2026-07-24",
+          "original_city": "川崎市",
+          "original_name": "スペイン坂",
+          "lat": 35.6615,
+          "lon": 139.6988
+        }
+      ],
+      "aliases": [],
+      "access": {
+        "summary": "涩谷宇田川町步行小坡道（东京都涩谷区）；两侧商户密集且路幅狭窄，仅可顺人流步行观察。 出发前复查官方说明与现场告示。",
+        "status": "unknown",
+        "source_url": "https://www.city.shibuya.tokyo.jp/",
+        "checked_at": "2026-12-18",
+        "hours": null,
+        "fees": null
+      },
+      "viewpoint": "来源坐标用于定位现实地点，未独立核实原作对应机位；只能从允许停留的公共区域观察。",
+      "entry": "按现场标识使用公共入口；闸内、收费园区、封闭区域及活动区不因本条目而免票或默认开放。",
+      "geography": {
+        "status": "desk_reviewed",
+        "scope": "东京都行政范围内具体公共设施或街面；来源点坐标未验证为入口或机位",
+        "method": "逐条核对本地 Anitabi 快照点位名称、坐标与区政府／管理机构资料，剔除神奈川县川崎市与埼玉县点位",
+        "source_url": "https://www.city.shibuya.tokyo.jp/",
+        "checked_at": "2026-12-18"
+      },
+      "withdrawn": false,
+      "change_log": [
+        {
+          "date": "2026-12-18",
+          "summary": "第二轮东京桌面审查纳入；访问细则与具体机位仍待现场核查。"
+        }
+      ],
+      "source_version": 1
+    },
+    {
+      "id": "loc-tokyo-nippon-budokan-front",
+      "name": "北の丸公園 日本武道館外公共区域",
+      "lat": 35.693,
+      "lon": 139.7491,
+      "city": "东京都",
+      "destination_id": "kudan",
+      "anime_ids": [
+        "431767",
+        "454684"
+      ],
+      "scene_ids": [
+        "scene-431767-6a86f9841781",
+        "scene-431767-ef87b5ce3714",
+        "scene-454684-50e9ad9f56c2",
+        "scene-454684-2cc1752bc12a"
+      ],
+      "source_url": "https://anitabi.cn/map?bangumiId=431767",
+      "source_ids": [
+        "anitabi-431767",
+        "anitabi-454684",
+        "kitanomaru-env"
+      ],
+      "reviewed_at": "2026-12-18",
+      "content_level": "basic",
+      "upstream": [
+        {
+          "provider": "anitabi",
+          "anime_id": "431767",
+          "record_id": "6a86f98417810709f1581cc099bcabc81cca3afc",
+          "source_url": "https://anitabi.cn/map?bangumiId=431767",
+          "source_snapshot": "2026-07-24",
+          "original_city": "川崎市",
+          "original_name": "武道館",
+          "lat": 35.693,
+          "lon": 139.7491
+        },
+        {
+          "provider": "anitabi",
+          "anime_id": "431767",
+          "record_id": "ef87b5ce37141e0e8ce1b7e2c8e26aed2fa64a8c",
+          "source_url": "https://anitabi.cn/map?bangumiId=431767",
+          "source_snapshot": "2026-07-24",
+          "original_city": "川崎市",
+          "original_name": "武道館",
+          "lat": 35.6933,
+          "lon": 139.7498
+        },
+        {
+          "provider": "anitabi",
+          "anime_id": "454684",
+          "record_id": "50e9ad9f56c2d6cde62b118b1d74dbfc35cf9811",
+          "source_url": "https://anitabi.cn/map?bangumiId=454684",
+          "source_snapshot": "2026-07-24",
+          "original_city": "东京都",
+          "original_name": "日本武道館前",
+          "lat": 35.6923,
+          "lon": 139.7509
+        },
+        {
+          "provider": "anitabi",
+          "anime_id": "454684",
+          "record_id": "2cc1752bc12a80c40bfb751829371628b080f55b",
+          "source_url": "https://anitabi.cn/map?bangumiId=454684",
+          "source_snapshot": "2026-07-24",
+          "original_city": "东京都",
+          "original_name": "日本武道館",
+          "lat": 35.6931,
+          "lon": 139.7492
+        }
+      ],
+      "aliases": [],
+      "access": {
+        "summary": "千代田区北之丸公园内场馆外围公共广场，同时关联《GIRLS BAND CRY》与《BanG Dream! Ave Mujica》；场馆内部及演出日围栏区仅限持票入场。 出发前复查官方说明与现场告示。",
+        "status": "unknown",
+        "source_url": "https://www.env.go.jp/garden/kokyogaien/2_guide/kitanomaru_area.html",
+        "checked_at": "2026-12-18",
+        "hours": null,
+        "fees": null
+      },
+      "viewpoint": "来源坐标用于定位现实地点，未独立核实原作对应机位；只能从允许停留的公共区域观察。",
+      "entry": "按现场标识使用公共入口；闸内、收费园区、封闭区域及活动区不因本条目而免票或默认开放。",
+      "geography": {
+        "status": "desk_reviewed",
+        "scope": "东京都行政范围内具体公共设施或街面；来源点坐标未验证为入口或机位",
+        "method": "逐条核对本地 Anitabi 快照点位名称、坐标与区政府／管理机构资料，剔除神奈川县川崎市与埼玉县点位",
+        "source_url": "https://www.env.go.jp/garden/kokyogaien/2_guide/kitanomaru_area.html",
+        "checked_at": "2026-12-18"
+      },
+      "withdrawn": false,
+      "change_log": [
+        {
+          "date": "2026-12-18",
+          "summary": "第二轮东京桌面审查纳入；访问细则与具体机位仍待现场核查。"
+        },
+        {
+          "date": "2026-12-18",
+          "summary": "跨作品共址归并：同一现实公共设施关联多部作品上游记录。"
+        }
+      ],
+      "source_version": 1
+    },
+    {
+      "id": "loc-tokyo-kitanomaru-tayasumon",
+      "name": "北の丸公園 田安門",
+      "lat": 35.6945,
+      "lon": 139.7492,
+      "city": "东京都",
+      "destination_id": "kudan",
+      "anime_ids": [
+        "454684"
+      ],
+      "scene_ids": [
+        "scene-454684-d0d30f9d9f3d"
+      ],
+      "source_url": "https://anitabi.cn/map?bangumiId=454684",
+      "source_ids": [
+        "anitabi-454684",
+        "kitanomaru-env"
+      ],
+      "reviewed_at": "2026-12-18",
+      "content_level": "basic",
+      "upstream": [
+        {
+          "provider": "anitabi",
+          "anime_id": "454684",
+          "record_id": "d0d30f9d9f3da974c4fccd26b45d582cb70b7787",
+          "source_url": "https://anitabi.cn/map?bangumiId=454684",
+          "source_snapshot": "2026-07-24",
+          "original_city": "东京都",
+          "original_name": "田安門",
+          "lat": 35.6945,
+          "lon": 139.7492
+        }
+      ],
+      "aliases": [],
+      "access": {
+        "summary": "北之丸公园北侧重要文化财城门公共通道；大型活动散场时人流密集，请按现场警备引导单向通行。 出发前复查官方说明与现场告示。",
+        "status": "unknown",
+        "source_url": "https://www.env.go.jp/garden/kokyogaien/2_guide/kitanomaru_area.html",
+        "checked_at": "2026-12-18",
+        "hours": null,
+        "fees": null
+      },
+      "viewpoint": "来源坐标用于定位现实地点，未独立核实原作对应机位；只能从允许停留的公共区域观察。",
+      "entry": "按现场标识使用公共入口；闸内、收费园区、封闭区域及活动区不因本条目而免票或默认开放。",
+      "geography": {
+        "status": "desk_reviewed",
+        "scope": "东京都行政范围内具体公共设施或街面；来源点坐标未验证为入口或机位",
+        "method": "逐条核对本地 Anitabi 快照点位名称、坐标与区政府／管理机构资料，剔除神奈川县川崎市与埼玉县点位",
+        "source_url": "https://www.env.go.jp/garden/kokyogaien/2_guide/kitanomaru_area.html",
+        "checked_at": "2026-12-18"
+      },
+      "withdrawn": false,
+      "change_log": [
+        {
+          "date": "2026-12-18",
+          "summary": "第二轮东京桌面审查纳入；访问细则与具体机位仍待现场核查。"
+        }
+      ],
+      "source_version": 1
+    },
+    {
+      "id": "loc-tokyo-sunshine-city-stairs",
+      "name": "サンシャインシティ外周步道与西北侧阶梯",
+      "lat": 35.7296,
+      "lon": 139.7185,
+      "city": "东京都",
+      "destination_id": "ikebukuro",
+      "anime_ids": [
+        "454684"
+      ],
+      "scene_ids": [
+        "scene-454684-81d879969581",
+        "scene-454684-a8031a82a991"
+      ],
+      "source_url": "https://anitabi.cn/map?bangumiId=454684",
+      "source_ids": [
+        "anitabi-454684"
+      ],
+      "reviewed_at": "2026-12-18",
+      "content_level": "basic",
+      "upstream": [
+        {
+          "provider": "anitabi",
+          "anime_id": "454684",
+          "record_id": "81d87996958158cd0844c841a495c0ca178b9895",
+          "source_url": "https://anitabi.cn/map?bangumiId=454684",
+          "source_snapshot": "2026-07-24",
+          "original_city": "东京都",
+          "original_name": "サンシャインシティ",
+          "lat": 35.7296,
+          "lon": 139.7185
+        },
+        {
+          "provider": "anitabi",
+          "anime_id": "454684",
+          "record_id": "a8031a82a9918b7af08a0bc1f2a3479550655969",
+          "source_url": "https://anitabi.cn/map?bangumiId=454684",
+          "source_snapshot": "2026-07-24",
+          "original_city": "东京都",
+          "original_name": "サンシャインシティ 西北側階段",
+          "lat": 35.7297,
+          "lon": 139.7185
+        }
+      ],
+      "aliases": [],
+      "access": {
+        "summary": "东池袋商业综合体外围公共连接阶梯；物业管理区域禁止长时间占道或商业拍摄。 出发前复查官方说明与现场告示。",
+        "status": "unknown",
+        "source_url": "https://www.city.toshima.lg.jp/",
+        "checked_at": "2026-12-18",
+        "hours": null,
+        "fees": null
+      },
+      "viewpoint": "来源坐标用于定位现实地点，未独立核实原作对应机位；只能从允许停留的公共区域观察。",
+      "entry": "按现场标识使用公共入口；闸内、收费园区、封闭区域及活动区不因本条目而免票或默认开放。",
+      "geography": {
+        "status": "desk_reviewed",
+        "scope": "东京都行政范围内具体公共设施或街面；来源点坐标未验证为入口或机位",
+        "method": "逐条核对本地 Anitabi 快照点位名称、坐标与区政府／管理机构资料，剔除神奈川县川崎市与埼玉县点位",
+        "source_url": "https://www.city.toshima.lg.jp/",
+        "checked_at": "2026-12-18"
+      },
+      "withdrawn": false,
+      "change_log": [
+        {
+          "date": "2026-12-18",
+          "summary": "第二轮东京桌面审查纳入；访问细则与具体机位仍待现场核查。"
+        }
+      ],
+      "source_version": 1
+    },
+    {
+      "id": "loc-tokyo-chitose-bridge",
+      "name": "目白通り 千登世橋与鬼子母神前停留場外侧",
+      "lat": 35.72,
+      "lon": 139.7131,
+      "city": "东京都",
+      "destination_id": "ikebukuro",
+      "anime_ids": [
+        "454684"
+      ],
+      "scene_ids": [
+        "scene-454684-3a63b45d4bb7",
+        "scene-454684-1103098ebd0c",
+        "scene-454684-06210041d99e"
+      ],
+      "source_url": "https://anitabi.cn/map?bangumiId=454684",
+      "source_ids": [
+        "anitabi-454684"
+      ],
+      "reviewed_at": "2026-12-18",
+      "content_level": "basic",
+      "upstream": [
+        {
+          "provider": "anitabi",
+          "anime_id": "454684",
+          "record_id": "3a63b45d4bb7bd1fab01bea43c56285cc59bfdd5",
+          "source_url": "https://anitabi.cn/map?bangumiId=454684",
+          "source_snapshot": "2026-07-24",
+          "original_city": "东京都",
+          "original_name": "千登世橋下",
+          "lat": 35.72,
+          "lon": 139.7131
+        },
+        {
+          "provider": "anitabi",
+          "anime_id": "454684",
+          "record_id": "1103098ebd0c91288c111e969194313649fbd14c",
+          "source_url": "https://anitabi.cn/map?bangumiId=454684",
+          "source_snapshot": "2026-07-24",
+          "original_city": "东京都",
+          "original_name": "千登世小橋",
+          "lat": 35.7187,
+          "lon": 139.7137
+        },
+        {
+          "provider": "anitabi",
+          "anime_id": "454684",
+          "record_id": "06210041d99eecb08cc7364775652552208dee9b",
+          "source_url": "https://anitabi.cn/map?bangumiId=454684",
+          "source_snapshot": "2026-07-24",
+          "original_city": "东京都",
+          "original_name": "鬼子母神前停留場",
+          "lat": 35.7201,
+          "lon": 139.7148
+        }
+      ],
+      "aliases": [],
+      "access": {
+        "summary": "丰岛区目白通跨线桥及都电荒川线（东京樱花路面电车）沿线公共步道；严禁进入电车轨行区或干扰乘客上下车。 出发前复查官方说明与现场告示。",
+        "status": "unknown",
+        "source_url": "https://www.kotsu.metro.tokyo.jp/",
+        "checked_at": "2026-12-18",
+        "hours": null,
+        "fees": null
+      },
+      "viewpoint": "来源坐标用于定位现实地点，未独立核实原作对应机位；只能从允许停留的公共区域观察。",
+      "entry": "按现场标识使用公共入口；闸内、收费园区、封闭区域及活动区不因本条目而免票或默认开放。",
+      "geography": {
+        "status": "desk_reviewed",
+        "scope": "东京都行政范围内具体公共设施或街面；来源点坐标未验证为入口或机位",
+        "method": "逐条核对本地 Anitabi 快照点位名称、坐标与区政府／管理机构资料，剔除神奈川县川崎市与埼玉县点位",
+        "source_url": "https://www.kotsu.metro.tokyo.jp/",
+        "checked_at": "2026-12-18"
+      },
+      "withdrawn": false,
+      "change_log": [
+        {
+          "date": "2026-12-18",
+          "summary": "第二轮东京桌面审查纳入；访问细则与具体机位仍待现场核查。"
+        }
+      ],
+      "source_version": 1
+    },
+    {
+      "id": "loc-tokyo-ochanomizu-bridge",
+      "name": "御茶ノ水橋与站前交叉口",
+      "lat": 35.7002,
+      "lon": 139.7636,
+      "city": "东京都",
+      "destination_id": "ochanomizu",
+      "anime_ids": [
+        "362577"
+      ],
+      "scene_ids": [
+        "scene-362577-ccec951d66fa",
+        "scene-362577-64cb62ea0270"
+      ],
+      "source_url": "https://anitabi.cn/map?bangumiId=362577",
+      "source_ids": [
+        "anitabi-362577",
+        "chiyoda-city-parks-bridges"
+      ],
+      "reviewed_at": "2026-12-18",
+      "content_level": "basic",
+      "upstream": [
+        {
+          "provider": "anitabi",
+          "anime_id": "362577",
+          "record_id": "ccec951d66fa76727444df5b81ce99e48dd9e30f",
+          "source_url": "https://anitabi.cn/map?bangumiId=362577",
+          "source_snapshot": "2026-07-24",
+          "original_city": "日本",
+          "original_name": "御茶ノ水橋",
+          "lat": 35.7002,
+          "lon": 139.7636
+        },
+        {
+          "provider": "anitabi",
+          "anime_id": "362577",
+          "record_id": "64cb62ea02707880dada3c64d19a36c07ca472d1",
+          "source_url": "https://anitabi.cn/map?bangumiId=362577",
+          "source_snapshot": "2026-07-24",
+          "original_city": "日本",
+          "original_name": "御茶ノ水交差点",
+          "lat": 35.7006,
+          "lon": 139.7638
+        }
+      ],
+      "aliases": [],
+      "access": {
+        "summary": "JR御茶之水站外跨神田川桥梁；周边长期有车站无障碍及桥梁整修工程，现场动线以施工围挡标识为准。 出发前复查官方说明与现场告示。",
+        "status": "unknown",
+        "source_url": "https://www.city.chiyoda.lg.jp/shisetsu/koen/017.html",
+        "checked_at": "2026-12-18",
+        "hours": null,
+        "fees": null
+      },
+      "viewpoint": "来源坐标用于定位现实地点，未独立核实原作对应机位；只能从允许停留的公共区域观察。",
+      "entry": "按现场标识使用公共入口；闸内、收费园区、封闭区域及活动区不因本条目而免票或默认开放。",
+      "geography": {
+        "status": "desk_reviewed",
+        "scope": "东京都行政范围内具体公共设施或街面；来源点坐标未验证为入口或机位",
+        "method": "逐条核对本地 Anitabi 快照点位名称、坐标与区政府／管理机构资料，剔除神奈川县川崎市与埼玉县点位",
+        "source_url": "https://www.city.chiyoda.lg.jp/shisetsu/koen/017.html",
+        "checked_at": "2026-12-18"
+      },
+      "withdrawn": false,
+      "change_log": [
+        {
+          "date": "2026-12-18",
+          "summary": "第二轮东京桌面审查纳入；访问细则与具体机位仍待现场核查。"
+        }
+      ],
+      "source_version": 1
+    },
+    {
+      "id": "loc-tokyo-bunkyo-motomachi-park",
+      "name": "文京区立元町公園",
+      "lat": 35.702,
+      "lon": 139.7582,
+      "city": "东京都",
+      "destination_id": "ochanomizu",
+      "anime_ids": [
+        "362577"
+      ],
+      "scene_ids": [
+        "scene-362577-83e26738fbab"
+      ],
+      "source_url": "https://anitabi.cn/map?bangumiId=362577",
+      "source_ids": [
+        "anitabi-362577",
+        "bunkyo-motomachi-park"
+      ],
+      "reviewed_at": "2026-12-18",
+      "content_level": "basic",
+      "upstream": [
+        {
+          "provider": "anitabi",
+          "anime_id": "362577",
+          "record_id": "83e26738fbab2ea8f3248eff653943f4bf07cbc1",
+          "source_url": "https://anitabi.cn/map?bangumiId=362577",
+          "source_snapshot": "2026-07-24",
+          "original_city": "日本",
+          "original_name": "文京区立元町公園",
+          "lat": 35.702,
+          "lon": 139.7582
+        }
+      ],
+      "aliases": [],
+      "access": {
+        "summary": "文京区本乡一丁目区立历史公园；如遇园区保育整修或夜间闭园，请仅在外侧公共坡道观察。 出发前复查官方说明与现场告示。",
+        "status": "unknown",
+        "source_url": "https://www.city.bunkyo.lg.jp/b035/p004721.html",
+        "checked_at": "2026-12-18",
+        "hours": null,
+        "fees": null
+      },
+      "viewpoint": "来源坐标用于定位现实地点，未独立核实原作对应机位；只能从允许停留的公共区域观察。",
+      "entry": "按现场标识使用公共入口；闸内、收费园区、封闭区域及活动区不因本条目而免票或默认开放。",
+      "geography": {
+        "status": "desk_reviewed",
+        "scope": "东京都行政范围内具体公共设施或街面；来源点坐标未验证为入口或机位",
+        "method": "逐条核对本地 Anitabi 快照点位名称、坐标与区政府／管理机构资料，剔除神奈川县川崎市与埼玉县点位",
+        "source_url": "https://www.city.bunkyo.lg.jp/b035/p004721.html",
+        "checked_at": "2026-12-18"
+      },
+      "withdrawn": false,
+      "change_log": [
+        {
+          "date": "2026-12-18",
+          "summary": "第二轮东京桌面审查纳入；访问细则与具体机位仍待现场核查。"
+        }
+      ],
+      "source_version": 1
     }
   ],
   "scenes": [
@@ -8922,6 +11250,1746 @@
       },
       "real_media": [],
       "checked_at": "2026-09-30"
+    },
+    {
+      "id": "scene-927-229d30a47178",
+      "anime_id": "927",
+      "location_id": "loc-tokyo-sangubashi-park",
+      "title": "参宮橋公園の桜 · 来源关联场景",
+      "episode": null,
+      "timecode": null,
+      "source_url": "https://anitabi.cn/map?bangumiId=927",
+      "source_ids": [
+        "anitabi-927"
+      ],
+      "match_status": "community_reported",
+      "match_summary": "Anitabi 社区标注；未独立比对原作，集数和机位不作确认。",
+      "upstream_record_id": "229d30a471788319617d04501254eb584d33a137",
+      "spoiler_level": "unspecified",
+      "media": {
+        "url": "",
+        "reference_url": "",
+        "type": "original_frame_unverified",
+        "display_allowed": false,
+        "download_allowed": false,
+        "share_allowed": false,
+        "attribution": "Anitabi 社区；单张素材来源及权利待核验",
+        "source_url": "https://anitabi.cn/map?bangumiId=927",
+        "rights_status": "origin_and_permissions_pending",
+        "checked_at": "2026-12-18"
+      },
+      "real_media": [],
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "scene-927-386e28ce35bc",
+      "anime_id": "927",
+      "location_id": "loc-tokyo-sangubashi-park",
+      "title": "参宮橋公園のブランコ · 来源关联场景",
+      "episode": null,
+      "timecode": null,
+      "source_url": "https://anitabi.cn/map?bangumiId=927",
+      "source_ids": [
+        "anitabi-927"
+      ],
+      "match_status": "community_reported",
+      "match_summary": "Anitabi 社区标注；未独立比对原作，集数和机位不作确认。",
+      "upstream_record_id": "386e28ce35bc34a97ba07020a2966fe97541b654",
+      "spoiler_level": "unspecified",
+      "media": {
+        "url": "",
+        "reference_url": "",
+        "type": "original_frame_unverified",
+        "display_allowed": false,
+        "download_allowed": false,
+        "share_allowed": false,
+        "attribution": "Anitabi 社区；单张素材来源及权利待核验",
+        "source_url": "https://anitabi.cn/map?bangumiId=927",
+        "rights_status": "origin_and_permissions_pending",
+        "checked_at": "2026-12-18"
+      },
+      "real_media": [],
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "scene-927-1d7358527095",
+      "anime_id": "927",
+      "location_id": "loc-tokyo-sangubashi-park",
+      "title": "参宮橋公園前三叉路 · 来源关联场景",
+      "episode": null,
+      "timecode": null,
+      "source_url": "https://anitabi.cn/map?bangumiId=927",
+      "source_ids": [
+        "anitabi-927"
+      ],
+      "match_status": "community_reported",
+      "match_summary": "Anitabi 社区标注；未独立比对原作，集数和机位不作确认。",
+      "upstream_record_id": "1d7358527095c86ed3e87e4e4f437a7eee25f071",
+      "spoiler_level": "unspecified",
+      "media": {
+        "url": "",
+        "reference_url": "",
+        "type": "original_frame_unverified",
+        "display_allowed": false,
+        "download_allowed": false,
+        "share_allowed": false,
+        "attribution": "Anitabi 社区；单张素材来源及权利待核验",
+        "source_url": "https://anitabi.cn/map?bangumiId=927",
+        "rights_status": "origin_and_permissions_pending",
+        "checked_at": "2026-12-18"
+      },
+      "real_media": [],
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "scene-927-149001bb12c7",
+      "anime_id": "927",
+      "location_id": "loc-tokyo-sangubashi-crossing-1",
+      "title": "参宮橋1号踏切（向こうに明里) · 来源关联场景",
+      "episode": null,
+      "timecode": null,
+      "source_url": "https://anitabi.cn/map?bangumiId=927",
+      "source_ids": [
+        "anitabi-927"
+      ],
+      "match_status": "community_reported",
+      "match_summary": "Anitabi 社区标注；未独立比对原作，集数和机位不作确认。",
+      "upstream_record_id": "149001bb12c729281061cbddbd9a0a6f71977e24",
+      "spoiler_level": "unspecified",
+      "media": {
+        "url": "",
+        "reference_url": "",
+        "type": "original_frame_unverified",
+        "display_allowed": false,
+        "download_allowed": false,
+        "share_allowed": false,
+        "attribution": "Anitabi 社区；单张素材来源及权利待核验",
+        "source_url": "https://anitabi.cn/map?bangumiId=927",
+        "rights_status": "origin_and_permissions_pending",
+        "checked_at": "2026-12-18"
+      },
+      "real_media": [],
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "scene-927-636d8e71f17f",
+      "anime_id": "927",
+      "location_id": "loc-tokyo-sangubashi-crossing-1",
+      "title": "参宮橋1号踏切（向こうに貴樹) · 来源关联场景",
+      "episode": null,
+      "timecode": null,
+      "source_url": "https://anitabi.cn/map?bangumiId=927",
+      "source_ids": [
+        "anitabi-927"
+      ],
+      "match_status": "community_reported",
+      "match_summary": "Anitabi 社区标注；未独立比对原作，集数和机位不作确认。",
+      "upstream_record_id": "636d8e71f17f75b03e0cfde61cab7ea9f9fbd712",
+      "spoiler_level": "unspecified",
+      "media": {
+        "url": "",
+        "reference_url": "",
+        "type": "original_frame_unverified",
+        "display_allowed": false,
+        "download_allowed": false,
+        "share_allowed": false,
+        "attribution": "Anitabi 社区；单张素材来源及权利待核验",
+        "source_url": "https://anitabi.cn/map?bangumiId=927",
+        "rights_status": "origin_and_permissions_pending",
+        "checked_at": "2026-12-18"
+      },
+      "real_media": [],
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "scene-927-0207f993eb8a",
+      "anime_id": "927",
+      "location_id": "loc-tokyo-yoyogi-hachiman-shrine",
+      "title": "代々木八幡の鳥居 · 来源关联场景",
+      "episode": null,
+      "timecode": null,
+      "source_url": "https://anitabi.cn/map?bangumiId=927",
+      "source_ids": [
+        "anitabi-927"
+      ],
+      "match_status": "community_reported",
+      "match_summary": "Anitabi 社区标注；未独立比对原作，集数和机位不作确认。",
+      "upstream_record_id": "0207f993eb8ab4db8c6456cb5b8cf73e5ad8fa62",
+      "spoiler_level": "unspecified",
+      "media": {
+        "url": "",
+        "reference_url": "",
+        "type": "original_frame_unverified",
+        "display_allowed": false,
+        "download_allowed": false,
+        "share_allowed": false,
+        "attribution": "Anitabi 社区；单张素材来源及权利待核验",
+        "source_url": "https://anitabi.cn/map?bangumiId=927",
+        "rights_status": "origin_and_permissions_pending",
+        "checked_at": "2026-12-18"
+      },
+      "real_media": [],
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "scene-927-e3c2a0303962",
+      "anime_id": "927",
+      "location_id": "loc-tokyo-yoyogi-hachiman-shrine",
+      "title": "代々木八幡へ続く階段 · 来源关联场景",
+      "episode": null,
+      "timecode": null,
+      "source_url": "https://anitabi.cn/map?bangumiId=927",
+      "source_ids": [
+        "anitabi-927"
+      ],
+      "match_status": "community_reported",
+      "match_summary": "Anitabi 社区标注；未独立比对原作，集数和机位不作确认。",
+      "upstream_record_id": "e3c2a0303962aa45409a6bbaa7e667dc59b99c78",
+      "spoiler_level": "unspecified",
+      "media": {
+        "url": "",
+        "reference_url": "",
+        "type": "original_frame_unverified",
+        "display_allowed": false,
+        "download_allowed": false,
+        "share_allowed": false,
+        "attribution": "Anitabi 社区；单张素材来源及权利待核验",
+        "source_url": "https://anitabi.cn/map?bangumiId=927",
+        "rights_status": "origin_and_permissions_pending",
+        "checked_at": "2026-12-18"
+      },
+      "real_media": [],
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "scene-927-aa804647c606",
+      "anime_id": "927",
+      "location_id": "loc-tokyo-hijiribashi",
+      "title": "聖橋 · 来源关联场景",
+      "episode": null,
+      "timecode": null,
+      "source_url": "https://anitabi.cn/map?bangumiId=927",
+      "source_ids": [
+        "anitabi-927"
+      ],
+      "match_status": "community_reported",
+      "match_summary": "Anitabi 社区标注；未独立比对原作，集数和机位不作确认。",
+      "upstream_record_id": "aa804647c606588149ad9e20bda3d3635f8e31ba",
+      "spoiler_level": "unspecified",
+      "media": {
+        "url": "",
+        "reference_url": "",
+        "type": "original_frame_unverified",
+        "display_allowed": false,
+        "download_allowed": false,
+        "share_allowed": false,
+        "attribution": "Anitabi 社区；单张素材来源及权利待核验",
+        "source_url": "https://anitabi.cn/map?bangumiId=927",
+        "rights_status": "origin_and_permissions_pending",
+        "checked_at": "2026-12-18"
+      },
+      "real_media": [],
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "scene-362577-b08bc2a5513f",
+      "anime_id": "362577",
+      "location_id": "loc-tokyo-hijiribashi",
+      "title": "聖橋 · 来源关联场景",
+      "episode": null,
+      "timecode": null,
+      "source_url": "https://anitabi.cn/map?bangumiId=362577",
+      "source_ids": [
+        "anitabi-362577"
+      ],
+      "match_status": "community_reported",
+      "match_summary": "Anitabi 社区标注；未独立比对原作，集数和机位不作确认。",
+      "upstream_record_id": "b08bc2a5513f94c49c4c88e736770bfbf5db9918",
+      "spoiler_level": "unspecified",
+      "media": {
+        "url": "",
+        "reference_url": "",
+        "type": "original_frame_unverified",
+        "display_allowed": false,
+        "download_allowed": false,
+        "share_allowed": false,
+        "attribution": "Anitabi 社区；单张素材来源及权利待核验",
+        "source_url": "https://anitabi.cn/map?bangumiId=362577",
+        "rights_status": "origin_and_permissions_pending",
+        "checked_at": "2026-12-18"
+      },
+      "real_media": [],
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "scene-58949-bf4f67c9d747",
+      "anime_id": "58949",
+      "location_id": "loc-tokyo-shinjuku-gyoen-sendagaya-gate",
+      "title": "千駄ヶ谷門 · 来源关联场景",
+      "episode": null,
+      "timecode": null,
+      "source_url": "https://anitabi.cn/map?bangumiId=58949",
+      "source_ids": [
+        "anitabi-58949"
+      ],
+      "match_status": "community_reported",
+      "match_summary": "Anitabi 社区标注；未独立比对原作，集数和机位不作确认。",
+      "upstream_record_id": "bf4f67c9d7470c0145e7de36d661da0dbea0e045",
+      "spoiler_level": "unspecified",
+      "media": {
+        "url": "",
+        "reference_url": "",
+        "type": "original_frame_unverified",
+        "display_allowed": false,
+        "download_allowed": false,
+        "share_allowed": false,
+        "attribution": "Anitabi 社区；单张素材来源及权利待核验",
+        "source_url": "https://anitabi.cn/map?bangumiId=58949",
+        "rights_status": "origin_and_permissions_pending",
+        "checked_at": "2026-12-18"
+      },
+      "real_media": [],
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "scene-58949-9eaf5d4a94e0",
+      "anime_id": "58949",
+      "location_id": "loc-tokyo-shinjuku-gyoen-sendagaya-gate",
+      "title": "千駄ヶ谷門付近 · 来源关联场景",
+      "episode": null,
+      "timecode": null,
+      "source_url": "https://anitabi.cn/map?bangumiId=58949",
+      "source_ids": [
+        "anitabi-58949"
+      ],
+      "match_status": "community_reported",
+      "match_summary": "Anitabi 社区标注；未独立比对原作，集数和机位不作确认。",
+      "upstream_record_id": "9eaf5d4a94e02df908fbb9e1d2e7a2e61c602758",
+      "spoiler_level": "unspecified",
+      "media": {
+        "url": "",
+        "reference_url": "",
+        "type": "original_frame_unverified",
+        "display_allowed": false,
+        "download_allowed": false,
+        "share_allowed": false,
+        "attribution": "Anitabi 社区；单张素材来源及权利待核验",
+        "source_url": "https://anitabi.cn/map?bangumiId=58949",
+        "rights_status": "origin_and_permissions_pending",
+        "checked_at": "2026-12-18"
+      },
+      "real_media": [],
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "scene-58949-cc92483a4ca3",
+      "anime_id": "58949",
+      "location_id": "loc-tokyo-shinjuku-gyoen-azumaya",
+      "title": "東屋 · 来源关联场景",
+      "episode": null,
+      "timecode": null,
+      "source_url": "https://anitabi.cn/map?bangumiId=58949",
+      "source_ids": [
+        "anitabi-58949"
+      ],
+      "match_status": "community_reported",
+      "match_summary": "Anitabi 社区标注；未独立比对原作，集数和机位不作确认。",
+      "upstream_record_id": "cc92483a4ca3a972ba1804a5e301daa75383da2a",
+      "spoiler_level": "unspecified",
+      "media": {
+        "url": "",
+        "reference_url": "",
+        "type": "original_frame_unverified",
+        "display_allowed": false,
+        "download_allowed": false,
+        "share_allowed": false,
+        "attribution": "Anitabi 社区；单张素材来源及权利待核验",
+        "source_url": "https://anitabi.cn/map?bangumiId=58949",
+        "rights_status": "origin_and_permissions_pending",
+        "checked_at": "2026-12-18"
+      },
+      "real_media": [],
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "scene-58949-6f4fb6e6737a",
+      "anime_id": "58949",
+      "location_id": "loc-tokyo-shinjuku-gyoen-azumaya",
+      "title": "藤棚 · 来源关联场景",
+      "episode": null,
+      "timecode": null,
+      "source_url": "https://anitabi.cn/map?bangumiId=58949",
+      "source_ids": [
+        "anitabi-58949"
+      ],
+      "match_status": "community_reported",
+      "match_summary": "Anitabi 社区标注；未独立比对原作，集数和机位不作确认。",
+      "upstream_record_id": "6f4fb6e6737aff44d2c56ff1592db01e50f57e24",
+      "spoiler_level": "unspecified",
+      "media": {
+        "url": "",
+        "reference_url": "",
+        "type": "original_frame_unverified",
+        "display_allowed": false,
+        "download_allowed": false,
+        "share_allowed": false,
+        "attribution": "Anitabi 社区；单张素材来源及权利待核验",
+        "source_url": "https://anitabi.cn/map?bangumiId=58949",
+        "rights_status": "origin_and_permissions_pending",
+        "checked_at": "2026-12-18"
+      },
+      "real_media": [],
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "scene-58949-95f5263de460",
+      "anime_id": "58949",
+      "location_id": "loc-tokyo-shinjuku-gyoen-azumaya",
+      "title": "タカオの渡る橋 · 来源关联场景",
+      "episode": null,
+      "timecode": null,
+      "source_url": "https://anitabi.cn/map?bangumiId=58949",
+      "source_ids": [
+        "anitabi-58949"
+      ],
+      "match_status": "community_reported",
+      "match_summary": "Anitabi 社区标注；未独立比对原作，集数和机位不作确认。",
+      "upstream_record_id": "95f5263de460270073082614ea034af80e912c04",
+      "spoiler_level": "unspecified",
+      "media": {
+        "url": "",
+        "reference_url": "",
+        "type": "original_frame_unverified",
+        "display_allowed": false,
+        "download_allowed": false,
+        "share_allowed": false,
+        "attribution": "Anitabi 社区；单张素材来源及权利待核验",
+        "source_url": "https://anitabi.cn/map?bangumiId=58949",
+        "rights_status": "origin_and_permissions_pending",
+        "checked_at": "2026-12-18"
+      },
+      "real_media": [],
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "scene-58949-8b10a2ed1612",
+      "anime_id": "58949",
+      "location_id": "loc-tokyo-shinjuku-gyoen-kyu-goryotei",
+      "title": "旧御涼亭 · 来源关联场景",
+      "episode": null,
+      "timecode": null,
+      "source_url": "https://anitabi.cn/map?bangumiId=58949",
+      "source_ids": [
+        "anitabi-58949"
+      ],
+      "match_status": "community_reported",
+      "match_summary": "Anitabi 社区标注；未独立比对原作，集数和机位不作确认。",
+      "upstream_record_id": "8b10a2ed161242165694f50980f01ff3e582b9d1",
+      "spoiler_level": "unspecified",
+      "media": {
+        "url": "",
+        "reference_url": "",
+        "type": "original_frame_unverified",
+        "display_allowed": false,
+        "download_allowed": false,
+        "share_allowed": false,
+        "attribution": "Anitabi 社区；单张素材来源及权利待核验",
+        "source_url": "https://anitabi.cn/map?bangumiId=58949",
+        "rights_status": "origin_and_permissions_pending",
+        "checked_at": "2026-12-18"
+      },
+      "real_media": [],
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "scene-58949-ea0c85256055",
+      "anime_id": "58949",
+      "location_id": "loc-tokyo-shinjuku-gyoen-shinjuku-gate",
+      "title": "新宿御苑 新宿門 · 来源关联场景",
+      "episode": null,
+      "timecode": null,
+      "source_url": "https://anitabi.cn/map?bangumiId=58949",
+      "source_ids": [
+        "anitabi-58949"
+      ],
+      "match_status": "community_reported",
+      "match_summary": "Anitabi 社区标注；未独立比对原作，集数和机位不作确认。",
+      "upstream_record_id": "ea0c852560554d9286eb84b0c182c2d3a3126063",
+      "spoiler_level": "unspecified",
+      "media": {
+        "url": "",
+        "reference_url": "",
+        "type": "original_frame_unverified",
+        "display_allowed": false,
+        "download_allowed": false,
+        "share_allowed": false,
+        "attribution": "Anitabi 社区；单张素材来源及权利待核验",
+        "source_url": "https://anitabi.cn/map?bangumiId=58949",
+        "rights_status": "origin_and_permissions_pending",
+        "checked_at": "2026-12-18"
+      },
+      "real_media": [],
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "scene-58949-dac8fe724e5b",
+      "anime_id": "58949",
+      "location_id": "loc-tokyo-shinjuku-gyoen-shinjuku-gate",
+      "title": "新宿門 · 来源关联场景",
+      "episode": null,
+      "timecode": null,
+      "source_url": "https://anitabi.cn/map?bangumiId=58949",
+      "source_ids": [
+        "anitabi-58949"
+      ],
+      "match_status": "community_reported",
+      "match_summary": "Anitabi 社区标注；未独立比对原作，集数和机位不作确认。",
+      "upstream_record_id": "dac8fe724e5bb06500b447046c7f18cf7707177b",
+      "spoiler_level": "unspecified",
+      "media": {
+        "url": "",
+        "reference_url": "",
+        "type": "original_frame_unverified",
+        "display_allowed": false,
+        "download_allowed": false,
+        "share_allowed": false,
+        "attribution": "Anitabi 社区；单张素材来源及权利待核验",
+        "source_url": "https://anitabi.cn/map?bangumiId=58949",
+        "rights_status": "origin_and_permissions_pending",
+        "checked_at": "2026-12-18"
+      },
+      "real_media": [],
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "scene-100444-3d29e387ac46",
+      "anime_id": "100444",
+      "location_id": "loc-tokyo-nerima-heisei-tsutsuji-park",
+      "title": "平成つつじ公園 · 来源关联场景",
+      "episode": null,
+      "timecode": null,
+      "source_url": "https://anitabi.cn/map?bangumiId=100444",
+      "source_ids": [
+        "anitabi-100444"
+      ],
+      "match_status": "community_reported",
+      "match_summary": "Anitabi 社区标注；未独立比对原作，集数和机位不作确认。",
+      "upstream_record_id": "3d29e387ac46a7e9015fd6c93d504b740f12b2c8",
+      "spoiler_level": "unspecified",
+      "media": {
+        "url": "",
+        "reference_url": "",
+        "type": "original_frame_unverified",
+        "display_allowed": false,
+        "download_allowed": false,
+        "share_allowed": false,
+        "attribution": "Anitabi 社区；单张素材来源及权利待核验",
+        "source_url": "https://anitabi.cn/map?bangumiId=100444",
+        "rights_status": "origin_and_permissions_pending",
+        "checked_at": "2026-12-18"
+      },
+      "real_media": [],
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "scene-100444-44ee34514d36",
+      "anime_id": "100444",
+      "location_id": "loc-tokyo-nerima-heisei-tsutsuji-park",
+      "title": "藤和ホール · 来源关联场景",
+      "episode": null,
+      "timecode": null,
+      "source_url": "https://anitabi.cn/map?bangumiId=100444",
+      "source_ids": [
+        "anitabi-100444"
+      ],
+      "match_status": "community_reported",
+      "match_summary": "Anitabi 社区标注；未独立比对原作，集数和机位不作确认。",
+      "upstream_record_id": "44ee34514d3670755097ac6523b8ec3a21a65f5f",
+      "spoiler_level": "unspecified",
+      "media": {
+        "url": "",
+        "reference_url": "",
+        "type": "original_frame_unverified",
+        "display_allowed": false,
+        "download_allowed": false,
+        "share_allowed": false,
+        "attribution": "Anitabi 社区；单张素材来源及权利待核验",
+        "source_url": "https://anitabi.cn/map?bangumiId=100444",
+        "rights_status": "origin_and_permissions_pending",
+        "checked_at": "2026-12-18"
+      },
+      "real_media": [],
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "scene-100444-90630cfb7501",
+      "anime_id": "100444",
+      "location_id": "loc-tokyo-nerima-heisei-tsutsuji-park",
+      "title": "待ち合わせ場所と演奏場所になります · 来源关联场景",
+      "episode": null,
+      "timecode": null,
+      "source_url": "https://anitabi.cn/map?bangumiId=100444",
+      "source_ids": [
+        "anitabi-100444"
+      ],
+      "match_status": "community_reported",
+      "match_summary": "Anitabi 社区标注；未独立比对原作，集数和机位不作确认。",
+      "upstream_record_id": "90630cfb7501b13adf293c2911c717b83430dd97",
+      "spoiler_level": "unspecified",
+      "media": {
+        "url": "",
+        "reference_url": "",
+        "type": "original_frame_unverified",
+        "display_allowed": false,
+        "download_allowed": false,
+        "share_allowed": false,
+        "attribution": "Anitabi 社区；单张素材来源及权利待核验",
+        "source_url": "https://anitabi.cn/map?bangumiId=100444",
+        "rights_status": "origin_and_permissions_pending",
+        "checked_at": "2026-12-18"
+      },
+      "real_media": [],
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "scene-100444-fbf0b43fa05f",
+      "anime_id": "100444",
+      "location_id": "loc-tokyo-shakujii-park",
+      "title": "石神井公園 · 来源关联场景",
+      "episode": null,
+      "timecode": null,
+      "source_url": "https://anitabi.cn/map?bangumiId=100444",
+      "source_ids": [
+        "anitabi-100444"
+      ],
+      "match_status": "community_reported",
+      "match_summary": "Anitabi 社区标注；未独立比对原作，集数和机位不作确认。",
+      "upstream_record_id": "fbf0b43fa05f8b71896aba27e1fe9c82b0829d85",
+      "spoiler_level": "unspecified",
+      "media": {
+        "url": "",
+        "reference_url": "",
+        "type": "original_frame_unverified",
+        "display_allowed": false,
+        "download_allowed": false,
+        "share_allowed": false,
+        "attribution": "Anitabi 社区；单张素材来源及权利待核验",
+        "source_url": "https://anitabi.cn/map?bangumiId=100444",
+        "rights_status": "origin_and_permissions_pending",
+        "checked_at": "2026-12-18"
+      },
+      "real_media": [],
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "scene-100444-806de7b702e2",
+      "anime_id": "100444",
+      "location_id": "loc-tokyo-shakujii-park",
+      "title": "石神井公园管理所附近 · 来源关联场景",
+      "episode": null,
+      "timecode": null,
+      "source_url": "https://anitabi.cn/map?bangumiId=100444",
+      "source_ids": [
+        "anitabi-100444"
+      ],
+      "match_status": "community_reported",
+      "match_summary": "Anitabi 社区标注；未独立比对原作，集数和机位不作确认。",
+      "upstream_record_id": "806de7b702e283e043eccab89213046247c23449",
+      "spoiler_level": "unspecified",
+      "media": {
+        "url": "",
+        "reference_url": "",
+        "type": "original_frame_unverified",
+        "display_allowed": false,
+        "download_allowed": false,
+        "share_allowed": false,
+        "attribution": "Anitabi 社区；单张素材来源及权利待核验",
+        "source_url": "https://anitabi.cn/map?bangumiId=100444",
+        "rights_status": "origin_and_permissions_pending",
+        "checked_at": "2026-12-18"
+      },
+      "real_media": [],
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "scene-431767-d928ce823454",
+      "anime_id": "431767",
+      "location_id": "loc-tokyo-shakujii-park",
+      "title": "都立石神井公園 · 来源关联场景",
+      "episode": null,
+      "timecode": null,
+      "source_url": "https://anitabi.cn/map?bangumiId=431767",
+      "source_ids": [
+        "anitabi-431767"
+      ],
+      "match_status": "community_reported",
+      "match_summary": "Anitabi 社区标注；未独立比对原作，集数和机位不作确认。",
+      "upstream_record_id": "d928ce82345420c82fe6dd5a2858004f9b82b13d",
+      "spoiler_level": "unspecified",
+      "media": {
+        "url": "",
+        "reference_url": "",
+        "type": "original_frame_unverified",
+        "display_allowed": false,
+        "download_allowed": false,
+        "share_allowed": false,
+        "attribution": "Anitabi 社区；单张素材来源及权利待核验",
+        "source_url": "https://anitabi.cn/map?bangumiId=431767",
+        "rights_status": "origin_and_permissions_pending",
+        "checked_at": "2026-12-18"
+      },
+      "real_media": [],
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "scene-100444-65ff3484c082",
+      "anime_id": "100444",
+      "location_id": "loc-tokyo-izumi-kobushi-park",
+      "title": "泉こぶし公園 · 来源关联场景",
+      "episode": null,
+      "timecode": null,
+      "source_url": "https://anitabi.cn/map?bangumiId=100444",
+      "source_ids": [
+        "anitabi-100444"
+      ],
+      "match_status": "community_reported",
+      "match_summary": "Anitabi 社区标注；未独立比对原作，集数和机位不作确认。",
+      "upstream_record_id": "65ff3484c082a71d52c6bc522befcb795c23ad6c",
+      "spoiler_level": "unspecified",
+      "media": {
+        "url": "",
+        "reference_url": "",
+        "type": "original_frame_unverified",
+        "display_allowed": false,
+        "download_allowed": false,
+        "share_allowed": false,
+        "attribution": "Anitabi 社区；单张素材来源及权利待核验",
+        "source_url": "https://anitabi.cn/map?bangumiId=100444",
+        "rights_status": "origin_and_permissions_pending",
+        "checked_at": "2026-12-18"
+      },
+      "real_media": [],
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "scene-100444-3e8109f50d64",
+      "anime_id": "100444",
+      "location_id": "loc-tokyo-hikarigaoka-park",
+      "title": "光が丘公園 · 来源关联场景",
+      "episode": null,
+      "timecode": null,
+      "source_url": "https://anitabi.cn/map?bangumiId=100444",
+      "source_ids": [
+        "anitabi-100444"
+      ],
+      "match_status": "community_reported",
+      "match_summary": "Anitabi 社区标注；未独立比对原作，集数和机位不作确认。",
+      "upstream_record_id": "3e8109f50d647afd1cbb7486c231ce614651c37a",
+      "spoiler_level": "unspecified",
+      "media": {
+        "url": "",
+        "reference_url": "",
+        "type": "original_frame_unverified",
+        "display_allowed": false,
+        "download_allowed": false,
+        "share_allowed": false,
+        "attribution": "Anitabi 社区；单张素材来源及权利待核验",
+        "source_url": "https://anitabi.cn/map?bangumiId=100444",
+        "rights_status": "origin_and_permissions_pending",
+        "checked_at": "2026-12-18"
+      },
+      "real_media": [],
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "scene-10380-6f39d21352f2",
+      "anime_id": "10380",
+      "location_id": "loc-tokyo-akihabara-electric-town-plaza",
+      "title": "秋葉原駅（電気街口） · 来源关联场景",
+      "episode": null,
+      "timecode": null,
+      "source_url": "https://anitabi.cn/map?bangumiId=10380",
+      "source_ids": [
+        "anitabi-10380"
+      ],
+      "match_status": "community_reported",
+      "match_summary": "Anitabi 社区标注；未独立比对原作，集数和机位不作确认。",
+      "upstream_record_id": "6f39d21352f2497fcdf2194e1646a1e288d58fab",
+      "spoiler_level": "unspecified",
+      "media": {
+        "url": "",
+        "reference_url": "",
+        "type": "original_frame_unverified",
+        "display_allowed": false,
+        "download_allowed": false,
+        "share_allowed": false,
+        "attribution": "Anitabi 社区；单张素材来源及权利待核验",
+        "source_url": "https://anitabi.cn/map?bangumiId=10380",
+        "rights_status": "origin_and_permissions_pending",
+        "checked_at": "2026-12-18"
+      },
+      "real_media": [],
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "scene-10380-1b3506a33d5c",
+      "anime_id": "10380",
+      "location_id": "loc-tokyo-akihabara-electric-town-plaza",
+      "title": "秋葉原駅電気街口（西側） · 来源关联场景",
+      "episode": null,
+      "timecode": null,
+      "source_url": "https://anitabi.cn/map?bangumiId=10380",
+      "source_ids": [
+        "anitabi-10380"
+      ],
+      "match_status": "community_reported",
+      "match_summary": "Anitabi 社区标注；未独立比对原作，集数和机位不作确认。",
+      "upstream_record_id": "1b3506a33d5c09d7866b4171aa6dfddfd3b32323",
+      "spoiler_level": "unspecified",
+      "media": {
+        "url": "",
+        "reference_url": "",
+        "type": "original_frame_unverified",
+        "display_allowed": false,
+        "download_allowed": false,
+        "share_allowed": false,
+        "attribution": "Anitabi 社区；单张素材来源及权利待核验",
+        "source_url": "https://anitabi.cn/map?bangumiId=10380",
+        "rights_status": "origin_and_permissions_pending",
+        "checked_at": "2026-12-18"
+      },
+      "real_media": [],
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "scene-10380-b3cc96b2d021",
+      "anime_id": "10380",
+      "location_id": "loc-tokyo-akihabara-electric-town-plaza",
+      "title": "秋葉原​ラジオ​会館 · 来源关联场景",
+      "episode": null,
+      "timecode": null,
+      "source_url": "https://anitabi.cn/map?bangumiId=10380",
+      "source_ids": [
+        "anitabi-10380"
+      ],
+      "match_status": "community_reported",
+      "match_summary": "Anitabi 社区标注；未独立比对原作，集数和机位不作确认。",
+      "upstream_record_id": "b3cc96b2d021cb5f1b144a9c1987084e5fe08a66",
+      "spoiler_level": "unspecified",
+      "media": {
+        "url": "",
+        "reference_url": "",
+        "type": "original_frame_unverified",
+        "display_allowed": false,
+        "download_allowed": false,
+        "share_allowed": false,
+        "attribution": "Anitabi 社区；单张素材来源及权利待核验",
+        "source_url": "https://anitabi.cn/map?bangumiId=10380",
+        "rights_status": "origin_and_permissions_pending",
+        "checked_at": "2026-12-18"
+      },
+      "real_media": [],
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "scene-10380-b0fe4ed91822",
+      "anime_id": "10380",
+      "location_id": "loc-tokyo-akihabara-udx-deck",
+      "title": "UDX ダイビル周辺2（陸橋） · 来源关联场景",
+      "episode": null,
+      "timecode": null,
+      "source_url": "https://anitabi.cn/map?bangumiId=10380",
+      "source_ids": [
+        "anitabi-10380"
+      ],
+      "match_status": "community_reported",
+      "match_summary": "Anitabi 社区标注；未独立比对原作，集数和机位不作确认。",
+      "upstream_record_id": "b0fe4ed91822f35578ecf328e9ffe67684902c10",
+      "spoiler_level": "unspecified",
+      "media": {
+        "url": "",
+        "reference_url": "",
+        "type": "original_frame_unverified",
+        "display_allowed": false,
+        "download_allowed": false,
+        "share_allowed": false,
+        "attribution": "Anitabi 社区；单张素材来源及权利待核验",
+        "source_url": "https://anitabi.cn/map?bangumiId=10380",
+        "rights_status": "origin_and_permissions_pending",
+        "checked_at": "2026-12-18"
+      },
+      "real_media": [],
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "scene-10380-692d5d115685",
+      "anime_id": "10380",
+      "location_id": "loc-tokyo-akihabara-udx-deck",
+      "title": "UDX ダイビル周辺3（陸橋下） · 来源关联场景",
+      "episode": null,
+      "timecode": null,
+      "source_url": "https://anitabi.cn/map?bangumiId=10380",
+      "source_ids": [
+        "anitabi-10380"
+      ],
+      "match_status": "community_reported",
+      "match_summary": "Anitabi 社区标注；未独立比对原作，集数和机位不作确认。",
+      "upstream_record_id": "692d5d1156858a90527681abe95a407c979e738e",
+      "spoiler_level": "unspecified",
+      "media": {
+        "url": "",
+        "reference_url": "",
+        "type": "original_frame_unverified",
+        "display_allowed": false,
+        "download_allowed": false,
+        "share_allowed": false,
+        "attribution": "Anitabi 社区；单张素材来源及权利待核验",
+        "source_url": "https://anitabi.cn/map?bangumiId=10380",
+        "rights_status": "origin_and_permissions_pending",
+        "checked_at": "2026-12-18"
+      },
+      "real_media": [],
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "scene-10380-3e4cd5321a2c",
+      "anime_id": "10380",
+      "location_id": "loc-tokyo-chiyoda-horin-park",
+      "title": "千代田区立芳林公園 · 来源关联场景",
+      "episode": null,
+      "timecode": null,
+      "source_url": "https://anitabi.cn/map?bangumiId=10380",
+      "source_ids": [
+        "anitabi-10380"
+      ],
+      "match_status": "community_reported",
+      "match_summary": "Anitabi 社区标注；未独立比对原作，集数和机位不作确认。",
+      "upstream_record_id": "3e4cd5321a2cba415bb64f6dc6429bcb3e45f431",
+      "spoiler_level": "unspecified",
+      "media": {
+        "url": "",
+        "reference_url": "",
+        "type": "original_frame_unverified",
+        "display_allowed": false,
+        "download_allowed": false,
+        "share_allowed": false,
+        "attribution": "Anitabi 社区；单张素材来源及权利待核验",
+        "source_url": "https://anitabi.cn/map?bangumiId=10380",
+        "rights_status": "origin_and_permissions_pending",
+        "checked_at": "2026-12-18"
+      },
+      "real_media": [],
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "scene-10380-091c642019db",
+      "anime_id": "10380",
+      "location_id": "loc-tokyo-yanagimori-shrine-fureai",
+      "title": "柳森神社 · 来源关联场景",
+      "episode": null,
+      "timecode": null,
+      "source_url": "https://anitabi.cn/map?bangumiId=10380",
+      "source_ids": [
+        "anitabi-10380"
+      ],
+      "match_status": "community_reported",
+      "match_summary": "Anitabi 社区标注；未独立比对原作，集数和机位不作确认。",
+      "upstream_record_id": "091c642019db2fce654979593ad99aae3448fd85",
+      "spoiler_level": "unspecified",
+      "media": {
+        "url": "",
+        "reference_url": "",
+        "type": "original_frame_unverified",
+        "display_allowed": false,
+        "download_allowed": false,
+        "share_allowed": false,
+        "attribution": "Anitabi 社区；单张素材来源及权利待核验",
+        "source_url": "https://anitabi.cn/map?bangumiId=10380",
+        "rights_status": "origin_and_permissions_pending",
+        "checked_at": "2026-12-18"
+      },
+      "real_media": [],
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "scene-10380-a7bec3dc9be0",
+      "anime_id": "10380",
+      "location_id": "loc-tokyo-yanagimori-shrine-fureai",
+      "title": "神田ふれあい橋 · 来源关联场景",
+      "episode": null,
+      "timecode": null,
+      "source_url": "https://anitabi.cn/map?bangumiId=10380",
+      "source_ids": [
+        "anitabi-10380"
+      ],
+      "match_status": "community_reported",
+      "match_summary": "Anitabi 社区标注；未独立比对原作，集数和机位不作确认。",
+      "upstream_record_id": "a7bec3dc9be027467760a8faf1fa13a8cca97ead",
+      "spoiler_level": "unspecified",
+      "media": {
+        "url": "",
+        "reference_url": "",
+        "type": "original_frame_unverified",
+        "display_allowed": false,
+        "download_allowed": false,
+        "share_allowed": false,
+        "attribution": "Anitabi 社区；单张素材来源及权利待核验",
+        "source_url": "https://anitabi.cn/map?bangumiId=10380",
+        "rights_status": "origin_and_permissions_pending",
+        "checked_at": "2026-12-18"
+      },
+      "real_media": [],
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "scene-364450-1bcff4d7ccde",
+      "anime_id": "364450",
+      "location_id": "loc-tokyo-kinshi-park",
+      "title": "錦糸公園 · 来源关联场景",
+      "episode": null,
+      "timecode": null,
+      "source_url": "https://anitabi.cn/map?bangumiId=364450",
+      "source_ids": [
+        "anitabi-364450"
+      ],
+      "match_status": "community_reported",
+      "match_summary": "Anitabi 社区标注；未独立比对原作，集数和机位不作确认。",
+      "upstream_record_id": "1bcff4d7ccde40ceb3c000953924bea0f7f4a600",
+      "spoiler_level": "unspecified",
+      "media": {
+        "url": "",
+        "reference_url": "",
+        "type": "original_frame_unverified",
+        "display_allowed": false,
+        "download_allowed": false,
+        "share_allowed": false,
+        "attribution": "Anitabi 社区；单张素材来源及权利待核验",
+        "source_url": "https://anitabi.cn/map?bangumiId=364450",
+        "rights_status": "origin_and_permissions_pending",
+        "checked_at": "2026-12-18"
+      },
+      "real_media": [],
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "scene-364450-81d6e7a95dce",
+      "anime_id": "364450",
+      "location_id": "loc-tokyo-kinshi-park",
+      "title": "锦糸公园 · 来源关联场景",
+      "episode": null,
+      "timecode": null,
+      "source_url": "https://anitabi.cn/map?bangumiId=364450",
+      "source_ids": [
+        "anitabi-364450"
+      ],
+      "match_status": "community_reported",
+      "match_summary": "Anitabi 社区标注；未独立比对原作，集数和机位不作确认。",
+      "upstream_record_id": "81d6e7a95dce7b36d2827daf764615bc2c4ed6e9",
+      "spoiler_level": "unspecified",
+      "media": {
+        "url": "",
+        "reference_url": "",
+        "type": "original_frame_unverified",
+        "display_allowed": false,
+        "download_allowed": false,
+        "share_allowed": false,
+        "attribution": "Anitabi 社区；单张素材来源及权利待核验",
+        "source_url": "https://anitabi.cn/map?bangumiId=364450",
+        "rights_status": "origin_and_permissions_pending",
+        "checked_at": "2026-12-18"
+      },
+      "real_media": [],
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "scene-364450-370584d19fdc",
+      "anime_id": "364450",
+      "location_id": "loc-tokyo-kinshi-park",
+      "title": "錦糸町錦糸公園 · 来源关联场景",
+      "episode": null,
+      "timecode": null,
+      "source_url": "https://anitabi.cn/map?bangumiId=364450",
+      "source_ids": [
+        "anitabi-364450"
+      ],
+      "match_status": "community_reported",
+      "match_summary": "Anitabi 社区标注；未独立比对原作，集数和机位不作确认。",
+      "upstream_record_id": "370584d19fdc5da9f4092b7cf0409a4e1b3ff35e",
+      "spoiler_level": "unspecified",
+      "media": {
+        "url": "",
+        "reference_url": "",
+        "type": "original_frame_unverified",
+        "display_allowed": false,
+        "download_allowed": false,
+        "share_allowed": false,
+        "attribution": "Anitabi 社区；单张素材来源及权利待核验",
+        "source_url": "https://anitabi.cn/map?bangumiId=364450",
+        "rights_status": "origin_and_permissions_pending",
+        "checked_at": "2026-12-18"
+      },
+      "real_media": [],
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "scene-364450-6ca1e6927c02",
+      "anime_id": "364450",
+      "location_id": "loc-tokyo-oshiage-soramachi-plaza",
+      "title": "押上駅前 · 来源关联场景",
+      "episode": null,
+      "timecode": null,
+      "source_url": "https://anitabi.cn/map?bangumiId=364450",
+      "source_ids": [
+        "anitabi-364450"
+      ],
+      "match_status": "community_reported",
+      "match_summary": "Anitabi 社区标注；未独立比对原作，集数和机位不作确认。",
+      "upstream_record_id": "6ca1e6927c02657d71417895935f516f445ac4f1",
+      "spoiler_level": "unspecified",
+      "media": {
+        "url": "",
+        "reference_url": "",
+        "type": "original_frame_unverified",
+        "display_allowed": false,
+        "download_allowed": false,
+        "share_allowed": false,
+        "attribution": "Anitabi 社区；单张素材来源及权利待核验",
+        "source_url": "https://anitabi.cn/map?bangumiId=364450",
+        "rights_status": "origin_and_permissions_pending",
+        "checked_at": "2026-12-18"
+      },
+      "real_media": [],
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "scene-364450-b787a40b5c45",
+      "anime_id": "364450",
+      "location_id": "loc-tokyo-oshiage-soramachi-plaza",
+      "title": "ソラマチひろば · 来源关联场景",
+      "episode": null,
+      "timecode": null,
+      "source_url": "https://anitabi.cn/map?bangumiId=364450",
+      "source_ids": [
+        "anitabi-364450"
+      ],
+      "match_status": "community_reported",
+      "match_summary": "Anitabi 社区标注；未独立比对原作，集数和机位不作确认。",
+      "upstream_record_id": "b787a40b5c45842c66c2027b6cc6f80fd41f3a01",
+      "spoiler_level": "unspecified",
+      "media": {
+        "url": "",
+        "reference_url": "",
+        "type": "original_frame_unverified",
+        "display_allowed": false,
+        "download_allowed": false,
+        "share_allowed": false,
+        "attribution": "Anitabi 社区；单张素材来源及权利待核验",
+        "source_url": "https://anitabi.cn/map?bangumiId=364450",
+        "rights_status": "origin_and_permissions_pending",
+        "checked_at": "2026-12-18"
+      },
+      "real_media": [],
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "scene-364450-906dc20b0aec",
+      "anime_id": "364450",
+      "location_id": "loc-tokyo-oshiage-soramachi-plaza",
+      "title": "スカイツリー（作中：旧電波塔） · 来源关联场景",
+      "episode": null,
+      "timecode": null,
+      "source_url": "https://anitabi.cn/map?bangumiId=364450",
+      "source_ids": [
+        "anitabi-364450"
+      ],
+      "match_status": "community_reported",
+      "match_summary": "Anitabi 社区标注；未独立比对原作，集数和机位不作确认。",
+      "upstream_record_id": "906dc20b0aecfa0e68e3fc60b3c9e080e40711c5",
+      "spoiler_level": "unspecified",
+      "media": {
+        "url": "",
+        "reference_url": "",
+        "type": "original_frame_unverified",
+        "display_allowed": false,
+        "download_allowed": false,
+        "share_allowed": false,
+        "attribution": "Anitabi 社区；单张素材来源及权利待核验",
+        "source_url": "https://anitabi.cn/map?bangumiId=364450",
+        "rights_status": "origin_and_permissions_pending",
+        "checked_at": "2026-12-18"
+      },
+      "real_media": [],
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "scene-364450-e71f1ce20eeb",
+      "anime_id": "364450",
+      "location_id": "loc-tokyo-sumida-park-makurabashi",
+      "title": "隅田公園　魚つり場 · 来源关联场景",
+      "episode": null,
+      "timecode": null,
+      "source_url": "https://anitabi.cn/map?bangumiId=364450",
+      "source_ids": [
+        "anitabi-364450"
+      ],
+      "match_status": "community_reported",
+      "match_summary": "Anitabi 社区标注；未独立比对原作，集数和机位不作确认。",
+      "upstream_record_id": "e71f1ce20eebb4d0819a9404b01ebf88fb103ef1",
+      "spoiler_level": "unspecified",
+      "media": {
+        "url": "",
+        "reference_url": "",
+        "type": "original_frame_unverified",
+        "display_allowed": false,
+        "download_allowed": false,
+        "share_allowed": false,
+        "attribution": "Anitabi 社区；单张素材来源及权利待核验",
+        "source_url": "https://anitabi.cn/map?bangumiId=364450",
+        "rights_status": "origin_and_permissions_pending",
+        "checked_at": "2026-12-18"
+      },
+      "real_media": [],
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "scene-364450-52e3bb500c82",
+      "anime_id": "364450",
+      "location_id": "loc-tokyo-sumida-park-makurabashi",
+      "title": "枕橋 · 来源关联场景",
+      "episode": null,
+      "timecode": null,
+      "source_url": "https://anitabi.cn/map?bangumiId=364450",
+      "source_ids": [
+        "anitabi-364450"
+      ],
+      "match_status": "community_reported",
+      "match_summary": "Anitabi 社区标注；未独立比对原作，集数和机位不作确认。",
+      "upstream_record_id": "52e3bb500c82356b8f41a20eda97156ef4a3b059",
+      "spoiler_level": "unspecified",
+      "media": {
+        "url": "",
+        "reference_url": "",
+        "type": "original_frame_unverified",
+        "display_allowed": false,
+        "download_allowed": false,
+        "share_allowed": false,
+        "attribution": "Anitabi 社区；单张素材来源及权利待核验",
+        "source_url": "https://anitabi.cn/map?bangumiId=364450",
+        "rights_status": "origin_and_permissions_pending",
+        "checked_at": "2026-12-18"
+      },
+      "real_media": [],
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "scene-364450-7321ac2b70ce",
+      "anime_id": "364450",
+      "location_id": "loc-tokyo-ryogoku-info-exterior",
+      "title": "両国観光案内所 · 来源关联场景",
+      "episode": null,
+      "timecode": null,
+      "source_url": "https://anitabi.cn/map?bangumiId=364450",
+      "source_ids": [
+        "anitabi-364450"
+      ],
+      "match_status": "community_reported",
+      "match_summary": "Anitabi 社区标注；未独立比对原作，集数和机位不作确认。",
+      "upstream_record_id": "7321ac2b70ce9062ff741f884f4ccb92aafc9906",
+      "spoiler_level": "unspecified",
+      "media": {
+        "url": "",
+        "reference_url": "",
+        "type": "original_frame_unverified",
+        "display_allowed": false,
+        "download_allowed": false,
+        "share_allowed": false,
+        "attribution": "Anitabi 社区；单张素材来源及权利待核验",
+        "source_url": "https://anitabi.cn/map?bangumiId=364450",
+        "rights_status": "origin_and_permissions_pending",
+        "checked_at": "2026-12-18"
+      },
+      "real_media": [],
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "scene-431767-89e9ff0b538d",
+      "anime_id": "431767",
+      "location_id": "loc-tokyo-mikan-shimokita",
+      "title": "ミカン下北 階段 · 来源关联场景",
+      "episode": null,
+      "timecode": null,
+      "source_url": "https://anitabi.cn/map?bangumiId=431767",
+      "source_ids": [
+        "anitabi-431767"
+      ],
+      "match_status": "community_reported",
+      "match_summary": "Anitabi 社区标注；未独立比对原作，集数和机位不作确认。",
+      "upstream_record_id": "89e9ff0b538d6e29975d1dca6ba470c1424c92d8",
+      "spoiler_level": "unspecified",
+      "media": {
+        "url": "",
+        "reference_url": "",
+        "type": "original_frame_unverified",
+        "display_allowed": false,
+        "download_allowed": false,
+        "share_allowed": false,
+        "attribution": "Anitabi 社区；单张素材来源及权利待核验",
+        "source_url": "https://anitabi.cn/map?bangumiId=431767",
+        "rights_status": "origin_and_permissions_pending",
+        "checked_at": "2026-12-18"
+      },
+      "real_media": [],
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "scene-431767-91176ae594b0",
+      "anime_id": "431767",
+      "location_id": "loc-tokyo-shibuya-sakuragaoka-slope",
+      "title": "さくら坂 · 来源关联场景",
+      "episode": null,
+      "timecode": null,
+      "source_url": "https://anitabi.cn/map?bangumiId=431767",
+      "source_ids": [
+        "anitabi-431767"
+      ],
+      "match_status": "community_reported",
+      "match_summary": "Anitabi 社区标注；未独立比对原作，集数和机位不作确认。",
+      "upstream_record_id": "91176ae594b0b94ba9f6c07bef346e45acf0ac7f",
+      "spoiler_level": "unspecified",
+      "media": {
+        "url": "",
+        "reference_url": "",
+        "type": "original_frame_unverified",
+        "display_allowed": false,
+        "download_allowed": false,
+        "share_allowed": false,
+        "attribution": "Anitabi 社区；单张素材来源及权利待核验",
+        "source_url": "https://anitabi.cn/map?bangumiId=431767",
+        "rights_status": "origin_and_permissions_pending",
+        "checked_at": "2026-12-18"
+      },
+      "real_media": [],
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "scene-431767-7c7e0e644d54",
+      "anime_id": "431767",
+      "location_id": "loc-tokyo-shibuya-spain-slope",
+      "title": "スペイン坂 · 来源关联场景",
+      "episode": null,
+      "timecode": null,
+      "source_url": "https://anitabi.cn/map?bangumiId=431767",
+      "source_ids": [
+        "anitabi-431767"
+      ],
+      "match_status": "community_reported",
+      "match_summary": "Anitabi 社区标注；未独立比对原作，集数和机位不作确认。",
+      "upstream_record_id": "7c7e0e644d541d3769f81ccedcf3f14f64aef5d0",
+      "spoiler_level": "unspecified",
+      "media": {
+        "url": "",
+        "reference_url": "",
+        "type": "original_frame_unverified",
+        "display_allowed": false,
+        "download_allowed": false,
+        "share_allowed": false,
+        "attribution": "Anitabi 社区；单张素材来源及权利待核验",
+        "source_url": "https://anitabi.cn/map?bangumiId=431767",
+        "rights_status": "origin_and_permissions_pending",
+        "checked_at": "2026-12-18"
+      },
+      "real_media": [],
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "scene-431767-6a86f9841781",
+      "anime_id": "431767",
+      "location_id": "loc-tokyo-nippon-budokan-front",
+      "title": "武道館 · 来源关联场景",
+      "episode": null,
+      "timecode": null,
+      "source_url": "https://anitabi.cn/map?bangumiId=431767",
+      "source_ids": [
+        "anitabi-431767"
+      ],
+      "match_status": "community_reported",
+      "match_summary": "Anitabi 社区标注；未独立比对原作，集数和机位不作确认。",
+      "upstream_record_id": "6a86f98417810709f1581cc099bcabc81cca3afc",
+      "spoiler_level": "unspecified",
+      "media": {
+        "url": "",
+        "reference_url": "",
+        "type": "original_frame_unverified",
+        "display_allowed": false,
+        "download_allowed": false,
+        "share_allowed": false,
+        "attribution": "Anitabi 社区；单张素材来源及权利待核验",
+        "source_url": "https://anitabi.cn/map?bangumiId=431767",
+        "rights_status": "origin_and_permissions_pending",
+        "checked_at": "2026-12-18"
+      },
+      "real_media": [],
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "scene-431767-ef87b5ce3714",
+      "anime_id": "431767",
+      "location_id": "loc-tokyo-nippon-budokan-front",
+      "title": "武道館 · 来源关联场景",
+      "episode": null,
+      "timecode": null,
+      "source_url": "https://anitabi.cn/map?bangumiId=431767",
+      "source_ids": [
+        "anitabi-431767"
+      ],
+      "match_status": "community_reported",
+      "match_summary": "Anitabi 社区标注；未独立比对原作，集数和机位不作确认。",
+      "upstream_record_id": "ef87b5ce37141e0e8ce1b7e2c8e26aed2fa64a8c",
+      "spoiler_level": "unspecified",
+      "media": {
+        "url": "",
+        "reference_url": "",
+        "type": "original_frame_unverified",
+        "display_allowed": false,
+        "download_allowed": false,
+        "share_allowed": false,
+        "attribution": "Anitabi 社区；单张素材来源及权利待核验",
+        "source_url": "https://anitabi.cn/map?bangumiId=431767",
+        "rights_status": "origin_and_permissions_pending",
+        "checked_at": "2026-12-18"
+      },
+      "real_media": [],
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "scene-454684-50e9ad9f56c2",
+      "anime_id": "454684",
+      "location_id": "loc-tokyo-nippon-budokan-front",
+      "title": "日本武道館前 · 来源关联场景",
+      "episode": null,
+      "timecode": null,
+      "source_url": "https://anitabi.cn/map?bangumiId=454684",
+      "source_ids": [
+        "anitabi-454684"
+      ],
+      "match_status": "community_reported",
+      "match_summary": "Anitabi 社区标注；未独立比对原作，集数和机位不作确认。",
+      "upstream_record_id": "50e9ad9f56c2d6cde62b118b1d74dbfc35cf9811",
+      "spoiler_level": "unspecified",
+      "media": {
+        "url": "",
+        "reference_url": "",
+        "type": "original_frame_unverified",
+        "display_allowed": false,
+        "download_allowed": false,
+        "share_allowed": false,
+        "attribution": "Anitabi 社区；单张素材来源及权利待核验",
+        "source_url": "https://anitabi.cn/map?bangumiId=454684",
+        "rights_status": "origin_and_permissions_pending",
+        "checked_at": "2026-12-18"
+      },
+      "real_media": [],
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "scene-454684-2cc1752bc12a",
+      "anime_id": "454684",
+      "location_id": "loc-tokyo-nippon-budokan-front",
+      "title": "日本武道館 · 来源关联场景",
+      "episode": null,
+      "timecode": null,
+      "source_url": "https://anitabi.cn/map?bangumiId=454684",
+      "source_ids": [
+        "anitabi-454684"
+      ],
+      "match_status": "community_reported",
+      "match_summary": "Anitabi 社区标注；未独立比对原作，集数和机位不作确认。",
+      "upstream_record_id": "2cc1752bc12a80c40bfb751829371628b080f55b",
+      "spoiler_level": "unspecified",
+      "media": {
+        "url": "",
+        "reference_url": "",
+        "type": "original_frame_unverified",
+        "display_allowed": false,
+        "download_allowed": false,
+        "share_allowed": false,
+        "attribution": "Anitabi 社区；单张素材来源及权利待核验",
+        "source_url": "https://anitabi.cn/map?bangumiId=454684",
+        "rights_status": "origin_and_permissions_pending",
+        "checked_at": "2026-12-18"
+      },
+      "real_media": [],
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "scene-454684-d0d30f9d9f3d",
+      "anime_id": "454684",
+      "location_id": "loc-tokyo-kitanomaru-tayasumon",
+      "title": "田安門 · 来源关联场景",
+      "episode": null,
+      "timecode": null,
+      "source_url": "https://anitabi.cn/map?bangumiId=454684",
+      "source_ids": [
+        "anitabi-454684"
+      ],
+      "match_status": "community_reported",
+      "match_summary": "Anitabi 社区标注；未独立比对原作，集数和机位不作确认。",
+      "upstream_record_id": "d0d30f9d9f3da974c4fccd26b45d582cb70b7787",
+      "spoiler_level": "unspecified",
+      "media": {
+        "url": "",
+        "reference_url": "",
+        "type": "original_frame_unverified",
+        "display_allowed": false,
+        "download_allowed": false,
+        "share_allowed": false,
+        "attribution": "Anitabi 社区；单张素材来源及权利待核验",
+        "source_url": "https://anitabi.cn/map?bangumiId=454684",
+        "rights_status": "origin_and_permissions_pending",
+        "checked_at": "2026-12-18"
+      },
+      "real_media": [],
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "scene-454684-81d879969581",
+      "anime_id": "454684",
+      "location_id": "loc-tokyo-sunshine-city-stairs",
+      "title": "サンシャインシティ · 来源关联场景",
+      "episode": null,
+      "timecode": null,
+      "source_url": "https://anitabi.cn/map?bangumiId=454684",
+      "source_ids": [
+        "anitabi-454684"
+      ],
+      "match_status": "community_reported",
+      "match_summary": "Anitabi 社区标注；未独立比对原作，集数和机位不作确认。",
+      "upstream_record_id": "81d87996958158cd0844c841a495c0ca178b9895",
+      "spoiler_level": "unspecified",
+      "media": {
+        "url": "",
+        "reference_url": "",
+        "type": "original_frame_unverified",
+        "display_allowed": false,
+        "download_allowed": false,
+        "share_allowed": false,
+        "attribution": "Anitabi 社区；单张素材来源及权利待核验",
+        "source_url": "https://anitabi.cn/map?bangumiId=454684",
+        "rights_status": "origin_and_permissions_pending",
+        "checked_at": "2026-12-18"
+      },
+      "real_media": [],
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "scene-454684-a8031a82a991",
+      "anime_id": "454684",
+      "location_id": "loc-tokyo-sunshine-city-stairs",
+      "title": "サンシャインシティ 西北側階段 · 来源关联场景",
+      "episode": null,
+      "timecode": null,
+      "source_url": "https://anitabi.cn/map?bangumiId=454684",
+      "source_ids": [
+        "anitabi-454684"
+      ],
+      "match_status": "community_reported",
+      "match_summary": "Anitabi 社区标注；未独立比对原作，集数和机位不作确认。",
+      "upstream_record_id": "a8031a82a9918b7af08a0bc1f2a3479550655969",
+      "spoiler_level": "unspecified",
+      "media": {
+        "url": "",
+        "reference_url": "",
+        "type": "original_frame_unverified",
+        "display_allowed": false,
+        "download_allowed": false,
+        "share_allowed": false,
+        "attribution": "Anitabi 社区；单张素材来源及权利待核验",
+        "source_url": "https://anitabi.cn/map?bangumiId=454684",
+        "rights_status": "origin_and_permissions_pending",
+        "checked_at": "2026-12-18"
+      },
+      "real_media": [],
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "scene-454684-3a63b45d4bb7",
+      "anime_id": "454684",
+      "location_id": "loc-tokyo-chitose-bridge",
+      "title": "千登世橋下 · 来源关联场景",
+      "episode": null,
+      "timecode": null,
+      "source_url": "https://anitabi.cn/map?bangumiId=454684",
+      "source_ids": [
+        "anitabi-454684"
+      ],
+      "match_status": "community_reported",
+      "match_summary": "Anitabi 社区标注；未独立比对原作，集数和机位不作确认。",
+      "upstream_record_id": "3a63b45d4bb7bd1fab01bea43c56285cc59bfdd5",
+      "spoiler_level": "unspecified",
+      "media": {
+        "url": "",
+        "reference_url": "",
+        "type": "original_frame_unverified",
+        "display_allowed": false,
+        "download_allowed": false,
+        "share_allowed": false,
+        "attribution": "Anitabi 社区；单张素材来源及权利待核验",
+        "source_url": "https://anitabi.cn/map?bangumiId=454684",
+        "rights_status": "origin_and_permissions_pending",
+        "checked_at": "2026-12-18"
+      },
+      "real_media": [],
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "scene-454684-1103098ebd0c",
+      "anime_id": "454684",
+      "location_id": "loc-tokyo-chitose-bridge",
+      "title": "千登世小橋 · 来源关联场景",
+      "episode": null,
+      "timecode": null,
+      "source_url": "https://anitabi.cn/map?bangumiId=454684",
+      "source_ids": [
+        "anitabi-454684"
+      ],
+      "match_status": "community_reported",
+      "match_summary": "Anitabi 社区标注；未独立比对原作，集数和机位不作确认。",
+      "upstream_record_id": "1103098ebd0c91288c111e969194313649fbd14c",
+      "spoiler_level": "unspecified",
+      "media": {
+        "url": "",
+        "reference_url": "",
+        "type": "original_frame_unverified",
+        "display_allowed": false,
+        "download_allowed": false,
+        "share_allowed": false,
+        "attribution": "Anitabi 社区；单张素材来源及权利待核验",
+        "source_url": "https://anitabi.cn/map?bangumiId=454684",
+        "rights_status": "origin_and_permissions_pending",
+        "checked_at": "2026-12-18"
+      },
+      "real_media": [],
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "scene-454684-06210041d99e",
+      "anime_id": "454684",
+      "location_id": "loc-tokyo-chitose-bridge",
+      "title": "鬼子母神前停留場 · 来源关联场景",
+      "episode": null,
+      "timecode": null,
+      "source_url": "https://anitabi.cn/map?bangumiId=454684",
+      "source_ids": [
+        "anitabi-454684"
+      ],
+      "match_status": "community_reported",
+      "match_summary": "Anitabi 社区标注；未独立比对原作，集数和机位不作确认。",
+      "upstream_record_id": "06210041d99eecb08cc7364775652552208dee9b",
+      "spoiler_level": "unspecified",
+      "media": {
+        "url": "",
+        "reference_url": "",
+        "type": "original_frame_unverified",
+        "display_allowed": false,
+        "download_allowed": false,
+        "share_allowed": false,
+        "attribution": "Anitabi 社区；单张素材来源及权利待核验",
+        "source_url": "https://anitabi.cn/map?bangumiId=454684",
+        "rights_status": "origin_and_permissions_pending",
+        "checked_at": "2026-12-18"
+      },
+      "real_media": [],
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "scene-362577-ccec951d66fa",
+      "anime_id": "362577",
+      "location_id": "loc-tokyo-ochanomizu-bridge",
+      "title": "御茶ノ水橋 · 来源关联场景",
+      "episode": null,
+      "timecode": null,
+      "source_url": "https://anitabi.cn/map?bangumiId=362577",
+      "source_ids": [
+        "anitabi-362577"
+      ],
+      "match_status": "community_reported",
+      "match_summary": "Anitabi 社区标注；未独立比对原作，集数和机位不作确认。",
+      "upstream_record_id": "ccec951d66fa76727444df5b81ce99e48dd9e30f",
+      "spoiler_level": "unspecified",
+      "media": {
+        "url": "",
+        "reference_url": "",
+        "type": "original_frame_unverified",
+        "display_allowed": false,
+        "download_allowed": false,
+        "share_allowed": false,
+        "attribution": "Anitabi 社区；单张素材来源及权利待核验",
+        "source_url": "https://anitabi.cn/map?bangumiId=362577",
+        "rights_status": "origin_and_permissions_pending",
+        "checked_at": "2026-12-18"
+      },
+      "real_media": [],
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "scene-362577-64cb62ea0270",
+      "anime_id": "362577",
+      "location_id": "loc-tokyo-ochanomizu-bridge",
+      "title": "御茶ノ水交差点 · 来源关联场景",
+      "episode": null,
+      "timecode": null,
+      "source_url": "https://anitabi.cn/map?bangumiId=362577",
+      "source_ids": [
+        "anitabi-362577"
+      ],
+      "match_status": "community_reported",
+      "match_summary": "Anitabi 社区标注；未独立比对原作，集数和机位不作确认。",
+      "upstream_record_id": "64cb62ea02707880dada3c64d19a36c07ca472d1",
+      "spoiler_level": "unspecified",
+      "media": {
+        "url": "",
+        "reference_url": "",
+        "type": "original_frame_unverified",
+        "display_allowed": false,
+        "download_allowed": false,
+        "share_allowed": false,
+        "attribution": "Anitabi 社区；单张素材来源及权利待核验",
+        "source_url": "https://anitabi.cn/map?bangumiId=362577",
+        "rights_status": "origin_and_permissions_pending",
+        "checked_at": "2026-12-18"
+      },
+      "real_media": [],
+      "checked_at": "2026-12-18"
+    },
+    {
+      "id": "scene-362577-83e26738fbab",
+      "anime_id": "362577",
+      "location_id": "loc-tokyo-bunkyo-motomachi-park",
+      "title": "文京区立元町公園 · 来源关联场景",
+      "episode": null,
+      "timecode": null,
+      "source_url": "https://anitabi.cn/map?bangumiId=362577",
+      "source_ids": [
+        "anitabi-362577"
+      ],
+      "match_status": "community_reported",
+      "match_summary": "Anitabi 社区标注；未独立比对原作，集数和机位不作确认。",
+      "upstream_record_id": "83e26738fbab2ea8f3248eff653943f4bf07cbc1",
+      "spoiler_level": "unspecified",
+      "media": {
+        "url": "",
+        "reference_url": "",
+        "type": "original_frame_unverified",
+        "display_allowed": false,
+        "download_allowed": false,
+        "share_allowed": false,
+        "attribution": "Anitabi 社区；单张素材来源及权利待核验",
+        "source_url": "https://anitabi.cn/map?bangumiId=362577",
+        "rights_status": "origin_and_permissions_pending",
+        "checked_at": "2026-12-18"
+      },
+      "real_media": [],
+      "checked_at": "2026-12-18"
     }
   ],
   "routes": [
@@ -9784,6 +13852,804 @@
         "allowed_use": "可保存和编辑个人原型草案；不宣称为已验收的推荐路线"
       },
       "deletion_policy": "删站后新相邻连接仍标为待核查；不得沿用总耗时。"
+    },
+    {
+      "id": "route-sangubashi-yoyogi-hachiman",
+      "title": "参宫桥・代代木八幡：《秒速5厘米》街区散步",
+      "anime_ids": [
+        "927"
+      ],
+      "destination_id": "harajuku",
+      "version": 1,
+      "summary": "串联参宫桥公园、平交道口外侧与代代木八幡宫参道；道口与参道均需遵守现场安全礼仪。",
+      "reason": "按已完成东京都行政归属与去重审查的公共地点组织可编辑原型草案；站间交通仍待核查。",
+      "start": "渋谷区立参宮橋公園",
+      "end": "代々木八幡宮 鸟居与参道阶梯",
+      "status": "prototype",
+      "reviewed_at": "2026-12-18",
+      "owner": "AnimeWay 项目维护者（现场核验负责人待定）",
+      "duration_hint": "总耗时未知；请根据当天开园时间、交通与休息安排调整。",
+      "duration_status": "unknown",
+      "unknowns": [
+        "来源场景未独立对照原作画面，具体机位未知。",
+        "站间连接距离和公共交通耗时未现场核实。",
+        "公园开闭园、收费、施工及拍摄规则须出发前与现场复查。",
+        "尚无真实用户验证或实地试走记录。"
+      ],
+      "stops": [
+        {
+          "location_id": "loc-tokyo-sangubashi-park",
+          "scene_ids": [
+            "scene-927-229d30a47178",
+            "scene-927-386e28ce35bc",
+            "scene-927-1d7358527095"
+          ],
+          "required": true,
+          "reason": "路线起点，先核对现场入口与开放告示。",
+          "stay_min": 10,
+          "stay_max": 25,
+          "stay_status": "editorial_suggestion",
+          "visit_mode": "public_exterior",
+          "skip_if": "封闭、收费园区休园、活动管制或人流拥挤时跳过"
+        },
+        {
+          "location_id": "loc-tokyo-sangubashi-crossing-1",
+          "scene_ids": [
+            "scene-927-149001bb12c7",
+            "scene-927-636d8e71f17f"
+          ],
+          "required": false,
+          "reason": "同片区可选来源场景；不便通行或闭园时直接跳过。",
+          "stay_min": 10,
+          "stay_max": 25,
+          "stay_status": "editorial_suggestion",
+          "visit_mode": "public_exterior",
+          "skip_if": "封闭、收费园区休园、活动管制或人流拥挤时跳过"
+        },
+        {
+          "location_id": "loc-tokyo-yoyogi-hachiman-shrine",
+          "scene_ids": [
+            "scene-927-0207f993eb8a",
+            "scene-927-e3c2a0303962"
+          ],
+          "required": false,
+          "reason": "同片区可选来源场景；不便通行或闭园时直接跳过。",
+          "stay_min": 10,
+          "stay_max": 25,
+          "stay_status": "editorial_suggestion",
+          "visit_mode": "public_exterior",
+          "skip_if": "封闭、收费园区休园、活动管制或人流拥挤时跳过"
+        }
+      ],
+      "connections": [
+        {
+          "from_location_id": "loc-tokyo-sangubashi-park",
+          "to_location_id": "loc-tokyo-sangubashi-crossing-1",
+          "status": "unverified",
+          "duration_min": null,
+          "distance_m": null,
+          "source_url": null,
+          "checked_at": null
+        },
+        {
+          "from_location_id": "loc-tokyo-sangubashi-crossing-1",
+          "to_location_id": "loc-tokyo-yoyogi-hachiman-shrine",
+          "status": "unverified",
+          "duration_min": null,
+          "distance_m": null,
+          "source_url": null,
+          "checked_at": null
+        }
+      ],
+      "walking_facts": [],
+      "publication": {
+        "content_ready": false,
+        "field_verified": false,
+        "user_validated": false,
+        "blockers": [
+          "画面、访问和站间连接尚未完成独立及现场核验"
+        ],
+        "allowed_use": "可保存和编辑个人原型草案；不宣称为已验收的推荐路线"
+      },
+      "deletion_policy": "删站后新相邻连接仍标为待核查；不得沿用总耗时。"
+    },
+    {
+      "id": "route-shinjuku-gyoen-garden",
+      "title": "千駄ヶ谷門 → 新宿門：《言叶之庭》御苑散步",
+      "anime_ids": [
+        "58949"
+      ],
+      "destination_id": "shinjuku",
+      "version": 1,
+      "summary": "从千駄ヶ谷门进入新宿御苑，经日本庭园凉亭与旧御凉亭由新宿门离开；须核对开园日与入园门票。",
+      "reason": "按已完成东京都行政归属与去重审查的公共地点组织可编辑原型草案；站间交通仍待核查。",
+      "start": "新宿御苑 千駄ヶ谷門",
+      "end": "新宿御苑 新宿門",
+      "status": "prototype",
+      "reviewed_at": "2026-12-18",
+      "owner": "AnimeWay 项目维护者（现场核验负责人待定）",
+      "duration_hint": "总耗时未知；请根据当天开园时间、交通与休息安排调整。",
+      "duration_status": "unknown",
+      "unknowns": [
+        "来源场景未独立对照原作画面，具体机位未知。",
+        "站间连接距离和公共交通耗时未现场核实。",
+        "公园开闭园、收费、施工及拍摄规则须出发前与现场复查。",
+        "尚无真实用户验证或实地试走记录。"
+      ],
+      "stops": [
+        {
+          "location_id": "loc-tokyo-shinjuku-gyoen-sendagaya-gate",
+          "scene_ids": [
+            "scene-58949-bf4f67c9d747",
+            "scene-58949-9eaf5d4a94e0"
+          ],
+          "required": true,
+          "reason": "路线起点，先核对现场入口与开放告示。",
+          "stay_min": 10,
+          "stay_max": 25,
+          "stay_status": "editorial_suggestion",
+          "visit_mode": "public_exterior",
+          "skip_if": "封闭、收费园区休园、活动管制或人流拥挤时跳过"
+        },
+        {
+          "location_id": "loc-tokyo-shinjuku-gyoen-azumaya",
+          "scene_ids": [
+            "scene-58949-cc92483a4ca3",
+            "scene-58949-6f4fb6e6737a",
+            "scene-58949-95f5263de460"
+          ],
+          "required": false,
+          "reason": "同片区可选来源场景；不便通行或闭园时直接跳过。",
+          "stay_min": 10,
+          "stay_max": 25,
+          "stay_status": "editorial_suggestion",
+          "visit_mode": "public_exterior",
+          "skip_if": "封闭、收费园区休园、活动管制或人流拥挤时跳过"
+        },
+        {
+          "location_id": "loc-tokyo-shinjuku-gyoen-kyu-goryotei",
+          "scene_ids": [
+            "scene-58949-8b10a2ed1612"
+          ],
+          "required": false,
+          "reason": "同片区可选来源场景；不便通行或闭园时直接跳过。",
+          "stay_min": 10,
+          "stay_max": 25,
+          "stay_status": "editorial_suggestion",
+          "visit_mode": "public_exterior",
+          "skip_if": "封闭、收费园区休园、活动管制或人流拥挤时跳过"
+        },
+        {
+          "location_id": "loc-tokyo-shinjuku-gyoen-shinjuku-gate",
+          "scene_ids": [
+            "scene-58949-ea0c85256055",
+            "scene-58949-dac8fe724e5b"
+          ],
+          "required": false,
+          "reason": "同片区可选来源场景；不便通行或闭园时直接跳过。",
+          "stay_min": 10,
+          "stay_max": 25,
+          "stay_status": "editorial_suggestion",
+          "visit_mode": "public_exterior",
+          "skip_if": "封闭、收费园区休园、活动管制或人流拥挤时跳过"
+        }
+      ],
+      "connections": [
+        {
+          "from_location_id": "loc-tokyo-shinjuku-gyoen-sendagaya-gate",
+          "to_location_id": "loc-tokyo-shinjuku-gyoen-azumaya",
+          "status": "unverified",
+          "duration_min": null,
+          "distance_m": null,
+          "source_url": null,
+          "checked_at": null
+        },
+        {
+          "from_location_id": "loc-tokyo-shinjuku-gyoen-azumaya",
+          "to_location_id": "loc-tokyo-shinjuku-gyoen-kyu-goryotei",
+          "status": "unverified",
+          "duration_min": null,
+          "distance_m": null,
+          "source_url": null,
+          "checked_at": null
+        },
+        {
+          "from_location_id": "loc-tokyo-shinjuku-gyoen-kyu-goryotei",
+          "to_location_id": "loc-tokyo-shinjuku-gyoen-shinjuku-gate",
+          "status": "unverified",
+          "duration_min": null,
+          "distance_m": null,
+          "source_url": null,
+          "checked_at": null
+        }
+      ],
+      "walking_facts": [],
+      "publication": {
+        "content_ready": false,
+        "field_verified": false,
+        "user_validated": false,
+        "blockers": [
+          "画面、访问和站间连接尚未完成独立及现场核验"
+        ],
+        "allowed_use": "可保存和编辑个人原型草案；不宣称为已验收的推荐路线"
+      },
+      "deletion_policy": "删站后新相邻连接仍标为待核查；不得沿用总耗时。"
+    },
+    {
+      "id": "route-nerima-shakujii-parks",
+      "title": "练马・石神井：《四月是你的谎言》公园选点",
+      "anime_ids": [
+        "100444"
+      ],
+      "destination_id": "nerima",
+      "version": 1,
+      "summary": "连接练马站北口公园、都立石神井公园与大泉片区绿地；跨站段需另查西武池袋线交通。",
+      "reason": "按已完成东京都行政归属与去重审查的公共地点组织可编辑原型草案；站间交通仍待核查。",
+      "start": "練馬区立平成つつじ公園与文化中心前广场",
+      "end": "練馬区立泉こぶし公園",
+      "status": "prototype",
+      "reviewed_at": "2026-12-18",
+      "owner": "AnimeWay 项目维护者（现场核验负责人待定）",
+      "duration_hint": "总耗时未知；请根据当天开园时间、交通与休息安排调整。",
+      "duration_status": "unknown",
+      "unknowns": [
+        "来源场景未独立对照原作画面，具体机位未知。",
+        "站间连接距离和公共交通耗时未现场核实。",
+        "公园开闭园、收费、施工及拍摄规则须出发前与现场复查。",
+        "尚无真实用户验证或实地试走记录。"
+      ],
+      "stops": [
+        {
+          "location_id": "loc-tokyo-nerima-heisei-tsutsuji-park",
+          "scene_ids": [
+            "scene-100444-3d29e387ac46",
+            "scene-100444-44ee34514d36",
+            "scene-100444-90630cfb7501"
+          ],
+          "required": true,
+          "reason": "路线起点，先核对现场入口与开放告示。",
+          "stay_min": 10,
+          "stay_max": 25,
+          "stay_status": "editorial_suggestion",
+          "visit_mode": "public_exterior",
+          "skip_if": "封闭、收费园区休园、活动管制或人流拥挤时跳过"
+        },
+        {
+          "location_id": "loc-tokyo-shakujii-park",
+          "scene_ids": [
+            "scene-100444-fbf0b43fa05f",
+            "scene-100444-806de7b702e2"
+          ],
+          "required": false,
+          "reason": "同片区可选来源场景；不便通行或闭园时直接跳过。",
+          "stay_min": 10,
+          "stay_max": 25,
+          "stay_status": "editorial_suggestion",
+          "visit_mode": "public_exterior",
+          "skip_if": "封闭、收费园区休园、活动管制或人流拥挤时跳过"
+        },
+        {
+          "location_id": "loc-tokyo-izumi-kobushi-park",
+          "scene_ids": [
+            "scene-100444-65ff3484c082"
+          ],
+          "required": false,
+          "reason": "同片区可选来源场景；不便通行或闭园时直接跳过。",
+          "stay_min": 10,
+          "stay_max": 25,
+          "stay_status": "editorial_suggestion",
+          "visit_mode": "public_exterior",
+          "skip_if": "封闭、收费园区休园、活动管制或人流拥挤时跳过"
+        }
+      ],
+      "connections": [
+        {
+          "from_location_id": "loc-tokyo-nerima-heisei-tsutsuji-park",
+          "to_location_id": "loc-tokyo-shakujii-park",
+          "status": "unverified",
+          "duration_min": null,
+          "distance_m": null,
+          "source_url": null,
+          "checked_at": null
+        },
+        {
+          "from_location_id": "loc-tokyo-shakujii-park",
+          "to_location_id": "loc-tokyo-izumi-kobushi-park",
+          "status": "unverified",
+          "duration_min": null,
+          "distance_m": null,
+          "source_url": null,
+          "checked_at": null
+        }
+      ],
+      "walking_facts": [],
+      "publication": {
+        "content_ready": false,
+        "field_verified": false,
+        "user_validated": false,
+        "blockers": [
+          "画面、访问和站间连接尚未完成独立及现场核验"
+        ],
+        "allowed_use": "可保存和编辑个人原型草案；不宣称为已验收的推荐路线"
+      },
+      "deletion_policy": "删站后新相邻连接仍标为待核查；不得沿用总耗时。"
+    },
+    {
+      "id": "route-akihabara-steinsgate",
+      "title": "秋叶原：《命运石之门》街面与神田川散步",
+      "anime_ids": [
+        "10380"
+      ],
+      "destination_id": "akihabara",
+      "version": 1,
+      "summary": "从电气街口广场经 UDX 连廊、芳林公园至神田川柳森神社，全程仅含公共外部空间。",
+      "reason": "按已完成东京都行政归属与去重审查的公共地点组织可编辑原型草案；站间交通仍待核查。",
+      "start": "秋葉原駅電気街口与ラジオ会館前街面",
+      "end": "神田ふれあい橋与柳森神社",
+      "status": "prototype",
+      "reviewed_at": "2026-12-18",
+      "owner": "AnimeWay 项目维护者（现场核验负责人待定）",
+      "duration_hint": "总耗时未知；请根据当天开园时间、交通与休息安排调整。",
+      "duration_status": "unknown",
+      "unknowns": [
+        "来源场景未独立对照原作画面，具体机位未知。",
+        "站间连接距离和公共交通耗时未现场核实。",
+        "公园开闭园、收费、施工及拍摄规则须出发前与现场复查。",
+        "尚无真实用户验证或实地试走记录。"
+      ],
+      "stops": [
+        {
+          "location_id": "loc-tokyo-akihabara-electric-town-plaza",
+          "scene_ids": [
+            "scene-10380-6f39d21352f2",
+            "scene-10380-1b3506a33d5c",
+            "scene-10380-b3cc96b2d021"
+          ],
+          "required": true,
+          "reason": "路线起点，先核对现场入口与开放告示。",
+          "stay_min": 10,
+          "stay_max": 25,
+          "stay_status": "editorial_suggestion",
+          "visit_mode": "public_exterior",
+          "skip_if": "封闭、收费园区休园、活动管制或人流拥挤时跳过"
+        },
+        {
+          "location_id": "loc-tokyo-akihabara-udx-deck",
+          "scene_ids": [
+            "scene-10380-b0fe4ed91822",
+            "scene-10380-692d5d115685"
+          ],
+          "required": false,
+          "reason": "同片区可选来源场景；不便通行或闭园时直接跳过。",
+          "stay_min": 10,
+          "stay_max": 25,
+          "stay_status": "editorial_suggestion",
+          "visit_mode": "public_exterior",
+          "skip_if": "封闭、收费园区休园、活动管制或人流拥挤时跳过"
+        },
+        {
+          "location_id": "loc-tokyo-chiyoda-horin-park",
+          "scene_ids": [
+            "scene-10380-3e4cd5321a2c"
+          ],
+          "required": false,
+          "reason": "同片区可选来源场景；不便通行或闭园时直接跳过。",
+          "stay_min": 10,
+          "stay_max": 25,
+          "stay_status": "editorial_suggestion",
+          "visit_mode": "public_exterior",
+          "skip_if": "封闭、收费园区休园、活动管制或人流拥挤时跳过"
+        },
+        {
+          "location_id": "loc-tokyo-yanagimori-shrine-fureai",
+          "scene_ids": [
+            "scene-10380-091c642019db",
+            "scene-10380-a7bec3dc9be0"
+          ],
+          "required": false,
+          "reason": "同片区可选来源场景；不便通行或闭园时直接跳过。",
+          "stay_min": 10,
+          "stay_max": 25,
+          "stay_status": "editorial_suggestion",
+          "visit_mode": "public_exterior",
+          "skip_if": "封闭、收费园区休园、活动管制或人流拥挤时跳过"
+        }
+      ],
+      "connections": [
+        {
+          "from_location_id": "loc-tokyo-akihabara-electric-town-plaza",
+          "to_location_id": "loc-tokyo-akihabara-udx-deck",
+          "status": "unverified",
+          "duration_min": null,
+          "distance_m": null,
+          "source_url": null,
+          "checked_at": null
+        },
+        {
+          "from_location_id": "loc-tokyo-akihabara-udx-deck",
+          "to_location_id": "loc-tokyo-chiyoda-horin-park",
+          "status": "unverified",
+          "duration_min": null,
+          "distance_m": null,
+          "source_url": null,
+          "checked_at": null
+        },
+        {
+          "from_location_id": "loc-tokyo-chiyoda-horin-park",
+          "to_location_id": "loc-tokyo-yanagimori-shrine-fureai",
+          "status": "unverified",
+          "duration_min": null,
+          "distance_m": null,
+          "source_url": null,
+          "checked_at": null
+        }
+      ],
+      "walking_facts": [],
+      "publication": {
+        "content_ready": false,
+        "field_verified": false,
+        "user_validated": false,
+        "blockers": [
+          "画面、访问和站间连接尚未完成独立及现场核验"
+        ],
+        "allowed_use": "可保存和编辑个人原型草案；不宣称为已验收的推荐路线"
+      },
+      "deletion_policy": "删站后新相邻连接仍标为待核查；不得沿用总耗时。"
+    },
+    {
+      "id": "route-sumida-kinshicho-oshiage",
+      "title": "锦糸町 → 押上・隅田川：《莉可丽丝》公共空间散步",
+      "anime_ids": [
+        "364450"
+      ],
+      "destination_id": "sumida",
+      "version": 1,
+      "summary": "串联锦糸公园、押上晴空塔地面广场与隅田公园步道；站间距离较长时可按需改乘公共交通。",
+      "reason": "按已完成东京都行政归属与去重审查的公共地点组织可编辑原型草案；站间交通仍待核查。",
+      "start": "墨田区立錦糸公園",
+      "end": "墨田区立隅田公園与枕橋周边",
+      "status": "prototype",
+      "reviewed_at": "2026-12-18",
+      "owner": "AnimeWay 项目维护者（现场核验负责人待定）",
+      "duration_hint": "总耗时未知；请根据当天开园时间、交通与休息安排调整。",
+      "duration_status": "unknown",
+      "unknowns": [
+        "来源场景未独立对照原作画面，具体机位未知。",
+        "站间连接距离和公共交通耗时未现场核实。",
+        "公园开闭园、收费、施工及拍摄规则须出发前与现场复查。",
+        "尚无真实用户验证或实地试走记录。"
+      ],
+      "stops": [
+        {
+          "location_id": "loc-tokyo-kinshi-park",
+          "scene_ids": [
+            "scene-364450-1bcff4d7ccde",
+            "scene-364450-81d6e7a95dce",
+            "scene-364450-370584d19fdc"
+          ],
+          "required": true,
+          "reason": "路线起点，先核对现场入口与开放告示。",
+          "stay_min": 10,
+          "stay_max": 25,
+          "stay_status": "editorial_suggestion",
+          "visit_mode": "public_exterior",
+          "skip_if": "封闭、收费园区休园、活动管制或人流拥挤时跳过"
+        },
+        {
+          "location_id": "loc-tokyo-oshiage-soramachi-plaza",
+          "scene_ids": [
+            "scene-364450-6ca1e6927c02",
+            "scene-364450-b787a40b5c45",
+            "scene-364450-906dc20b0aec"
+          ],
+          "required": false,
+          "reason": "同片区可选来源场景；不便通行或闭园时直接跳过。",
+          "stay_min": 10,
+          "stay_max": 25,
+          "stay_status": "editorial_suggestion",
+          "visit_mode": "public_exterior",
+          "skip_if": "封闭、收费园区休园、活动管制或人流拥挤时跳过"
+        },
+        {
+          "location_id": "loc-tokyo-sumida-park-makurabashi",
+          "scene_ids": [
+            "scene-364450-e71f1ce20eeb",
+            "scene-364450-52e3bb500c82"
+          ],
+          "required": false,
+          "reason": "同片区可选来源场景；不便通行或闭园时直接跳过。",
+          "stay_min": 10,
+          "stay_max": 25,
+          "stay_status": "editorial_suggestion",
+          "visit_mode": "public_exterior",
+          "skip_if": "封闭、收费园区休园、活动管制或人流拥挤时跳过"
+        }
+      ],
+      "connections": [
+        {
+          "from_location_id": "loc-tokyo-kinshi-park",
+          "to_location_id": "loc-tokyo-oshiage-soramachi-plaza",
+          "status": "unverified",
+          "duration_min": null,
+          "distance_m": null,
+          "source_url": null,
+          "checked_at": null
+        },
+        {
+          "from_location_id": "loc-tokyo-oshiage-soramachi-plaza",
+          "to_location_id": "loc-tokyo-sumida-park-makurabashi",
+          "status": "unverified",
+          "duration_min": null,
+          "distance_m": null,
+          "source_url": null,
+          "checked_at": null
+        }
+      ],
+      "walking_facts": [],
+      "publication": {
+        "content_ready": false,
+        "field_verified": false,
+        "user_validated": false,
+        "blockers": [
+          "画面、访问和站间连接尚未完成独立及现场核验"
+        ],
+        "allowed_use": "可保存和编辑个人原型草案；不宣称为已验收的推荐路线"
+      },
+      "deletion_policy": "删站后新相邻连接仍标为待核查；不得沿用总耗时。"
+    },
+    {
+      "id": "route-kitanomaru-budokan",
+      "title": "九段・北之丸：田安门至日本武道馆外公共步道",
+      "anime_ids": [
+        "454684",
+        "431767"
+      ],
+      "destination_id": "kudan",
+      "version": 1,
+      "summary": "由田安门进入北之丸公园前往日本武道馆外广场，同时覆盖《Ave Mujica》与《GIRLS BAND CRY》取景。",
+      "reason": "按已完成东京都行政归属与去重审查的公共地点组织可编辑原型草案；站间交通仍待核查。",
+      "start": "北の丸公園 田安門",
+      "end": "北の丸公園 日本武道館外公共区域",
+      "status": "prototype",
+      "reviewed_at": "2026-12-18",
+      "owner": "AnimeWay 项目维护者（现场核验负责人待定）",
+      "duration_hint": "总耗时未知；请根据当天开园时间、交通与休息安排调整。",
+      "duration_status": "unknown",
+      "unknowns": [
+        "来源场景未独立对照原作画面，具体机位未知。",
+        "站间连接距离和公共交通耗时未现场核实。",
+        "公园开闭园、收费、施工及拍摄规则须出发前与现场复查。",
+        "尚无真实用户验证或实地试走记录。"
+      ],
+      "stops": [
+        {
+          "location_id": "loc-tokyo-kitanomaru-tayasumon",
+          "scene_ids": [
+            "scene-454684-d0d30f9d9f3d"
+          ],
+          "required": true,
+          "reason": "路线起点，先核对现场入口与开放告示。",
+          "stay_min": 10,
+          "stay_max": 25,
+          "stay_status": "editorial_suggestion",
+          "visit_mode": "public_exterior",
+          "skip_if": "封闭、收费园区休园、活动管制或人流拥挤时跳过"
+        },
+        {
+          "location_id": "loc-tokyo-nippon-budokan-front",
+          "scene_ids": [
+            "scene-454684-50e9ad9f56c2",
+            "scene-454684-2cc1752bc12a",
+            "scene-431767-6a86f9841781",
+            "scene-431767-ef87b5ce3714"
+          ],
+          "required": false,
+          "reason": "同片区可选来源场景；不便通行或闭园时直接跳过。",
+          "stay_min": 10,
+          "stay_max": 25,
+          "stay_status": "editorial_suggestion",
+          "visit_mode": "public_exterior",
+          "skip_if": "封闭、收费园区休园、活动管制或人流拥挤时跳过"
+        }
+      ],
+      "connections": [
+        {
+          "from_location_id": "loc-tokyo-kitanomaru-tayasumon",
+          "to_location_id": "loc-tokyo-nippon-budokan-front",
+          "status": "unverified",
+          "duration_min": null,
+          "distance_m": null,
+          "source_url": null,
+          "checked_at": null
+        }
+      ],
+      "walking_facts": [],
+      "publication": {
+        "content_ready": false,
+        "field_verified": false,
+        "user_validated": false,
+        "blockers": [
+          "画面、访问和站间连接尚未完成独立及现场核验"
+        ],
+        "allowed_use": "可保存和编辑个人原型草案；不宣称为已验收的推荐路线"
+      },
+      "deletion_policy": "删站后新相邻连接仍标为待核查；不得沿用总耗时。"
+    },
+    {
+      "id": "route-ikebukuro-chitose-tram",
+      "title": "东池袋 → 千登世桥：《Ave Mujica》街景与都电沿线",
+      "anime_ids": [
+        "454684"
+      ],
+      "destination_id": "ikebukuro",
+      "version": 1,
+      "summary": "从东池袋阳光城外侧阶梯前往目白通千登世桥与鬼子母神前都电沿线公共步道。",
+      "reason": "按已完成东京都行政归属与去重审查的公共地点组织可编辑原型草案；站间交通仍待核查。",
+      "start": "サンシャインシティ外周步道与西北侧阶梯",
+      "end": "目白通り 千登世橋与鬼子母神前停留場外侧",
+      "status": "prototype",
+      "reviewed_at": "2026-12-18",
+      "owner": "AnimeWay 项目维护者（现场核验负责人待定）",
+      "duration_hint": "总耗时未知；请根据当天开园时间、交通与休息安排调整。",
+      "duration_status": "unknown",
+      "unknowns": [
+        "来源场景未独立对照原作画面，具体机位未知。",
+        "站间连接距离和公共交通耗时未现场核实。",
+        "公园开闭园、收费、施工及拍摄规则须出发前与现场复查。",
+        "尚无真实用户验证或实地试走记录。"
+      ],
+      "stops": [
+        {
+          "location_id": "loc-tokyo-sunshine-city-stairs",
+          "scene_ids": [
+            "scene-454684-81d879969581",
+            "scene-454684-a8031a82a991"
+          ],
+          "required": true,
+          "reason": "路线起点，先核对现场入口与开放告示。",
+          "stay_min": 10,
+          "stay_max": 25,
+          "stay_status": "editorial_suggestion",
+          "visit_mode": "public_exterior",
+          "skip_if": "封闭、收费园区休园、活动管制或人流拥挤时跳过"
+        },
+        {
+          "location_id": "loc-tokyo-chitose-bridge",
+          "scene_ids": [
+            "scene-454684-3a63b45d4bb7",
+            "scene-454684-1103098ebd0c",
+            "scene-454684-06210041d99e"
+          ],
+          "required": false,
+          "reason": "同片区可选来源场景；不便通行或闭园时直接跳过。",
+          "stay_min": 10,
+          "stay_max": 25,
+          "stay_status": "editorial_suggestion",
+          "visit_mode": "public_exterior",
+          "skip_if": "封闭、收费园区休园、活动管制或人流拥挤时跳过"
+        }
+      ],
+      "connections": [
+        {
+          "from_location_id": "loc-tokyo-sunshine-city-stairs",
+          "to_location_id": "loc-tokyo-chitose-bridge",
+          "status": "unverified",
+          "duration_min": null,
+          "distance_m": null,
+          "source_url": null,
+          "checked_at": null
+        }
+      ],
+      "walking_facts": [],
+      "publication": {
+        "content_ready": false,
+        "field_verified": false,
+        "user_validated": false,
+        "blockers": [
+          "画面、访问和站间连接尚未完成独立及现场核验"
+        ],
+        "allowed_use": "可保存和编辑个人原型草案；不宣称为已验收的推荐路线"
+      },
+      "deletion_policy": "删站后新相邻连接仍标为待核查；不得沿用总耗时。"
+    },
+    {
+      "id": "route-ochanomizu-hijiribashi",
+      "title": "御茶之水・圣桥：《铃芽之旅》与《秒速5厘米》河谷短线",
+      "anime_ids": [
+        "362577",
+        "927"
+      ],
+      "destination_id": "ochanomizu",
+      "version": 1,
+      "summary": "围绕神田川御茶之水桥、圣桥至文京区立元町公园的短距离散步草案。",
+      "reason": "按已完成东京都行政归属与去重审查的公共地点组织可编辑原型草案；站间交通仍待核查。",
+      "start": "御茶ノ水橋与站前交叉口",
+      "end": "文京区立元町公園",
+      "status": "prototype",
+      "reviewed_at": "2026-12-18",
+      "owner": "AnimeWay 项目维护者（现场核验负责人待定）",
+      "duration_hint": "总耗时未知；请根据当天开园时间、交通与休息安排调整。",
+      "duration_status": "unknown",
+      "unknowns": [
+        "来源场景未独立对照原作画面，具体机位未知。",
+        "站间连接距离和公共交通耗时未现场核实。",
+        "公园开闭园、收费、施工及拍摄规则须出发前与现场复查。",
+        "尚无真实用户验证或实地试走记录。"
+      ],
+      "stops": [
+        {
+          "location_id": "loc-tokyo-ochanomizu-bridge",
+          "scene_ids": [
+            "scene-362577-ccec951d66fa",
+            "scene-362577-64cb62ea0270"
+          ],
+          "required": true,
+          "reason": "路线起点，先核对现场入口与开放告示。",
+          "stay_min": 10,
+          "stay_max": 25,
+          "stay_status": "editorial_suggestion",
+          "visit_mode": "public_exterior",
+          "skip_if": "封闭、收费园区休园、活动管制或人流拥挤时跳过"
+        },
+        {
+          "location_id": "loc-tokyo-hijiribashi",
+          "scene_ids": [
+            "scene-362577-b08bc2a5513f",
+            "scene-927-aa804647c606"
+          ],
+          "required": false,
+          "reason": "同片区可选来源场景；不便通行或闭园时直接跳过。",
+          "stay_min": 10,
+          "stay_max": 25,
+          "stay_status": "editorial_suggestion",
+          "visit_mode": "public_exterior",
+          "skip_if": "封闭、收费园区休园、活动管制或人流拥挤时跳过"
+        },
+        {
+          "location_id": "loc-tokyo-bunkyo-motomachi-park",
+          "scene_ids": [
+            "scene-362577-83e26738fbab"
+          ],
+          "required": false,
+          "reason": "同片区可选来源场景；不便通行或闭园时直接跳过。",
+          "stay_min": 10,
+          "stay_max": 25,
+          "stay_status": "editorial_suggestion",
+          "visit_mode": "public_exterior",
+          "skip_if": "封闭、收费园区休园、活动管制或人流拥挤时跳过"
+        }
+      ],
+      "connections": [
+        {
+          "from_location_id": "loc-tokyo-ochanomizu-bridge",
+          "to_location_id": "loc-tokyo-hijiribashi",
+          "status": "unverified",
+          "duration_min": null,
+          "distance_m": null,
+          "source_url": null,
+          "checked_at": null
+        },
+        {
+          "from_location_id": "loc-tokyo-hijiribashi",
+          "to_location_id": "loc-tokyo-bunkyo-motomachi-park",
+          "status": "unverified",
+          "duration_min": null,
+          "distance_m": null,
+          "source_url": null,
+          "checked_at": null
+        }
+      ],
+      "walking_facts": [],
+      "publication": {
+        "content_ready": false,
+        "field_verified": false,
+        "user_validated": false,
+        "blockers": [
+          "画面、访问和站间连接尚未完成独立及现场核验"
+        ],
+        "allowed_use": "可保存和编辑个人原型草案；不宣称为已验收的推荐路线"
+      },
+      "deletion_policy": "删站后新相邻连接仍标为待核查；不得沿用总耗时。"
     }
   ],
   "destinations": [
@@ -9918,6 +14784,66 @@
       ],
       "parent_id": "tokyo",
       "summary": "原宿站外与代代木公园公共区域。"
+    },
+    {
+      "id": "nerima",
+      "name": "练马・石神井・大泉",
+      "aliases": [
+        "練馬",
+        "練馬区",
+        "练马区",
+        "石神井",
+        "石神井公園",
+        "大泉学園",
+        "Nerima",
+        "Shakujii"
+      ],
+      "parent_id": "tokyo",
+      "summary": "西武沿线公园与文化设施外广场；避开住宅街区与中小学教学区。"
+    },
+    {
+      "id": "akihabara",
+      "name": "秋叶原・外神田",
+      "aliases": [
+        "秋葉原",
+        "外神田",
+        "アキバ",
+        "Akihabara"
+      ],
+      "parent_id": "tokyo",
+      "summary": "电气街口、步行天桥与神田川沿线神社；商业楼内部及屋顶不默认开放。"
+    },
+    {
+      "id": "sumida",
+      "name": "墨田・押上・锦糸町",
+      "aliases": [
+        "墨田",
+        "墨田区",
+        "押上",
+        "錦糸町",
+        "锦糸町",
+        "両国",
+        "两国",
+        "Sumida",
+        "Oshiage",
+        "Kinshicho"
+      ],
+      "parent_id": "tokyo",
+      "summary": "锦糸公园、押上晴空塔外广场与隅田公园步道；已结束快闪点位不纳入规划。"
+    },
+    {
+      "id": "kudan",
+      "name": "九段・北之丸",
+      "aliases": [
+        "九段",
+        "九段下",
+        "北の丸",
+        "北之丸公园",
+        "Kudanshita",
+        "Kitanomaru"
+      ],
+      "parent_id": "tokyo",
+      "summary": "北之丸公园田安门与日本武道馆外公共区域；演出日动线按场馆引导调整。"
     }
   ],
   "sources": [
@@ -10388,6 +15314,186 @@
       "allowed_usage": "保留来源点位身份与链接；不复制图片",
       "note": "场景关联为社区标注，未独立对照原作；来源快照为 2026-07-24。",
       "attribution": "Anitabi 社区"
+    },
+    {
+      "id": "anitabi-927",
+      "name": "Anitabi 社区：秒速5厘米",
+      "url": "https://anitabi.cn/map?bangumiId=927",
+      "source_url": "https://anitabi.cn/map?bangumiId=927",
+      "checked_at": "2026-12-18",
+      "kind": "community_mapping",
+      "license": "upstream CC BY-NC-SA 4.0 条件；未授予 AnimeWay 商用许可",
+      "allowed_usage": "原始来源跳转、带来源的简短事实摘要；图片不嵌入、不下载、不打包分享",
+      "note": "关联及坐标来自仓库 2026-07-24 快照；埼玉县站点及闸内点位未纳入东京精选。",
+      "attribution": "Anitabi 社区：秒速5厘米"
+    },
+    {
+      "id": "anitabi-58949",
+      "name": "Anitabi 社区：言叶之庭",
+      "url": "https://anitabi.cn/map?bangumiId=58949",
+      "source_url": "https://anitabi.cn/map?bangumiId=58949",
+      "checked_at": "2026-12-18",
+      "kind": "community_mapping",
+      "license": "upstream CC BY-NC-SA 4.0 条件；未授予 AnimeWay 商用许可",
+      "allowed_usage": "原始来源跳转、带来源的简短事实摘要；图片不嵌入、不下载、不打包分享",
+      "note": "关联及坐标来自仓库 2026-07-24 快照；同凉亭多机位已按现实设施归并。",
+      "attribution": "Anitabi 社区：言叶之庭"
+    },
+    {
+      "id": "anitabi-100444",
+      "name": "Anitabi 社区：四月是你的谎言",
+      "url": "https://anitabi.cn/map?bangumiId=100444",
+      "source_url": "https://anitabi.cn/map?bangumiId=100444",
+      "checked_at": "2026-12-18",
+      "kind": "community_mapping",
+      "license": "upstream CC BY-NC-SA 4.0 条件；未授予 AnimeWay 商用许可",
+      "allowed_usage": "原始来源跳转、带来源的简短事实摘要；图片不嵌入、不下载、不打包分享",
+      "note": "仅保留练马区都立／区立公园与公共广场；学校、医院、私宅街及埼玉县川口市点位已排除。",
+      "attribution": "Anitabi 社区：四月是你的谎言"
+    },
+    {
+      "id": "anitabi-10380",
+      "name": "Anitabi 社区：命运石之门",
+      "url": "https://anitabi.cn/map?bangumiId=10380",
+      "source_url": "https://anitabi.cn/map?bangumiId=10380",
+      "checked_at": "2026-12-18",
+      "kind": "community_mapping",
+      "license": "upstream CC BY-NC-SA 4.0 条件；未授予 AnimeWay 商用许可",
+      "allowed_usage": "原始来源跳转、带来源的简短事实摘要；图片不嵌入、不下载、不打包分享",
+      "note": "仅保留秋叶原公共街面、天桥、区立公园与神社；闭店商户及大楼屋顶未纳入。",
+      "attribution": "Anitabi 社区：命运石之门"
+    },
+    {
+      "id": "anitabi-364450",
+      "name": "Anitabi 社区：莉可丽丝",
+      "url": "https://anitabi.cn/map?bangumiId=364450",
+      "source_url": "https://anitabi.cn/map?bangumiId=364450",
+      "checked_at": "2026-12-18",
+      "kind": "community_mapping",
+      "license": "upstream CC BY-NC-SA 4.0 条件；未授予 AnimeWay 商用许可",
+      "allowed_usage": "原始来源跳转、带来源的简短事实摘要；图片不嵌入、不下载、不打包分享",
+      "note": "仅保留墨田区常设公园、桥梁及站前公共广场；带【終了】的快闪活动与警署未纳入。",
+      "attribution": "Anitabi 社区：莉可丽丝"
+    },
+    {
+      "id": "anitabi-431767",
+      "name": "Anitabi 社区：GIRLS BAND CRY",
+      "url": "https://anitabi.cn/map?bangumiId=431767",
+      "source_url": "https://anitabi.cn/map?bangumiId=431767",
+      "checked_at": "2026-12-18",
+      "kind": "community_mapping",
+      "license": "upstream CC BY-NC-SA 4.0 条件；未授予 AnimeWay 商用许可",
+      "allowed_usage": "原始来源跳转、带来源的简短事实摘要；图片不嵌入、不下载、不打包分享",
+      "note": "上游主城市全标川崎市；经逐点行政核查，仅收录位于东京都世田谷区、涩谷区、千代田区、练马区的公共地点。",
+      "attribution": "Anitabi 社区：GIRLS BAND CRY"
+    },
+    {
+      "id": "anitabi-454684",
+      "name": "Anitabi 社区：BanG Dream! Ave Mujica",
+      "url": "https://anitabi.cn/map?bangumiId=454684",
+      "source_url": "https://anitabi.cn/map?bangumiId=454684",
+      "checked_at": "2026-12-18",
+      "kind": "community_mapping",
+      "license": "upstream CC BY-NC-SA 4.0 条件；未授予 AnimeWay 商用许可",
+      "allowed_usage": "原始来源跳转、带来源的简短事实摘要；图片不嵌入、不下载、不打包分享",
+      "note": "仅保留东池袋、千登世桥都电沿线与北之丸公园公共区域；埼玉县西川口及成城住宅番地未纳入。",
+      "attribution": "Anitabi 社区：BanG Dream! Ave Mujica"
+    },
+    {
+      "id": "anitabi-362577",
+      "name": "Anitabi 社区：铃芽之旅",
+      "url": "https://anitabi.cn/map?bangumiId=362577",
+      "source_url": "https://anitabi.cn/map?bangumiId=362577",
+      "checked_at": "2026-12-18",
+      "kind": "community_mapping",
+      "license": "upstream CC BY-NC-SA 4.0 条件；未授予 AnimeWay 商用许可",
+      "allowed_usage": "原始来源跳转、带来源的简短事实摘要；图片不嵌入、不下载、不打包分享",
+      "note": "仅保留御茶之水桥梁与文京区立元町公园；首都高速隧道／收费站等机动车专用道未纳入。",
+      "attribution": "Anitabi 社区：铃芽之旅"
+    },
+    {
+      "id": "shinjuku-gyoen-env",
+      "name": "环境省 新宿御苑官方指南",
+      "url": "https://www.env.go.jp/garden/shinjukugyoen/index.html",
+      "source_url": "https://www.env.go.jp/garden/shinjukugyoen/index.html",
+      "checked_at": "2026-12-18",
+      "kind": "official_facility",
+      "license": "official reference link only",
+      "allowed_usage": "核对公园门名称与国民公园属性；开园时刻、周休日及门票须出发前查官网",
+      "note": "收费国民公园，非全天免费街面。",
+      "attribution": "环境省 新宿御苑管理事务所"
+    },
+    {
+      "id": "kitanomaru-env",
+      "name": "环境省 皇居外苑・北之丸公园资料",
+      "url": "https://www.env.go.jp/garden/kokyogaien/2_guide/kitanomaru_area.html",
+      "source_url": "https://www.env.go.jp/garden/kokyogaien/2_guide/kitanomaru_area.html",
+      "checked_at": "2026-12-18",
+      "kind": "official_facility",
+      "license": "official reference link only",
+      "allowed_usage": "核对北之丸公园田安门与日本武道馆外围公共区域归属",
+      "note": "大型演出或活动期间按现场交通管制通行。",
+      "attribution": "环境省 皇居外苑管理事务所"
+    },
+    {
+      "id": "tokyo-park-shakujii-hikarigaoka",
+      "name": "东京都公园协会 都立公园指南",
+      "url": "https://www.tokyo-park.or.jp/park/shakujii/index.html",
+      "source_url": "https://www.tokyo-park.or.jp/park/shakujii/index.html",
+      "checked_at": "2026-12-18",
+      "kind": "official_facility",
+      "license": "official reference link only",
+      "allowed_usage": "核对都立石神井公园、光之丘公园名称与练马区行政归属",
+      "note": "园内部分设施有独立开放时间。",
+      "attribution": "公益财团法人东京都公园协会"
+    },
+    {
+      "id": "chiyoda-city-parks-bridges",
+      "name": "千代田区 公园与桥梁设施介绍",
+      "url": "https://www.city.chiyoda.lg.jp/shisetsu/koen/017.html",
+      "source_url": "https://www.city.chiyoda.lg.jp/shisetsu/koen/017.html",
+      "checked_at": "2026-12-18",
+      "kind": "official_facility",
+      "license": "official reference link only",
+      "allowed_usage": "核对千代田区立芳林公园、圣桥及外神田／神田川公共设施位置",
+      "note": "不代表原作机位或当日施工状态。",
+      "attribution": "千代田区役所"
+    },
+    {
+      "id": "sumida-city-parks",
+      "name": "墨田区 锦糸公园与隅田公园介绍",
+      "url": "https://www.city.sumida.lg.jp/shisetsu_info/koen/kunai_park_annai/sumida_park/kinshi.html",
+      "source_url": "https://www.city.sumida.lg.jp/shisetsu_info/koen/kunai_park_annai/sumida_park/kinshi.html",
+      "checked_at": "2026-12-18",
+      "kind": "official_facility",
+      "license": "official reference link only",
+      "allowed_usage": "核对墨田区立锦糸公园、隅田公园与枕桥周边公共空间归属",
+      "note": "节庆与樱花季客流管制以区政府现场公告为准。",
+      "attribution": "墨田区役所"
+    },
+    {
+      "id": "nerima-city-parks",
+      "name": "练马区 公园与文化设施周边说明",
+      "url": "https://www.city.nerima.tokyo.jp/shisetsu/koen/index.html",
+      "source_url": "https://www.city.nerima.tokyo.jp/shisetsu/koen/index.html",
+      "checked_at": "2026-12-18",
+      "kind": "official_facility",
+      "license": "official reference link only",
+      "allowed_usage": "核对平成杜鹃公园与泉辛夷公园的练马区行政归属",
+      "note": "演出场馆入内受票务约束，仅将公园公共区域纳入草案。",
+      "attribution": "练马区役所"
+    },
+    {
+      "id": "bunkyo-motomachi-park",
+      "name": "文京区立元町公园说明",
+      "url": "https://www.city.bunkyo.lg.jp/b035/p004721.html",
+      "source_url": "https://www.city.bunkyo.lg.jp/b035/p004721.html",
+      "checked_at": "2026-12-18",
+      "kind": "official_facility",
+      "license": "official reference link only",
+      "allowed_usage": "核对文京区立元町公园位置；整修与开放范围以区政府最新公告为准",
+      "note": "出发前需核查整修或局部封闭通知。",
+      "attribution": "文京区役所"
     }
   ],
   "publication_status": "one_desk_accepted_handbook_two_prototypes",

@@ -1,7 +1,4 @@
-import hashlib
 import math
-import os
-import pickle
 import re
 from collections import Counter
 from difflib import SequenceMatcher
@@ -221,20 +218,6 @@ class HybridRetriever:
         return " ".join(str(part) for part in parts if part)
 
     def _build_indexes(self) -> None:
-        fingerprint = self._fingerprint()
-        if self.cache_dir:
-            cached = self._load_cache(fingerprint)
-            if cached:
-                (
-                    self._anime_docs,
-                    self._spot_docs,
-                    self._anime_idf,
-                    self._spot_idf,
-                    self._anime_avgdl,
-                    self._spot_avgdl,
-                ) = cached
-                return
-
         self._anime_docs = [self._build_anime_doc(item) for item in self.knowledge_base]
         self._spot_docs = []
         for item in self.knowledge_base:
@@ -242,52 +225,6 @@ class HybridRetriever:
 
         self._anime_idf, self._anime_avgdl = self._build_bm25_stats(self._anime_docs)
         self._spot_idf, self._spot_avgdl = self._build_bm25_stats(self._spot_docs)
-
-        if self.cache_dir:
-            self._save_cache(
-                fingerprint,
-                (
-                    self._anime_docs,
-                    self._spot_docs,
-                    self._anime_idf,
-                    self._spot_idf,
-                    self._anime_avgdl,
-                    self._spot_avgdl,
-                ),
-            )
-
-    def _fingerprint(self) -> str:
-        digest = hashlib.sha1()
-        digest.update(str(len(self.knowledge_base)).encode("utf-8"))
-        for item in self.knowledge_base:
-            digest.update(str(item.get("anime_id", "")).encode("utf-8"))
-            digest.update(str(item.get("rag_content", "")).encode("utf-8"))
-            for spot in item.get("spots", []):
-                digest.update(str(spot.get("id", "")).encode("utf-8"))
-                digest.update(str(spot.get("name", "")).encode("utf-8"))
-                digest.update(str(spot.get("city", "")).encode("utf-8"))
-        return digest.hexdigest()
-
-    def _cache_path(self) -> str:
-        return os.path.join(self.cache_dir or "", "bm25_cache.pkl")
-
-    def _load_cache(self, fingerprint: str):
-        path = self._cache_path()
-        if not os.path.exists(path):
-            return None
-        try:
-            with open(path, "rb") as f:
-                payload = pickle.load(f)
-            if payload.get("fingerprint") == fingerprint:
-                return payload.get("data")
-        except (OSError, pickle.PickleError, EOFError):
-            return None
-        return None
-
-    def _save_cache(self, fingerprint: str, data) -> None:
-        os.makedirs(self.cache_dir or "", exist_ok=True)
-        with open(self._cache_path(), "wb") as f:
-            pickle.dump({"fingerprint": fingerprint, "data": data}, f)
 
     def _build_anime_doc(self, item: Dict) -> Dict:
         meta = item.get("meta", {})

@@ -2,29 +2,35 @@ import json
 import math
 import os
 import sqlite3
-from contextlib import closing, contextmanager
+from contextlib import contextmanager
 from collections.abc import Iterator, Sequence
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, Dict, List, overload
 
 from core.retrieval import HybridRetriever
 from data_factory.sqlite_index import SUPPORTED_SCHEMA_VERSIONS
 from data_factory.normalization import SPOT_DETAIL_FIELDS
 
 
-class SQLiteKnowledgeView(Sequence):
+class SQLiteKnowledgeView(Sequence[Dict[str, Any]]):
     """Compatibility view that only materializes anime records when accessed."""
 
-    def __init__(self, retriever: "SQLiteRetriever"):
+    def __init__(self, retriever: "SQLiteRetriever") -> None:
         self.retriever = retriever
 
     def __len__(self) -> int:
         return self.retriever.anime_count
 
-    def __getitem__(self, index):
+    @overload
+    def __getitem__(self, index: int) -> Dict[str, Any]: ...
+
+    @overload
+    def __getitem__(self, index: slice) -> List[Dict[str, Any]]: ...
+
+    def __getitem__(self, index: int | slice) -> Dict[str, Any] | List[Dict[str, Any]]:
         if isinstance(index, slice):
             start, stop, step = index.indices(len(self))
-            return [self.retriever.get_anime_item(anime_id) for anime_id in self.retriever.anime_ids(start, stop, step)]
+            return self.retriever.get_anime_items(self.retriever.anime_ids(start, stop, step))
         if index < 0:
             index += len(self)
         if index < 0 or index >= len(self):
@@ -32,20 +38,21 @@ class SQLiteKnowledgeView(Sequence):
         anime_ids = self.retriever.anime_ids(index, index + 1, 1)
         if not anime_ids:
             raise IndexError(index)
-        anime_id = anime_ids[0]
-        return self.retriever.get_anime_item(anime_id)
+        item = self.retriever.get_anime_item(anime_ids[0])
+        if item is None:
+            raise IndexError(index)
+        return item
 
     def __iter__(self) -> Iterator[Dict[str, Any]]:
-        for anime_id in self.retriever.anime_ids():
-            item = self.retriever.get_anime_item(anime_id)
-            if item:
-                yield item
+        ids = self.retriever.anime_ids()
+        for offset in range(0, len(ids), 200):
+            yield from self.retriever.get_anime_items(ids[offset : offset + 200])
 
 
 class SQLiteRetriever(HybridRetriever):
     """Read-only SQLite/FTS retriever with lazy presentation-data loading."""
 
-    def __init__(self, db_path: str):
+    def __init__(self, db_path: str) -> None:
         self.db_path = os.path.abspath(db_path)
         if not os.path.exists(self.db_path):
             raise FileNotFoundError(self.db_path)
@@ -58,10 +65,10 @@ class SQLiteRetriever(HybridRetriever):
         self.anime_count = int(self.metadata.get("anime_count", 0))
         self.spot_count = int(self.metadata.get("spot_count", 0))
         self._location_aliases = self._load_location_aliases()
-        self.knowledge_base = SQLiteKnowledgeView(self)
+        self.knowledge_base: Any = SQLiteKnowledgeView(self)
 
     @contextmanager
-    def _connect(self):
+    def _connect(self) -> Iterator[sqlite3.Connection]:
         uri = Path(self.db_path).as_uri() + "?mode=ro"
         connection = sqlite3.connect(uri, uri=True, timeout=5)
         connection.row_factory = sqlite3.Row
@@ -74,7 +81,7 @@ class SQLiteRetriever(HybridRetriever):
             connection.close()
 
     def _load_metadata(self) -> Dict[str, Any]:
-        with closing(sqlite3.connect(self.db_path)) as connection:
+        with self._connect() as connection:
             rows = connection.execute("SELECT key, value FROM metadata").fetchall()
         metadata: Dict[str, Any] = {}
         for key, value in rows:
@@ -150,14 +157,20 @@ class SQLiteRetriever(HybridRetriever):
                 (expression, limit),
             ).fetchall()
 
+    @staticmethod
+    def _escape_like(term: str) -> str:
+        return term.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+
     def _spot_rows_for_cities(self, city_terms: List[str], limit: int) -> List[sqlite3.Row]:
         normalized_terms = list(dict.fromkeys(self.normalize_text(term) for term in city_terms if term))
         if not normalized_terms:
             return []
-        conditions = " OR ".join("s.city_norm = ? OR s.city_norm LIKE ?" for _ in normalized_terms)
+        conditions = " OR ".join(
+            "s.city_norm = ? OR s.city_norm LIKE ? ESCAPE '\\'" for _ in normalized_terms
+        )
         params: list[Any] = []
         for term in normalized_terms:
-            params.extend([term, f"{term}%"])
+            params.extend([term, f"{self._escape_like(term)}%"])
         params.append(limit)
         with self._connect() as connection:
             return connection.execute(
@@ -168,6 +181,7 @@ class SQLiteRetriever(HybridRetriever):
                 FROM spots AS s
                 JOIN anime AS a ON a.anime_id = s.anime_id
                 WHERE {conditions}
+                ORDER BY COALESCE(a.score, 0) DESC, a.spots_count DESC, s.row_id ASC
                 LIMIT ?
                 """,
                 params,
@@ -220,9 +234,9 @@ class SQLiteRetriever(HybridRetriever):
                     continue
                 title_score = 45
 
-            lexical = max(0.0, float(row["lexical_rank"] or 0.0)) * 8
-            score = 12 + lexical + title_score
-            if row["spots_count"]:
+            lexical = max(0.0, float(row["lexical_rank"] or 0.0)) * 12
+            score = lexical + title_score
+            if row["spots_count"] and (lexical > 0 or title_score > 0):
                 score += min(28, math.log1p(row["spots_count"]) * 7)
             if score >= self.ANIME_MIN_SCORE:
                 scored.append((score, row))
@@ -252,10 +266,29 @@ class SQLiteRetriever(HybridRetriever):
                     for field in fields
                 )
             else:
-                matched = any(term in field or field in term for field in fields if field)
+                matched = any(term in field for field in fields if field)
             if matched:
                 score = max(score, 130 if term in (row["city_norm"] or "") else 95)
         return score
+
+    def _iconic_row_bonus(self, row: sqlite3.Row) -> float:
+        text = self.normalize_text(
+            " ".join(
+                [
+                    row["name"] or "",
+                    row["city"] or "",
+                    row["description"] or "",
+                    row["scene"] or "",
+                ]
+            )
+        )
+        return float(
+            sum(
+                weight
+                for term, weight in self.ICONIC_SPOT_TERMS.items()
+                if self.normalize_text(term) in text
+            )
+        )
 
     def _theme_score(self, row: sqlite3.Row, theme_terms: List[str]) -> float:
         if not theme_terms:
@@ -286,9 +319,19 @@ class SQLiteRetriever(HybridRetriever):
         location_terms = self._extract_location_terms(q_norm)
         theme_terms = self._extract_theme_terms(q_norm)
         row_limit = min(1200, max(250, k * 40))
-        rows = self._spot_rows_for_cities(location_terms, row_limit) if location_terms else []
-        if not rows:
-            rows = self._spot_rows(self._match_expression(query_tokens), limit=row_limit)
+        rows_by_id: dict[int, sqlite3.Row] = {}
+        if location_terms:
+            for row in self._spot_rows_for_cities(location_terms, row_limit):
+                rows_by_id[int(row["row_id"])] = row
+        fts_rows = self._spot_rows(self._match_expression(query_tokens), limit=row_limit)
+        if not fts_rows and (location_terms or theme_terms):
+            fts_rows = self._spot_rows(
+                self._match_expression(query_tokens, operator="OR"),
+                limit=row_limit,
+            )
+        for row in fts_rows:
+            rows_by_id[int(row["row_id"])] = row
+        rows = list(rows_by_id.values())
         anime_candidates = self.search_anime(query, k=5)
         anime_boosts = {
             candidate["id"]: max(0, 85 - rank * 12)
@@ -305,6 +348,7 @@ class SQLiteRetriever(HybridRetriever):
                     FROM spots AS s
                     JOIN anime AS a ON a.anime_id = s.anime_id
                     WHERE s.anime_id IN ({placeholders})
+                    ORDER BY COALESCE(a.score, 0) DESC, s.row_id ASC
                     LIMIT 1200
                     """,
                     tuple(anime_boosts),
@@ -329,9 +373,18 @@ class SQLiteRetriever(HybridRetriever):
                 continue
             if theme_terms and theme_score <= 0:
                 continue
-            lexical = max(0.0, float(row["lexical_rank"] or 0.0)) * 8
-            score = 12 + lexical + direct_score + location_score + theme_score
-            score += anime_boosts.get(row["anime_id"], 0)
+            lexical = max(0.0, float(row["lexical_rank"] or 0.0)) * 12
+            anime_boost = anime_boosts.get(row["anime_id"], 0)
+            if not (direct_score > 0 or anime_boost > 0 or location_score > 0 or theme_score > 0 or lexical > 0):
+                continue
+            score = (
+                lexical
+                + direct_score
+                + location_score
+                + theme_score
+                + anime_boost
+                + self._iconic_row_bonus(row)
+            )
             if score >= self.SPOT_MIN_SCORE:
                 scored.append((score, location_score, theme_score, row))
 
@@ -390,24 +443,11 @@ class SQLiteRetriever(HybridRetriever):
             ).fetchall()
         return [row["anime_id"] for row in rows][::step]
 
-    def get_anime_item(self, anime_id: int) -> Dict[str, Any] | None:
-        with self._connect() as connection:
-            anime = connection.execute(
-                "SELECT * FROM anime WHERE anime_id = ?",
-                (int(anime_id),),
-            ).fetchone()
-            if not anime:
-                return None
-            spot_rows = connection.execute(
-                """
-                SELECT s.*, a.cn AS anime_cn, a.jp AS anime_jp
-                FROM spots AS s
-                JOIN anime AS a ON a.anime_id = s.anime_id
-                WHERE s.anime_id = ?
-                ORDER BY s.row_id
-                """,
-                (int(anime_id),),
-            ).fetchall()
+    def _assemble_anime_item(
+        self,
+        anime: sqlite3.Row,
+        spot_rows: Sequence[sqlite3.Row],
+    ) -> Dict[str, Any]:
         spots = [self._format_spot_row(row) for row in spot_rows]
         tags = json.loads(anime["tags_json"] or "[]")
         rag_content = " ".join(
@@ -445,6 +485,41 @@ class SQLiteRetriever(HybridRetriever):
             "rag_content": rag_content,
         }
 
+    def get_anime_items(self, anime_ids: Sequence[int]) -> List[Dict[str, Any]]:
+        clean_ids = [int(aid) for aid in anime_ids]
+        if not clean_ids:
+            return []
+        unique_ids = list(dict.fromkeys(clean_ids))
+        placeholders = ",".join("?" for _ in unique_ids)
+        with self._connect() as connection:
+            anime_rows = connection.execute(
+                f"SELECT * FROM anime WHERE anime_id IN ({placeholders})",
+                tuple(unique_ids),
+            ).fetchall()
+            spot_rows = connection.execute(
+                f"""
+                SELECT s.*, a.cn AS anime_cn, a.jp AS anime_jp
+                FROM spots AS s
+                JOIN anime AS a ON a.anime_id = s.anime_id
+                WHERE s.anime_id IN ({placeholders})
+                ORDER BY s.row_id
+                """,
+                tuple(unique_ids),
+            ).fetchall()
+        anime_by_id = {int(row["anime_id"]): row for row in anime_rows}
+        spots_by_anime: dict[int, list[sqlite3.Row]] = {}
+        for row in spot_rows:
+            spots_by_anime.setdefault(int(row["anime_id"]), []).append(row)
+        return [
+            self._assemble_anime_item(anime_by_id[aid], spots_by_anime.get(aid, []))
+            for aid in clean_ids
+            if aid in anime_by_id
+        ]
+
+    def get_anime_item(self, anime_id: int) -> Dict[str, Any] | None:
+        items = self.get_anime_items([int(anime_id)])
+        return items[0] if items else None
+
     def retrieve_keyword(self, query: str, k: int = 10) -> List[Dict]:
         return self.retrieve_knowledge(query, k=k)
 
@@ -452,16 +527,13 @@ class SQLiteRetriever(HybridRetriever):
         return self.retrieve_knowledge(query, k=k)
 
     def retrieve_knowledge(self, query: str, k: int = 5) -> List[Dict]:
-        return [
-            item
-            for candidate in self.search_anime(query, k=k)
-            if (item := self.get_anime_item(candidate["id"])) is not None
-        ]
+        candidates = self.search_anime(query, k=k)
+        return self.get_anime_items([int(candidate["id"]) for candidate in candidates])
 
     def get_anime_candidates(self, query: str) -> List[Dict]:
         return self.search_anime(query, k=20)
 
-    def retrieve_spots(self, query: str, k: int = 5):
+    def retrieve_spots(self, query: str, k: int = 5) -> List[Dict]:
         return self.search_spots(query, k=k)
 
     def get_spots_by_anime_id(self, anime_id: int) -> List[Dict]:

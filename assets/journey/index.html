@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>当天记录</title>
+<style>
+:root{--bg:#f7f7f4;--panel:#ffffff;--control:#f2eef9;--text:#262923;--muted:#62665d;--border:#ddddd7;--border-ctrl:#85897f;--focus:#6955a6;--curve:cubic-bezier(0.22,1,0.36,1)}
+html[data-theme="dark"]{--bg:#181818;--panel:#1f1f1f;--control:#272727;--text:#f2f2ee;--muted:#b5b5ad;--border:#4d4d48;--border-ctrl:#85857d;--focus:#c9b5f2}
+*{box-sizing:border-box}
+body{font:14px/20px Geist,system-ui,sans-serif;color:var(--text);background:transparent;margin:8px}
+button,input{font:14px/20px Geist,system-ui,sans-serif;min-height:44px;border:1px solid var(--border-ctrl);border-radius:8px;padding:8px 12px;margin:4px;color:var(--text);background:var(--panel);transition:transform 500ms var(--curve),background-color 250ms var(--curve),border-color 250ms var(--curve)}
+button{cursor:pointer;font-weight:600}
+button:hover:not(:disabled){background:var(--control);border-color:var(--focus);transform:translateY(-2px)}
+button:active:not(:disabled){transform:scale(.98)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+button:disabled{opacity:.5;cursor:not-allowed}
+small{display:block;font-size:12px;line-height:16px;color:var(--muted);margin-top:4px}
+.panel{border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:16px;margin:8px 0}
+#state{white-space:pre-wrap;margin-top:8px}
+label{display:block;margin:8px 0}
+input[type=checkbox]{min-height:18px;width:18px;padding:0;vertical-align:middle}
+#list{font-size:14px;line-height:20px;color:var(--muted);margin-top:8px}
+@media(prefers-reduced-motion:reduce){button,input{transition:opacity 200ms linear}button:hover:not(:disabled),button:active:not(:disabled){transform:none}}
+</style></head>
+<body><div class="panel"><strong>弱网现场记录</strong><small>先核对日期、站点和时间。待同步只保存在此浏览器；收到服务端回执后才算正式记录。</small>
+<div id="state" role="status" aria-live="polite"></div><div id="list"></div>
+<label>现场时间 <input id="time" type="time" aria-label="弱网现场时间"></label>
+<label><input id="confirmed" type="checkbox">我已核对日期、站点和这次操作</label>
+<div id="actions"><button data-kind="visit">我已到访</button><button data-kind="skip">跳过此站</button><button data-kind="closed">临时关闭</button><button data-kind="delay">记录当前时间</button></div>
+<button id="retry">重试同步</button><button id="discard">取消待同步记录</button>
+</div><button id="gps">获取一次设备位置</button><small id="gps-state">定位需要浏览器授权；不会自动确认起点或到访。</small>
+<script src="journey.js"></script></body></html>

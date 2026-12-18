@@ -50,7 +50,7 @@ def redeem_invite(store, token, invitation):
         raise ValueError("邀请码无效")
     with store._connection() as conn:
         owner = store._owner(conn, token)
-        conn.execute("BEGIN IMMEDIATE")
+        store._begin(conn)
         digest = hashlib.sha256(invitation.encode()).hexdigest()
         row = conn.execute("SELECT * FROM contributor_invites WHERE digest=?", (digest,)).fetchone()
         if not row or row["uses"] <= 0 or row["expires_on"] < today().isoformat():
@@ -80,7 +80,7 @@ def submission(store, token, *, kind, location_id="", description, evidence_url,
     priority = 0 if location_id in core_ids else 1
     with store._connection() as conn:
         owner = store._owner(conn, token)
-        conn.execute("BEGIN IMMEDIATE")
+        store._begin(conn)
         pending = conn.execute("SELECT count(*) FROM contributions WHERE status IN ('pending','needs_info')").fetchone()[0]
         if kind == "new_location":
             invite = conn.execute("SELECT expires_on FROM contributor_access WHERE owner=?", (owner,)).fetchone()
@@ -104,7 +104,7 @@ def own_submissions(store, token):
 def supplement(store, token, cid, description, evidence_url):
     with store._connection() as conn:
         owner = store._owner(conn, token)
-        conn.execute("BEGIN IMMEDIATE")
+        store._begin(conn)
         row = conn.execute("SELECT body,status FROM contributions WHERE owner=? AND id=?", (owner, cid)).fetchone()
         if not row or row["status"] != "needs_info":
             raise ValueError("只有本人待补充投稿可以补资料")
@@ -160,7 +160,7 @@ def review(store, cid, *, status, reviewer, note, minutes, patch=None, catalog):
     note = _text(note, "review note", 3000, empty=False)
     _int(minutes, 1, 1440)
     with store._connection() as conn:
-        conn.execute("BEGIN IMMEDIATE")
+        store._begin(conn)
         row = conn.execute("SELECT body,status FROM contributions WHERE id=?", (cid,)).fetchone()
         if not row or row["status"] not in {"pending", "needs_info"}:
             raise ValueError("投稿不存在或已有终态；事实回撤请使用撤回命令")
@@ -187,7 +187,7 @@ def review(store, cid, *, status, reviewer, note, minutes, patch=None, catalog):
 def withdraw_edit(store, edit_id, reviewer, note):
     reviewer, note = _text(reviewer, "reviewer", 120, empty=False), _text(note, "note", 3000, empty=False)
     with store._connection() as conn:
-        conn.execute("BEGIN IMMEDIATE")
+        store._begin(conn)
         row = conn.execute("SELECT rowid,* FROM content_edits WHERE id=? AND active=1", (edit_id,)).fetchone()
         if not row:
             raise ValueError("没有可撤回的内容变更")
@@ -221,7 +221,7 @@ def publish_activity(store, raw, reviewer, minutes, catalog):
     reviewer = _text(reviewer, "official-source reviewer", 120, empty=False)
     _int(minutes, 1, 1440)
     with store._connection() as conn:
-        conn.execute("BEGIN IMMEDIATE")
+        store._begin(conn)
         before = next((a for a in current_catalog(conn, catalog)["activities"] if a["id"] == item["id"]), None)
         edit_id, now = uuid.uuid4().hex, _now()
         conn.execute("INSERT INTO content_edits VALUES(?,?,?,?,?,1,?,?,?,?,?)", (edit_id, item["id"], "activity", _json(before), _json(item), "", reviewer, minutes, "官方来源经维护者确认", now))

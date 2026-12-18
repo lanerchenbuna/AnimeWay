@@ -57,7 +57,7 @@ def resolve_snapshot(root: str | Path) -> dict:
     pointer = json.loads((Path(root) / 'current.json').read_text())
     if pointer.get('pointer_version') != 1 or not isinstance(pointer.get('versions'), list):
         raise ValueError('Invalid snapshot pointer')
-    failures = []
+    failures: list[str] = []
     for version in pointer['versions'][:2]:
         try:
             result = validate_version(root, version)

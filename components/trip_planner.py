@@ -8,7 +8,7 @@ import sqlite3
 import streamlit as st
 
 from components.i18n import current_locale
-from core.trip import TOKYO, candidates, clock, empty_plan, evaluate, minutes, new_day, new_requirements, propose, resolve_date, validate_plan
+from core.trip import TOKYO, candidates, clock, default_event_time, empty_plan, evaluate, minutes, new_day, new_requirements, propose, resolve_date, validate_event_time, validate_plan
 from core import trip_ai
 
 
@@ -165,7 +165,7 @@ def _checks(result, catalog):
     for day in result["days"]:
         totals = day["totals"]
         fare = "待核查" if totals["fare_jpy"] is None else f"{totals['fare_jpy']} 日元"
-        st.caption(f"{day['date']} · 已知移动／等待 {totals['known_moving_min'] + totals['known_waiting_min']} 分钟"
+        st.caption(f"{day['date']} · 已知交通总计 {totals['known_travel_min']} 分钟"
                    f" · 待核查交通 {totals['unknown_legs']} 段 · 交通费用：{fare}"
                    f" · 预计结束 {clock(day['finish_min'])}")
 
@@ -287,7 +287,8 @@ def _local_edit(store, token, archive, day, stop, catalog):
 def _today_focus(store, token, archive, result, catalog):
     """One field-use panel backed by the same evaluated remainder as the editor."""
     days = result["days"]
-    local_date = datetime.now(TOKYO).date().isoformat()
+    now = datetime.now(TOKYO)
+    local_date = now.date().isoformat()
     preferred = next((i for i, day in enumerate(days) if day["date"] == local_date and not day["ended"]),
                      next((i for i, day in enumerate(days) if not day["ended"]), 0))
     st.header("当天使用")
@@ -299,6 +300,9 @@ def _today_focus(store, token, archive, result, catalog):
     if checked_day["ended"]:
         st.info("这一天已经结束；原到访和跳过记录仍在下方完整日程中。")
         return
+    from components.journey_assistant import render_journey_controls, render_mobile_outbox
+    result = render_journey_controls(store, token, archive, catalog, selected_date)
+    checked_day = next(day for day in result["days"] if day["date"] == selected_date)
     pending = [row for row in checked_day["rows"] if row["outcome"] == "pending"]
     places = {point["id"]: point for point in catalog["locations"]}
     current = pending[0] if pending else None
@@ -353,7 +357,7 @@ def _today_focus(store, token, archive, result, catalog):
                 st.caption("终点位置未确认或已失效，请先核对终点；不生成导航链接。")
     totals = checked_day["totals"]
     fare = "待核查" if totals["fare_jpy"] is None else f"{totals['fare_jpy']} 日元"
-    st.caption(f"剩余已知移动／等待 {totals['known_moving_min'] + totals['known_waiting_min']} 分钟；"
+    st.caption(f"剩余已知交通总计 {totals['known_travel_min']} 分钟；"
                f"待核查交通 {totals['unknown_legs']} 段；费用 {fare}；预计结束 {clock(checked_day['finish_min'])}。")
     day_issues = [issue for issue in result["issues"] if issue["date"] == selected_date]
     for issue in day_issues[:3]:
@@ -362,39 +366,55 @@ def _today_focus(store, token, archive, result, catalog):
         st.caption(f"另有 {len(day_issues) - 3} 项行前问题，可在完整日程中查看。")
     last_visit = next((event for event in reversed(archive["events"])
                        if event["date"] == selected_date and event["kind"] == "visit"), None)
-    if last_visit:
+    if checked_day.get("actual_origin_used"):
+        st.caption("剩余交通按你本次确认的实际起点与出发时间计算；定位不会记录到访。")
+    elif last_visit:
         st.caption(f"最近已确认到访：{_name(catalog, last_visit['location_id'])}。剩余交通从该站估算；若已离开或改线，请核对实际起点。")
     else:
-        st.caption("剩余交通从计划起点估算；应用不读取你的位置。请在外部地图确认当前出发点。")
+        st.caption("剩余交通从计划起点估算；可在上方确认实际起点，或在外部地图核对。")
+    render_mobile_outbox(store, token, archive, catalog, selected_date, checked_day)
     prefix = f"awp_today_{archive['id']}_{archive['revision']}_{selected_date}"
-    at_text = st.text_input("现场当地时间 HH:MM", datetime.now(TOKYO).strftime("%H:%M"), key=f"{prefix}_time")
+    at_text = st.text_input("现场当地时间 HH:MM", default_event_time(selected_date, now=now), key=f"{prefix}_time")
+    planned_day = next(day for day in archive["plan"]["days"] if day["date"] == selected_date)
+    try:
+        at_min = validate_event_time(planned_day, minutes(at_text),
+                                    latest_min=max((e["at_min"] for e in archive["events"]
+                                                    if e["date"] == selected_date), default=0))
+    except ValueError as exc:
+        at_min = None
+        st.caption(str(exc) if at_text else "补记或提前操作需填写所选日期的现场时间；不会套用今天的时间。")
     confirm = st.checkbox("我已核对行程日期、现场时间和这次操作", key=f"{prefix}_confirm")
+    ready = confirm and at_min is not None
 
     def record(kind):
-        if _attempt(lambda: store.record_personal_event(token, archive["id"], archive["revision"],
-                                                        selected_date, kind, minutes(at_text), catalog)):
+        import uuid
+        from core.journey_store import JourneyStore
+        command = {"request_id": uuid.uuid4().hex, "revision": archive["revision"], "date": selected_date,
+                   "kind": kind, "at_min": at_min, "location_id": current["location_id"] if kind in {"visit", "skip", "closed"} and current else ""}
+        if _attempt(lambda: JourneyStore(store).event(token, archive["id"], command, catalog)):
             st.rerun()
 
     if current:
         from core.place_links import blocked
         visit, skip, closed = st.columns(3)
         with visit:
-            if st.button("我已到访", key=f"{prefix}_visit", disabled=not confirm or blocked(point), width="stretch"):
+            if st.button("我已到访", key=f"{prefix}_visit", disabled=not ready or blocked(point), width="stretch"):
                 record("visit")
         with skip:
-            if st.button("跳过此站", key=f"{prefix}_skip", disabled=not confirm, width="stretch"):
+            if st.button("跳过此站", key=f"{prefix}_skip", disabled=not ready, width="stretch"):
                 record("skip")
         with closed:
-            if st.button("此站临时关闭", key=f"{prefix}_closed", disabled=not confirm, width="stretch"):
+            if st.button("此站临时关闭", key=f"{prefix}_closed", disabled=not ready, width="stretch"):
                 record("closed")
     st.caption("导航、跳过和临时关闭均不会记为到访；每次操作后按保留的站点与交通设置重新评估剩余安排。")
     with st.expander("更新现场时间或提前结束"):
-        if st.button("记录当前时间并重算", key=f"{prefix}_delay", disabled=not confirm):
+        if st.button("记录当前时间并重算", key=f"{prefix}_delay", disabled=not ready):
             record("delay")
-        if st.button("提前结束当天", key=f"{prefix}_end_day", disabled=not confirm):
+        if st.button("提前结束当天", key=f"{prefix}_end_day", disabled=not ready):
             record("end_day")
-        if st.button("结束整趟行程", key=f"{prefix}_end_trip", disabled=not confirm):
+        if st.button("结束整趟行程", key=f"{prefix}_end_trip", disabled=not ready):
             record("end_trip")
+    _render_export_panel(archive, catalog, f"{prefix}_exports")
 
 
 def export_personal_checklist(archive, catalog):
@@ -429,6 +449,58 @@ def export_personal_checklist(archive, catalog):
     lines.append("行前仍需检查：")
     lines.extend(f"{i['date']} {_name(catalog, i['location_id']) if i['location_id'] else ''}：{i['message']}" for i in result["issues"])
     return '\n'.join(lines)
+
+
+def _render_export_panel(archive, catalog, prefix):
+    from core.trip_export import (
+        export_trip_google_csv,
+        export_trip_html,
+        export_trip_ics,
+        export_trip_kml,
+    )
+
+    with st.expander("导出离线 HTML 路书／Google Maps 图层 (KML/CSV)／日历 (.ics)"):
+        st.caption(
+            "离线 HTML 路书零外部依赖，可在飞行模式阅读或打印为 PDF；"
+            "KML/CSV 可导入 Google My Maps；.ics 可导入系统日历（未知交通段保留全天待核查标记，不伪造时刻）。"
+        )
+        c1, c2, c3, c4 = st.columns(4)
+        with c1:
+            st.download_button(
+                "离线 HTML 路书",
+                export_trip_html(archive, catalog).encode("utf-8"),
+                file_name="animeway-guidebook.html",
+                mime="text/html",
+                key=f"{prefix}_html",
+                width="stretch",
+            )
+        with c2:
+            st.download_button(
+                "Google Maps KML",
+                export_trip_kml(archive, catalog).encode("utf-8"),
+                file_name="animeway-trip.kml",
+                mime="application/vnd.google-earth.kml+xml",
+                key=f"{prefix}_kml",
+                width="stretch",
+            )
+        with c3:
+            st.download_button(
+                "手机日历 (.ics)",
+                export_trip_ics(archive, catalog).encode("utf-8"),
+                file_name="animeway-trip.ics",
+                mime="text/calendar",
+                key=f"{prefix}_ics",
+                width="stretch",
+            )
+        with c4:
+            st.download_button(
+                "地图表格 (.csv)",
+                export_trip_google_csv(archive, catalog).encode("utf-8-sig"),
+                file_name="animeway-places.csv",
+                mime="text/csv",
+                key=f"{prefix}_csv",
+                width="stretch",
+            )
 
 
 def _editor_days(store, token, archive, catalog, result):
@@ -479,8 +551,8 @@ def _editor_days(store, token, archive, catalog, result):
                                       index=list(return_modes).index(day.get("return_mode")),
                                       format_func=return_modes.get, key=f"{prefix}_{day['date']}_return_mode")
                 if st.button("应用回程交通设置", key=f"{prefix}_{day['date']}_return_apply"):
-                    if _attempt(lambda: _edit_record(store, token, archive,
-                                                     {"kind": "return_mode", "date": day["date"], "value": choice}, catalog)):
+                    if _attempt(lambda d=day["date"], v=choice: _edit_record(store, token, archive,
+                                                     {"kind": "return_mode", "date": d, "value": v}, catalog)):
                         st.rerun()
         if archive["state"] != "ended" and not check["ended"]:
             with st.expander("增加相关场景／缩短当天时间"):
@@ -488,11 +560,11 @@ def _editor_days(store, token, archive, catalog, result):
                 if pool:
                     choice = st.selectbox("可增加地点", list(pool), format_func=pool.get, key=f"{prefix}_{day['date']}_add_choice")
                     if st.button("增加到当天末尾并检查", key=f"{prefix}_{day['date']}_add"):
-                        if _attempt(lambda: _edit_record(store, token, archive, {"kind": "add", "date": day["date"], "replacement_id": choice}, catalog)):
+                        if _attempt(lambda d=day["date"], v=choice: _edit_record(store, token, archive, {"kind": "add", "date": d, "replacement_id": v}, catalog)):
                             st.rerun()
                 end_text = st.text_input("新的当天截止时间 HH:MM", clock(day["end_min"]), key=f"{prefix}_{day['date']}_end_text")
                 if st.button("更新截止时间并检查", key=f"{prefix}_{day['date']}_end"):
-                    if _attempt(lambda: _edit_record(store, token, archive, {"kind": "end_time", "date": day["date"], "value": minutes(end_text)}, catalog)):
+                    if _attempt(lambda d=day["date"], txt=end_text: _edit_record(store, token, archive, {"kind": "end_time", "date": d, "value": minutes(txt)}, catalog)):
                         st.rerun()
 
 
@@ -506,7 +578,11 @@ def _detail(store, token, catalog, api_key):
     st.caption(f"日本时间 · 版本 {archive['revision']} · { {'draft':'筹备草案','on_trip':'当天使用中','ended':'已提前结束'}[archive['state']] }")
     st.caption(f"行程默认交通：{'步行' if plan['requirements']['mode'] == 'walk' else '公共交通'}；单段设置保留在各站和回程")
     cached = st.session_state.get("awp_check_cache", {})
-    result = evaluate(plan, catalog, archive["events"], cached.get(archive["id"]))
+    if archive["state"] == "on_trip":
+        from core.journey import JourneyService
+        result = JourneyService(store, catalog).check(token, archive)
+    else:
+        result = evaluate(plan, catalog, archive["events"], cached.get(archive["id"]))
     st.session_state["awp_check_cache"] = {archive["id"]: result}
     if archive["state"] == "on_trip":
         _today_focus(store, token, archive, result, catalog)
@@ -548,7 +624,8 @@ def _detail(store, token, catalog, api_key):
                     st.rerun()
     _ai_editor(store, token, archive, catalog, api_key)
     st.download_button("下载个人 Trip 文字清单", export_personal_checklist(archive, catalog).encode(), file_name="animeway-personal-trip.txt", mime="text/plain", key=f"{prefix}_download")
-    st.caption("跨浏览器请到顶部「备份与反馈」下载完整备份，另一浏览器恢复后为独立副本，不自动同步。")
+    _render_export_panel(archive, catalog, prefix)
+    st.caption("跨浏览器请到「我的行程」列表底部的「跨设备迁移」使用 10 分钟一次性迁移码或下载全量归档包。")
     with st.expander("删除这份个人 Trip"):
         confirm = st.checkbox("已备份并确认删除此 Trip 与其历史／执行记录", key=f"{prefix}_delete_confirm")
         if st.button("删除个人 Trip", key=f"{prefix}_delete", disabled=not confirm):
@@ -580,6 +657,7 @@ def _draft_detail(store, token, catalog, api_key):
             st.rerun()
     _editor_days(store, token, record, catalog, result)
     _ai_editor(store, token, record, catalog, api_key)
+    _render_export_panel(record, catalog, f"awp_draft_exp_{draft['id']}_{draft['revision']}")
     if st.button("保存到我的行程", key=f"awp_commit_{draft['id']}_{draft['revision']}", type="primary"):
         saved = _attempt(lambda: store.commit_personal_draft(token, draft["id"], draft["revision"]))
         if saved:
@@ -679,3 +757,5 @@ def render_personal_trips(store, token, catalog, api_key=""):
                 st.caption(f"{trip['plan']['requirements']['start_date']} · {len(trip['plan']['days'])} 日 · 版本 {trip['revision']}")
                 if st.button("继续这份行程", key=f"awp_open_{trip['id']}"):
                     _open(trip["id"])
+        from components.migration_panel import render_migration_panel
+        render_migration_panel(store, token, catalog, key_prefix="awp_mig")

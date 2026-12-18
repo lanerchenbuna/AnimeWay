@@ -7,6 +7,7 @@ correction review is deliberately a separate local command.
 from __future__ import annotations
 
 from contextlib import contextmanager
+from contextvars import ContextVar
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -49,6 +50,7 @@ TRIP_FIELDS = frozenset(
 )
 _ID = re.compile(r"^[\w.:-]{1,200}$", re.UNICODE)
 _TOKEN = re.compile(r"^[A-Za-z0-9_-]{43}$")
+_ACTIVE_CONNECTION: ContextVar = ContextVar("animeway_active_connection", default=None)
 
 
 def _now() -> str:
@@ -261,7 +263,7 @@ class PrivateStore:
                         raise
                     time.sleep(0.02)
             # Serialize first-run initialization across simultaneous browser sessions.
-            conn.execute("BEGIN IMMEDIATE")
+            self._begin(conn)
             version = conn.execute("PRAGMA user_version").fetchone()[0]
             if version not in (0, 1, SCHEMA_VERSION):
                 raise ValueError("Unsupported private database version; keep the file and upgrade the application")
@@ -311,6 +313,19 @@ class PrivateStore:
 
     @contextmanager
     def _connection(self):
+        active = _ACTIVE_CONNECTION.get()
+        if active is not None and active[0] == self.path:
+            conn = active[1]
+            savepoint = "animeway_" + uuid.uuid4().hex
+            conn.execute(f"SAVEPOINT {savepoint}")
+            try:
+                yield conn
+                conn.execute(f"RELEASE SAVEPOINT {savepoint}")
+            except BaseException:
+                conn.execute(f"ROLLBACK TO SAVEPOINT {savepoint}")
+                conn.execute(f"RELEASE SAVEPOINT {savepoint}")
+                raise
+            return
         conn = sqlite3.connect(str(self.path), timeout=10)
         conn.row_factory = sqlite3.Row
         conn.execute("PRAGMA foreign_keys=ON")
@@ -325,12 +340,34 @@ class PrivateStore:
             conn.close()
 
     @staticmethod
+    def _begin(conn):
+        if not conn.in_transaction:
+            conn.execute("BEGIN IMMEDIATE")
+
+    @contextmanager
+    def atomic(self):
+        """Join Store operations and their idempotency receipt in one transaction.
+
+        Context-local reuse never shares a connection between threads or paths.
+        Model/network calls must stay outside this short transaction boundary.
+        """
+        with self._connection() as conn:
+            self._begin(conn)
+            marker = _ACTIVE_CONNECTION.set((self.path, conn))
+            try:
+                yield conn
+            finally:
+                _ACTIVE_CONNECTION.reset(marker)
+
+    @staticmethod
     def _owner(conn: sqlite3.Connection, token: str) -> str:
+        from core.service_errors import ErrorCode, ServiceError
+
         if not isinstance(token, str) or not _TOKEN.fullmatch(token):
-            raise ValueError("Unknown browser identity")
+            raise ServiceError(ErrorCode.IDENTITY_REQUIRED, "Unknown browser identity")
         owner = hashlib.sha256(token.encode("ascii")).hexdigest()
         if not conn.execute("SELECT 1 FROM identities WHERE owner=?", (owner,)).fetchone():
-            raise ValueError("Unknown browser identity")
+            raise ServiceError(ErrorCode.IDENTITY_REQUIRED, "Unknown browser identity")
         return owner
 
     @staticmethod
@@ -353,11 +390,29 @@ class PrivateStore:
         if size > MAX_BACKUP_BYTES:
             raise ValueError("Private collection exceeds portable backup limit; export and remove unused items first")
 
-    def new_identity(self) -> str:
-        token = secrets.token_urlsafe(32)
+    @staticmethod
+    def generate_identity_token() -> str:
+        return secrets.token_urlsafe(32)
+
+    @staticmethod
+    def is_valid_identity_token(token: Any) -> bool:
+        return isinstance(token, str) and bool(_TOKEN.fullmatch(token))
+
+    def register_identity(self, token: str) -> str:
+        from core.service_errors import ErrorCode, ServiceError
+
+        if not self.is_valid_identity_token(token):
+            raise ServiceError(ErrorCode.IDENTITY_REQUIRED, "Unknown browser identity")
+        owner = hashlib.sha256(token.encode("ascii")).hexdigest()
         with self._connection() as conn:
-            conn.execute("INSERT INTO identities(owner,created_at) VALUES(?,?)", (hashlib.sha256(token.encode("ascii")).hexdigest(), _now()))
+            conn.execute(
+                "INSERT OR IGNORE INTO identities(owner,created_at) VALUES(?,?)",
+                (owner, _now()),
+            )
         return token
+
+    def new_identity(self) -> str:
+        return self.register_identity(self.generate_identity_token())
 
     def has_identity(self, token: str) -> bool:
         with self._connection() as conn:
@@ -376,7 +431,7 @@ class PrivateStore:
         with self._connection() as conn:
             owner = self._owner(conn, token)
             clean = _location(location)
-            conn.execute("BEGIN IMMEDIATE")
+            self._begin(conn)
             if conn.execute("SELECT 1 FROM wishlist WHERE owner=? AND location_id=?", (owner, clean["id"])).fetchone():
                 return False
             if conn.execute("SELECT count(*) FROM wishlist WHERE owner=?", (owner,)).fetchone()[0] >= MAX_WISHLIST_ITEMS:
@@ -422,7 +477,8 @@ class PrivateStore:
 
         with self._connection() as conn:
             owner = self._owner(conn, token)
-            conn.execute("BEGIN")
+            if not conn.in_transaction:
+                conn.execute("BEGIN")
             wishlist = [_location(json.loads(row["body"]), strict=True) for row in conn.execute("SELECT body FROM wishlist WHERE owner=? ORDER BY location_id", (owner,))]
             trips = [_trip(json.loads(row["body"]), strict=True) for row in conn.execute("SELECT body FROM trips WHERE owner=? ORDER BY trip_id", (owner,))]
             personal = [validate_archive(json.loads(row["body"])) for row in conn.execute("SELECT body FROM personal_trips WHERE owner=? ORDER BY trip_id", (owner,))]
@@ -464,7 +520,7 @@ class PrivateStore:
             if preview:
                 return {"wishlist": wishlist, "trips": trips, "personal_trips": personal,
                         "digest": digest, "already_imported": bool(conn.execute("SELECT 1 FROM backup_imports WHERE owner=? AND digest=?", (owner, digest)).fetchone())}
-            conn.execute("BEGIN IMMEDIATE")
+            self._begin(conn)
             if conn.execute("SELECT 1 FROM backup_imports WHERE owner=? AND digest=?", (owner, digest)).fetchone():
                 return {"wishlist_added": 0, "trips_added": 0, "already_imported": True}
             if conn.execute("SELECT count(*) FROM personal_trips WHERE owner=?", (owner,)).fetchone()[0] + len(personal) > MAX_TRIPS:

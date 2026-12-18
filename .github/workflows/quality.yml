@@ -37,13 +37,17 @@ jobs:
       - name: Compile application modules
         run: uv run python -m compileall -q app.py assets components core data_factory scripts utils tests
 
-      - name: Run transport and Trip acceptance tests
+      - name: Run Trip and agent foundation acceptance tests
         run: uv run python -m unittest discover -s tests -v
 
       - name: Parse browser scripts
         run: |
           node --check assets/identity/identity.js
           node --check assets/map/map.js
+          node --check assets/journey/journey.js
+
+      - name: Check mobile outbox behavior
+        run: node tests/journey_browser_test.cjs
 
       - name: Build an offline public snapshot
         run: uv run python -m data_factory.release --root "$RUNNER_TEMP/animeway-public-snapshots" --offline

@@ -1,0 +1,8 @@
+[
+  {"id":"local_rail","from_coord":[35.686,139.730],"to_coord":[35.661,139.667],"departure":"10:00"},
+  {"id":"transfer","from_coord":[35.661,139.667],"to_coord":[35.664,139.784],"departure":"11:00"},
+  {"id":"pin_to_pin","from_coord":[35.66099,139.66890],"to_coord":[35.68512,139.72340],"departure":"14:00"},
+  {"id":"weekend","from_coord":[35.690,139.700],"to_coord":[35.664,139.784],"departure":"10:00","weekend":true},
+  {"id":"last_train","from_coord":[35.664,139.784],"to_coord":[35.661,139.667],"departure":"23:50"},
+  {"id":"no_route","from_coord":[35.664,139.784],"to_coord":[35.661,139.667],"departure":"03:15"}
+]

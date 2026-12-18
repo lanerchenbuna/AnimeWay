@@ -32,46 +32,49 @@ def render_sidebar() -> tuple[str, str]:
             key="locale",
         )
 
-        theme_copy = {
-            "zh_CN": ("界面外观", "明亮", "深色"),
-            "en_US": ("Appearance", "Light", "Dark"),
-            "ja_JP": ("外観", "ライト", "ダーク"),
-        }.get(locale, ("界面外观", "明亮", "深色"))
-        theme_labels = {"明亮": theme_copy[1], "深色": theme_copy[2]}
-        st.radio(theme_copy[0], list(theme_labels), format_func=theme_labels.get,
+        theme_labels = {
+            "明亮": tr("theme_light", locale=locale),
+            "深色": tr("theme_dark", locale=locale),
+        }
+        st.radio(tr("appearance_label", locale=locale), list(theme_labels), format_func=theme_labels.get,
                  horizontal=True, key="aw_theme")
         with st.expander(tr("connect_title", locale=locale), expanded=False):
             st.caption(tr("connect_help", locale=locale))
-            dashscope_key_input = st.text_input("DashScope / Qwen API Key", type="password", key="dashscope_key")
-            amap_key_input = st.text_input("高德 Web 服务 API Key", type="password", key="amap_key")
+            dashscope_key_input = st.text_input(tr("dashscope_input_label", locale=locale), type="password", key="dashscope_key")
+            amap_key_input = st.text_input(tr("amap_input_label", locale=locale), type="password", key="amap_key")
             st.caption(tr("connect_note", locale=locale))
 
         amap_key = amap_key_input.strip() if amap_key_input else ""
-        dashscope_key = str(dashscope_key_input).strip() if dashscope_key_input else ""
+        user_dashscope_key = str(dashscope_key_input).strip() if dashscope_key_input else ""
+        dashscope_key = user_dashscope_key
         if not amap_key:
             amap_key = os.getenv("AMAP_API_KEY", "").strip()
         if not dashscope_key:
             dashscope_key = os.getenv("DASHSCOPE_API_KEY", "").strip()
-        if os.getenv("DASHSCOPE_API_KEY") and not st.session_state.get("dashscope_key"):
-            st.caption(tr("server_key"))
+        if user_dashscope_key:
+            st.caption(tr("byok_key_active", locale=locale))
+        elif os.getenv("DASHSCOPE_API_KEY"):
+            st.caption(tr("server_key", locale=locale))
 
         st.divider()
-        with st.expander(f"巡礼背包 · {len(st.session_state['itinerary'])}/{MAX_ITINERARY_ITEMS}", expanded=bool(st.session_state["itinerary"])):
+        bag_header = tr("bag_count", locale=locale, count=len(st.session_state["itinerary"]), limit=MAX_ITINERARY_ITEMS)
+        with st.expander(bag_header, expanded=bool(st.session_state["itinerary"])):
             if st.session_state["itinerary"]:
                 for idx, item in enumerate(st.session_state["itinerary"], start=1):
                     name = html.escape(str(item.get("cn") or item.get("name") or "—"))
-                    anime = html.escape(str(item.get("_anime_name") or tr("unknown_anime")))
+                    anime = html.escape(str(item.get("_anime_name") or tr("unknown_anime", locale=locale)))
                     st.markdown(
                         f'<div class="bag-item"><b>{idx:02d}</b><span>{name}<small>{anime}</small></span></div>',
                         unsafe_allow_html=True,
                     )
-                st.success(tr("bag_ready"))
+                st.success(tr("bag_ready", locale=locale))
             else:
-                st.caption(tr("bag_empty"))
+                st.caption(tr("bag_empty", locale=locale))
 
+        footer_sub = html.escape(tr("sidebar_footer_sub", locale=locale))
         st.markdown(
             '<div class="sidebar-footer"><span class="signal-dot"></span>'
-            "ANIMEWAY · TOKYO PILOT<br><small>作品 · 地点 · 路书 · 记录</small></div>",
+            f"AnimeWay · Tokyo Pilot<br><small>{footer_sub}</small></div>",
             unsafe_allow_html=True,
         )
 

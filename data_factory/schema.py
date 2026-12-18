@@ -27,7 +27,7 @@ class Spot(BaseModel):
     normalization_issues: List[str] = Field(default_factory=list)
 
     @field_validator('name')
-    def normalize_name(cls, v):
+    def normalize_name(cls, v: Any) -> str:
         return str(v).strip()
 
 # --- Level 2: Metadata (The "What" & "Why") ---

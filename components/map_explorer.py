@@ -344,6 +344,7 @@ def _explore(service, state, store, token, catalog, version):
     if mode == "map":
         st.session_state.setdefault("awmap_ui_tiles", True)
         tiles = st.checkbox(mtext("tiles"), key="awmap_ui_tiles")
+        theme = "dark" if st.session_state.get("aw_theme") == "深色" else "light"
         _map(
             result=result,
             bbox=state["bbox"],
@@ -352,6 +353,7 @@ def _explore(service, state, store, token, catalog, version):
             saved_ids=saved,
             context=context,
             tiles_enabled=tiles,
+            theme=theme,
             labels={
                 key: mtext(key)
                 for key in ("map", "help", "tile_error", "no_tiles", "cluster", "cluster_hint")

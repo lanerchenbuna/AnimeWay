@@ -2,9 +2,12 @@ import json
 import os
 from typing import List, Dict, Any
 from core.guide import GuideService
-from core.intent import IntentService
+from core.intent import heuristic_intent
 from core.planner import AgentPlanner
-from core.qwen import QwenAPIError, chat as qwen_chat
+from core.prompts import SYSTEM_PERSONA
+from core.ai_service import request as ai_request
+from core.dialogue import run_dialogue
+from core.agent_tools import ToolRegistry
 from core.retrieval import HybridRetriever
 from core.search import SearchService
 
@@ -19,8 +22,7 @@ class AnimeRagAgent:
             )
         elif kb_data is not None:
             self.knowledge_base = kb_data
-            cache_dir = os.getenv("ANIMEWAY_RETRIEVAL_CACHE_DIR")
-            self.retriever = HybridRetriever(self.knowledge_base, cache_dir=cache_dir)
+            self.retriever = HybridRetriever(self.knowledge_base)
         else:
             snapshot_root = os.getenv("ANIMEWAY_SNAPSHOT_DIR")
             explicit_index = os.getenv("ANIMEWAY_INDEX_DB")
@@ -43,14 +45,11 @@ class AnimeRagAgent:
                 )
             else:
                 self.knowledge_base = self._load_kb()
-                cache_dir = os.getenv("ANIMEWAY_RETRIEVAL_CACHE_DIR")
-                self.retriever = HybridRetriever(self.knowledge_base, cache_dir=cache_dir)
+                self.retriever = HybridRetriever(self.knowledge_base)
 
-        self.intent_service = IntentService(self._call_llm)
         list_knowledge = self.knowledge_base if isinstance(self.knowledge_base, list) else None
         self.search_service = SearchService(list_knowledge, self.retriever)
-        self.guide_service = GuideService(self._call_llm)
-        self.planner = AgentPlanner(self.search_service, self.guide_service)
+        self.tools = ToolRegistry()
         
     def _load_kb(self) -> List[Dict]:
         """
@@ -99,44 +98,61 @@ class AnimeRagAgent:
 
             return re.sub(r"[^\x00-\x7F]+", "", api_key)
 
-    def _call_llm(self, prompt: str, history: List = None, api_key: str = "") -> str:
+    def _call_llm(self, prompt: str, history: List = None, api_key: str = "", *, store=None, token=None) -> str:
         """Helper to call DashScope safely"""
         safe_key = self.sanitize_api_key(api_key)
         if not safe_key:
             return ""
-        try:
-            messages = [{'role': 'user', 'content': prompt}]
-            if history:
-                safe_history = [
-                    {"role": msg.get("role", "user"), "content": str(msg.get("content", ""))}
-                    for msg in history[-6:]
-                    if msg.get("role") in {"user", "assistant"} and msg.get("content")
-                ]
-                messages = safe_history + messages
-            
-            return qwen_chat(safe_key, messages)
-        except QwenAPIError as exc:
-            return f"⚠️ {exc}"
+        messages: list[dict[str, str]] = [{"role": "system", "content": SYSTEM_PERSONA}]
+        if history:
+            safe_history = [
+                {"role": str(msg.get("role", "user")), "content": str(msg.get("content", ""))}
+                for msg in history[-6:]
+                if msg.get("role") in {"user", "assistant"} and msg.get("content")
+            ]
+            messages.extend(safe_history)
+        messages.append({"role": "user", "content": prompt})
+        return ai_request(store, token, safe_key, messages, parse=lambda content: content)
 
-    def run(self, user_query: str, api_key: str = "", history: List[Dict] = None) -> Dict[str, Any]:
+    def run(self, user_query: str, api_key: str = "", history: List[Dict] = None,
+            *, store=None, token=None, catalog=None, session_id=None, request_id=None) -> Dict[str, Any]:
         """
         Unified Agent entrypoint for UI, CLI, and tests.
         """
         safe_key = self.sanitize_api_key(api_key)
-        intent_data = self.intent_service.classify(user_query, history=history, api_key=safe_key)
-        return self.planner.run(user_query, intent_data, history=history, api_key=safe_key)
+        def answer():
+            # Explicit discovery stays local even when a key is configured.
+            # Semantic multi-step tool selection is a later runtime capability.
+            intent_data = heuristic_intent(user_query)
+            def call(prompt, history=None, api_key=""):
+                return self._call_llm(prompt, history, api_key, store=store, token=token)
+            planner = AgentPlanner(self.search_service, GuideService(call))
+            return planner.run(user_query, intent_data, history=history, api_key=safe_key)
+        def local_answer():
+            return run_dialogue(user_query, api_key="", answer=answer,
+                                store=store, token=token, catalog=catalog)
+        if session_id is not None:
+            from core.agent_runtime import AgentRuntime
+            from core.service_errors import ErrorCode, ServiceError, service_error
+            import sqlite3
+            try:
+                if store is None or not token or catalog is None or not request_id:
+                    raise ServiceError(ErrorCode.INVALID_INPUT, "连续对话需要身份、会话与请求编号")
+                return AgentRuntime(store, catalog, search=self.search_service).run(
+                    token, user_query, session_id=session_id, request_id=request_id,
+                    api_key=safe_key, local_answer=local_answer)
+            except (ValueError, OSError, sqlite3.Error) as exc:
+                error = service_error(exc)
+                return {"mode": "agent", "response": str(error), "error": error.payload()}
+        return run_dialogue(user_query, api_key=safe_key, answer=answer,
+                            store=store, token=token, catalog=catalog)
 
-    def analyze_intent(self, query: str, history: List[Dict] = None, api_key: str = "") -> Dict[str, Any]:
+    def generate_response(self, user_query: str, api_key: str, history: List[Dict] = None,
+                          **context) -> Dict[str, Any]:
         """
         Backward-compatible wrapper. Prefer `run()`.
         """
-        return self.intent_service.classify(query, history=history, api_key=self.sanitize_api_key(api_key))
-
-    def generate_response(self, user_query: str, api_key: str, history: List[Dict] = None) -> Dict[str, Any]:
-        """
-        Backward-compatible wrapper. Prefer `run()`.
-        """
-        return self.run(user_query, api_key=api_key, history=history)
+        return self.run(user_query, api_key=api_key, history=history, **context)
 
 if __name__ == "__main__":
     # Test

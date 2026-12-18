@@ -152,7 +152,7 @@ def search_discovery(service, query):
     # Editorial aliases/destination names are authoritative for the Tokyo pilot.
     overlay = service._editorial()
     if overlay and query.strip():
-        from components.pilgrimage import filter_locations
+        from core.pilot import filter_locations
 
         for place in filter_locations(overlay, query)[:20]:
             detail = service.get_place(place["id"])

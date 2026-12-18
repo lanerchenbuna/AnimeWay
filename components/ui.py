@@ -4,15 +4,19 @@ import base64
 import html
 from functools import lru_cache
 from pathlib import Path
-from urllib.parse import quote, urlencode, urlsplit
+from urllib.parse import urlencode, urlsplit
 
-from components.i18n import tr
+from components.i18n import current_locale, tr
 from data_factory.normalization import safe_url
+
+_ROOT = Path(__file__).resolve().parents[1]
 
 
 @lru_cache(maxsize=4)
 def _asset_data_uri(path: str) -> str:
     asset = Path(path)
+    if not asset.is_absolute():
+        asset = _ROOT / asset
     if not asset.exists():
         return ""
     mime = "image/webp" if asset.suffix.lower() == ".webp" else "image/png"
@@ -23,7 +27,7 @@ def _asset_data_uri(path: str) -> str:
 @lru_cache(maxsize=1)
 def render_direction_icon() -> str:
     """Phosphor regular arrow, shared by navigation and planning actions."""
-    svg = Path("assets/icons/arrow-up-right.svg").read_text(encoding="utf-8")
+    svg = (_ROOT / "assets/icons/arrow-up-right.svg").read_text(encoding="utf-8")
     return svg.replace('<svg ', '<svg class="aw-icon" aria-hidden="true" focusable="false" ')
 
 
@@ -68,11 +72,13 @@ def render_hero(locale: str = "zh_CN") -> str:
 
 def render_app_header(locale: str = "zh_CN") -> str:
     subtitle = {"zh_CN": "次元航线", "en_US": "Anime pilgrimage", "ja_JP": "聖地巡礼"}.get(locale, "次元航线")
+    skip_text = html.escape(tr("skip_to_main", locale=locale))
+    home_aria = html.escape(tr("brand_home_aria", locale=locale), quote=True)
     return f"""
-<a class="skip-link button-sm" href="#aw-main">跳到主要内容</a>
+<a class="skip-link button-sm" href="#aw-main">{skip_text}</a>
 <header class="app-masthead">
-  <a class="app-brand" href="/" aria-label="AnimeWay 首页"><span class="app-brand__symbol" aria-hidden="true">{render_direction_icon()}</span><span class="title-2">AnimeWay</span><span class="app-brand__subtitle caption-2">{subtitle}</span></a>
-  <span class="app-masthead__note caption-2">TOKYO · 聖地巡礼</span>
+  <a class="app-brand" href="/" aria-label="{home_aria}"><span class="app-brand__symbol" aria-hidden="true">{render_direction_icon()}</span><span class="title-2">AnimeWay</span><span class="app-brand__subtitle caption-2">{subtitle}</span></a>
+  <span class="app-masthead__note caption-2">Tokyo · 聖地巡礼</span>
 </header>
 <div id="aw-main" tabindex="-1"></div>
 """
@@ -86,13 +92,14 @@ def render_planner_hero(catalog: dict, locale: str = "zh_CN") -> str:
     }
     first, second, description, action, hint, works, places, days, alt, caption = copy.get(locale, copy["zh_CN"])
     image = html.escape(_asset_data_uri("assets/images/animeway-hero.webp"), quote=True)
+    facts_aria = html.escape(tr("hero_facts_aria", locale=locale), quote=True)
     return f"""
 <section class="planner-hero" aria-labelledby="planner-title">
   <div class="planner-hero__copy">
     <h1 id="planner-title" class="heading-2">{first}<br>{second}</h1>
     <p class="body-3">{description}</p>
     <div class="planner-hero__action"><a class="primary-link button-md" href="#aw-planner">{action}<span aria-hidden="true">{render_direction_icon()}</span></a><span class="caption-2">{hint}</span></div>
-    <div class="hero-facts" aria-label="东京精选范围">
+    <div class="hero-facts" aria-label="{facts_aria}">
       <div><strong class="title-1">{len(catalog.get("anime", [])):02d}</strong><span class="caption-2">{works}</span></div>
       <div><strong class="title-1">{len(catalog.get("locations", [])):02d}</strong><span class="caption-2">{places}</span></div>
       <div><strong class="title-1">1—3</strong><span class="caption-2">{days}</span></div>
@@ -120,13 +127,14 @@ def render_agent_intro(*, qwen_ready: bool, amap_ready: bool, locale: str = "zh_
 """
 
 
-def render_empty_trips() -> str:
+def render_empty_trips(locale: str | None = None) -> str:
+    active_locale = locale or current_locale()
     return f"""
 <section class="empty-state" aria-labelledby="empty-trip-title">
   <span class="empty-state__mark" aria-hidden="true">{render_direction_icon()}</span>
-  <h3 id="empty-trip-title" class="heading-5">下一段旅程，从这里开始</h3>
-  <p class="body-6">选一部喜欢的作品，安排自己的东京巡礼。<br>保存后的行程会留在这里，方便出发时继续查看。</p>
-  <span class="caption-2">点击上方「规划新行程」，开始建立草案</span>
+  <h3 id="empty-trip-title" class="heading-5">{tr("empty_trips_title", locale=active_locale)}</h3>
+  <p class="body-6">{tr("empty_trips_body", locale=active_locale)}</p>
+  <span class="caption-2">{tr("empty_trips_hint", locale=active_locale)}</span>
 </section>
 """
 
@@ -169,11 +177,14 @@ def render_anime_card(spot: dict, locale: str = "zh_CN") -> str:
     safe_description = html.escape(str(description), quote=True)
     safe_map_url = html.escape(map_url, quote=True)
     if img_src:
-        background_url = quote(img_src, safe=":/?&=%#;,@+-._~")
+        safe_img_src = html.escape(img_src, quote=True)
+        preview_alt = html.escape(tr("spot_preview_alt", locale=locale, name=str(name)), quote=True)
+        preview_caption = html.escape(tr("spot_preview_caption", locale=locale))
         media = (
-            f'<div class="spot-card__preview" role="img" aria-label="{safe_name} 场景预览" '
-            f'style="background-image:url({background_url})">'
-            '<span>上游场景图 · 无法加载时请查看来源</span></div>'
+            '<div class="spot-card__preview">'
+            f'<img class="spot-card__img" src="{safe_img_src}" alt="{preview_alt}" '
+            'loading="lazy" referrerpolicy="no-referrer">'
+            f'<span>{preview_caption}</span></div>'
         )
     else:
         media = """
@@ -202,7 +213,7 @@ def render_anime_card(spot: dict, locale: str = "zh_CN") -> str:
         <a href="{safe_map_url}" target="_blank" rel="noopener noreferrer" class="nav-btn">
             <span>↗</span> {tr("navigate", locale=locale)}
         </a>
-        {f'<a href="https://anitabi.cn/map?bangumiId={html.escape(str(spot.get("anime_id")), quote=True)}" target="_blank" rel="noopener noreferrer" class="spot-card__source">Anitabi 来源 ↗</a>' if img_src and urlsplit(img_src).hostname == "image.anitabi.cn" and str(spot.get("anime_id", "")).isdigit() else ""}
+        {f'<a href="https://anitabi.cn/map?bangumiId={html.escape(str(spot.get("anime_id")), quote=True)}" target="_blank" rel="noopener noreferrer" class="spot-card__source">{html.escape(tr("anitabi_source_link", locale=locale))}</a>' if img_src and urlsplit(img_src).hostname == "image.anitabi.cn" and str(spot.get("anime_id", "")).isdigit() else ""}
     </div>
 </article>
 """

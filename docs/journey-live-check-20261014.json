@@ -1,0 +1,26 @@
+{
+  "date": "2026-10-14",
+  "scope": "public read-only adapter connectivity; no private database, paid key or user coordinate",
+  "weather": {
+    "status": "forecast",
+    "checked_at": "2026-10-14T02:06:10.012603+00:00",
+    "source_url": "https://open-meteo.com/en/docs",
+    "endpoint": "https://api.open-meteo.com/v1/forecast",
+    "requested_area": [35.68, 139.76],
+    "requested_date": "2026-10-14",
+    "validated": ["Asia/Tokyo", "date", "daily units", "numeric ranges"],
+    "values": {"temperature_2m_min":18.1,"temperature_2m_max":23.6,"precipitation_probability_max":56,"wind_speed_10m_max":10.6},
+    "attribution": "Weather data by Open-Meteo.com"
+  },
+  "official_page": {
+    "status": "page_reference",
+    "checked_at": "2026-10-14T02:06:13.266193+00:00",
+    "source_url": "https://sugajinjya.or.jp/access/",
+    "excerpt_chars": 741,
+    "opening_hours": null,
+    "closure": null,
+    "validated": ["allowlisted official URL", "no redirects", "HTML", "bounded plain text"]
+  },
+  "navitime": {"configured":false,"live_tested":false,"accepted":false},
+  "physical_devices_tested": false
+}

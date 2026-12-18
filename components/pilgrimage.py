@@ -9,10 +9,8 @@ import hashlib
 import html
 import inspect
 import math
-import re
 import sqlite3
 from typing import Callable
-import unicodedata
 from urllib.parse import urlencode, urlsplit
 
 import pydeck as pdk
@@ -20,7 +18,8 @@ import streamlit as st
 
 from components.i18n import current_locale
 from components.pilgrimage_i18n import ptext
-from core.pilot import load_pilot
+from core.pilot import belongs_to_destination as _belongs, filter_locations, load_pilot
+from core.place_links import blocked
 
 _SELECTION_KEYS = {
     "anime": "aw_selected_anime",
@@ -46,10 +45,6 @@ def _restore_controls() -> None:
             st.session_state[key] = value
 
 
-def _norm(value: object) -> str:
-    return re.sub(r"[\W_]+", "", unicodedata.normalize("NFKC", str(value)).casefold())
-
-
 def _name(item: dict) -> str:
     preferred = {"zh_CN": "cn", "ja_JP": "jp", "en_US": "en"}.get(current_locale())
     return str(item.get(preferred) or item.get("name") or item.get("title") or item["id"])
@@ -60,60 +55,6 @@ def _item(catalog: dict, collection: str, item_id: object) -> dict | None:
         from core.place_links import places
         return places(catalog).get(str(item_id))
     return next((item for item in catalog.get(collection, []) if str(item["id"]) == str(item_id)), None)
-
-
-def _belongs(location: dict, destination_id: str, destinations: dict) -> bool:
-    current = location.get("destination_id")
-    visited = set()
-    while current and current not in visited:
-        if current == destination_id:
-            return True
-        visited.add(current)
-        current = destinations.get(current, {}).get("parent_id")
-    return False
-
-
-def filter_locations(catalog: dict, query: str = "", destination_id: str = "") -> list[dict]:
-    """One result set feeds map, selector and list (including destination ancestry)."""
-    term = _norm(query)
-    destinations = {item["id"]: item for item in catalog.get("destinations", [])}
-    works = {str(item["id"]): item for item in catalog.get("anime", [])}
-    if destination_id and destination_id not in destinations:
-        return []
-
-    def names(item):
-        return [item.get(key, "") for key in ("name", "cn", "jp", "en")] + item.get("aliases", [])
-
-    matching_destinations = {
-        item_id for item_id, value in destinations.items()
-        if term and term in {_norm(name) for name in names(value)}
-    }
-    matching_works = {
-        item_id for item_id, value in works.items()
-        if term and term in {_norm(name) for name in names(value)}
-    }
-    result = []
-    for location in catalog.get("locations", []):
-        if location.get("withdrawn"):
-            continue
-        if destination_id and not _belongs(location, destination_id, destinations):
-            continue
-        if not term:
-            result.append(location)
-            continue
-        if matching_destinations:
-            matches = any(_belongs(location, item_id, destinations) for item_id in matching_destinations)
-        elif matching_works:
-            matches = bool(matching_works.intersection(map(str, location.get("anime_ids", []))))
-        else:
-            fields = names(location)
-            for item_id in location.get("anime_ids", []):
-                fields.extend(names(works.get(str(item_id), {})))
-            # Geographic labels only support an actual whole-name/alias match above.
-            matches = any(term in _norm(field) for field in fields)
-        if matches:
-            result.append(location)
-    return result
 
 
 def navigation_url(location: dict) -> str:
@@ -149,7 +90,7 @@ def _access_text(location: dict) -> str:
 
 
 def _forbidden(location: dict) -> bool:
-    return (location.get("access") or {}).get("status") in {"prohibited", "no_entry", "closed", "forbidden"} or bool(location.get("withdrawn"))
+    return blocked(location)
 
 
 def _viewpoint_text(location: dict) -> str:
@@ -169,7 +110,7 @@ def _attempt(action: Callable, *, error: str = "invalid"):
     return None
 
 
-def _go(page: str, item_id: str | None = None) -> None:
+def _go(page: str, item_id: str | None = None, *, rerun: bool = True) -> None:
     _remember_controls()
     old = {"page": st.session_state.get("aw_page", "discover")}
     old.update({key: st.session_state.get(key) for key in _SELECTION_KEYS.values()})
@@ -186,10 +127,11 @@ def _go(page: str, item_id: str | None = None) -> None:
         st.session_state.update(aw_pending_explore_view="手册与地点", aw_pending_tab="explore")
     if item_id is not None and page in _SELECTION_KEYS:
         st.session_state[_SELECTION_KEYS[page]] = item_id
-    st.rerun()
+    if rerun:
+        st.rerun()
 
 
-def _back() -> None:
+def _back(*, rerun: bool = True) -> None:
     _remember_controls()
     history = list(st.session_state.get("aw_history", []))
     previous = history.pop() if history else {"page": "discover"}
@@ -205,7 +147,8 @@ def _back() -> None:
         st.session_state.update(aw_pending_explore_view="手册与地点", aw_pending_tab="explore")
     for key, value in previous.items():
         st.session_state[key] = value
-    st.rerun()
+    if rerun:
+        st.rerun()
 
 
 def _view_event(store, token: str | None, page: str, item_id: str) -> None:
@@ -344,8 +287,13 @@ def _locations_view(locations: list[dict], catalog: dict, store, token, scope: s
     st.caption(f"{location.get('city', '')} · {location.get('name', '')}")
     _level(location)
     _wishlist_button(store, token, location, scope)
-    if st.button(ptext("open_location"), key=f"aw_open_selected_{scope}"):
-        _go("location", selected)
+    st.button(
+        ptext("open_location"),
+        key=f"aw_open_selected_{scope}",
+        on_click=_go,
+        args=("location", selected),
+        kwargs={"rerun": False},
+    )
     if mode == "list":
         # All labels are visible; the selector and highlighted row keep the same ID as the map.
         for place in locations:
@@ -361,8 +309,13 @@ def _route_card(route: dict, suffix: str) -> None:
             st.caption(ptext("desk_reviewed" if (route.get("publication") or {}).get("content_ready") else "prototype"))
         if route.get("duration_hint"):
             st.caption(route["duration_hint"])
-        if st.button(ptext("open_route"), key=f"aw_route_card_{suffix}_{route['id']}"):
-            _go("route", route["id"])
+        st.button(
+            ptext("open_route"),
+            key=f"aw_route_card_{suffix}_{route['id']}",
+            on_click=_go,
+            args=("route", route["id"]),
+            kwargs={"rerun": False},
+        )
 
 
 def _discover(catalog: dict, store, token) -> None:
@@ -408,8 +361,14 @@ def _discover(catalog: dict, store, token) -> None:
                     f'<h3 class="title-1">{name}</h3><p class="caption-2">{version}</p></article>',
                     unsafe_allow_html=True,
                 )
-                if st.button(ptext("open_anime"), key=f"aw_work_{anime['id']}", width="stretch"):
-                    _go("anime", anime["id"])
+                st.button(
+                    ptext("open_anime"),
+                    key=f"aw_work_{anime['id']}",
+                    width="stretch",
+                    on_click=_go,
+                    args=("anime", anime["id"]),
+                    kwargs={"rerun": False},
+                )
     if not visible_works:
         st.info(ptext("query_empty"))
     if destination:
@@ -844,8 +803,7 @@ def render_pilgrimage(store, token: str | None, catalog: dict | None = None, api
         st.success(flash)
     page = st.session_state["aw_page"]
     if page in _SELECTION_KEYS:
-        if st.button(ptext("back"), key="aw_back"):
-            _back()
+        st.button(ptext("back"), key="aw_back", on_click=_back, kwargs={"rerun": False})
     if page == "discover":
         _discover(catalog, store, token)
     elif page == "anime":

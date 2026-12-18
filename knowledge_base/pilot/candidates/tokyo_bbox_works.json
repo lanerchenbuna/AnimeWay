@@ -23,12 +23,12 @@
     "bbox_shared_coordinate_cells_4dp": 494,
     "bbox_records_without_indexed_source_url": 7739,
     "bbox_records_without_indexed_verified_at": 7739,
-    "pilot_works": 8,
-    "pilot_locations": 91,
-    "pilot_scenes": 103,
-    "pilot_routes": 7,
-    "pilot_source_links": 103,
-    "bbox_source_records_mapped_to_pilot": 103
+    "pilot_works": 16,
+    "pilot_locations": 120,
+    "pilot_scenes": 161,
+    "pilot_routes": 15,
+    "pilot_source_links": 161,
+    "bbox_source_records_mapped_to_pilot": 161
   },
   "works": [
     {
@@ -58,11 +58,11 @@
       "title": "GIRLS BAND CRY",
       "bbox_record_count": 170,
       "bbox_coordinate_cells_4dp": 166,
-      "editorial_work": false,
-      "editorial_source_matches": 0,
+      "editorial_work": true,
+      "editorial_source_matches": 6,
       "crawl_status": "success",
       "crawl_updated_at": "2026-07-01T01:19:03",
-      "review_state": "candidate_only"
+      "review_state": "partially_curated"
     },
     {
       "work_id": "37897",
@@ -102,11 +102,11 @@
       "title": "秒速5厘米",
       "bbox_record_count": 103,
       "bbox_coordinate_cells_4dp": 101,
-      "editorial_work": false,
-      "editorial_source_matches": 0,
+      "editorial_work": true,
+      "editorial_source_matches": 8,
       "crawl_status": "success",
       "crawl_updated_at": "2026-07-01T01:19:03",
-      "review_state": "candidate_only"
+      "review_state": "partially_curated"
     },
     {
       "work_id": "876",
@@ -179,11 +179,11 @@
       "title": "BanG Dream! Ave Mujica",
       "bbox_record_count": 79,
       "bbox_coordinate_cells_4dp": 76,
-      "editorial_work": false,
-      "editorial_source_matches": 0,
+      "editorial_work": true,
+      "editorial_source_matches": 8,
       "crawl_status": "success",
       "crawl_updated_at": "2026-07-01T01:19:03",
-      "review_state": "candidate_only"
+      "review_state": "partially_curated"
     },
     {
       "work_id": "110467",
@@ -201,11 +201,11 @@
       "title": "言叶之庭",
       "bbox_record_count": 73,
       "bbox_coordinate_cells_4dp": 51,
-      "editorial_work": false,
-      "editorial_source_matches": 0,
+      "editorial_work": true,
+      "editorial_source_matches": 8,
       "crawl_status": "success",
       "crawl_updated_at": "2026-07-01T01:19:03",
-      "review_state": "candidate_only"
+      "review_state": "partially_curated"
     },
     {
       "work_id": "101399",
@@ -300,11 +300,11 @@
       "title": "四月是你的谎言",
       "bbox_record_count": 60,
       "bbox_coordinate_cells_4dp": 58,
-      "editorial_work": false,
-      "editorial_source_matches": 0,
+      "editorial_work": true,
+      "editorial_source_matches": 7,
       "crawl_status": "success",
       "crawl_updated_at": "2026-07-01T01:19:03",
-      "review_state": "candidate_only"
+      "review_state": "partially_curated"
     },
     {
       "work_id": "186515",
@@ -421,11 +421,11 @@
       "title": "命运石之门",
       "bbox_record_count": 50,
       "bbox_coordinate_cells_4dp": 50,
-      "editorial_work": false,
-      "editorial_source_matches": 0,
+      "editorial_work": true,
+      "editorial_source_matches": 8,
       "crawl_status": "success",
       "crawl_updated_at": "2026-07-01T01:19:03",
-      "review_state": "candidate_only"
+      "review_state": "partially_curated"
     },
     {
       "work_id": "217249",
@@ -542,11 +542,11 @@
       "title": "铃芽之旅",
       "bbox_record_count": 44,
       "bbox_coordinate_cells_4dp": 43,
-      "editorial_work": false,
-      "editorial_source_matches": 0,
+      "editorial_work": true,
+      "editorial_source_matches": 4,
       "crawl_status": "success",
       "crawl_updated_at": "2026-07-01T01:19:03",
-      "review_state": "candidate_only"
+      "review_state": "partially_curated"
     },
     {
       "work_id": "509986",
@@ -575,11 +575,11 @@
       "title": "莉可丽丝",
       "bbox_record_count": 43,
       "bbox_coordinate_cells_4dp": 42,
-      "editorial_work": false,
-      "editorial_source_matches": 0,
+      "editorial_work": true,
+      "editorial_source_matches": 9,
       "crawl_status": "success",
       "crawl_updated_at": "2026-07-01T01:19:03",
-      "review_state": "candidate_only"
+      "review_state": "partially_curated"
     },
     {
       "work_id": "425909",

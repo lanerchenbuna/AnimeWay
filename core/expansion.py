@@ -1,9 +1,10 @@
 """Read-only destination staging. A candidate cannot become a live destination."""
 import json
 from pathlib import Path
+from typing import Any
 
 
-def expansion_status(path):
+def expansion_status(path: str | Path) -> dict[str, Any]:
     """Validate an explicitly supplied candidate; no local planning file is required."""
     raw = json.loads(Path(path).read_text())
     if raw.get("schema_version") != 1:

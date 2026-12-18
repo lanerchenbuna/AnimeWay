@@ -84,6 +84,7 @@ class TodayTests(unittest.TestCase):
             self.assertTrue(any(item.value == "下一步" for item in app.subheader))
             self.assertFalse(any(item.label == "编辑需求卡：日期、住宿、每日时间、作品与体力" for item in app.expander))
             prefix = f"awp_today_{saved['id']}_{begun['revision']}_2026-10-01"
+            app.text_input(key=f"{prefix}_time").set_value("10:00").run()
             app.checkbox(key=f"{prefix}_confirm").check().run()
             app.button(key=f"{prefix}_skip").click().run()
             self.assertEqual(len(app.exception), 0)
@@ -93,6 +94,7 @@ class TodayTests(unittest.TestCase):
             self.assertEqual(check["next_id"], "c")
             self.assertEqual(next(row for row in check["rows"] if row["location_id"] == "c")["leg"]["from_id"], "a")
             prefix = f"awp_today_{saved['id']}_{after_skip['revision']}_2026-10-01"
+            app.text_input(key=f"{prefix}_time").set_value("10:30").run()
             app.checkbox(key=f"{prefix}_confirm").check().run()
             app.button(key=f"{prefix}_closed").click().run()
             self.assertEqual(len(app.exception), 0)
@@ -120,6 +122,11 @@ class TodayTests(unittest.TestCase):
             prefix = f"awp_today_{saved['id']}_{begun['revision']}_2026-10-01"
             self.assertTrue(app.button(key=f"{prefix}_visit").disabled)
             self.assertEqual(store.get_personal_trip(token, saved["id"])["events"], [])
+            app.checkbox(key=f"{prefix}_confirm").check().run()
+            app.text_input(key=f"{prefix}_time").set_value("00:05").run()
+            self.assertTrue(app.button(key=f"{prefix}_visit").disabled)
+            self.assertEqual(store.get_personal_trip(token, saved["id"])["events"], [])
+            app.text_input(key=f"{prefix}_time").set_value("10:00").run()
             app.checkbox(key=f"{prefix}_confirm").check().run()
             app.button(key=f"{prefix}_visit").click().run()
             self.assertEqual(len(app.exception), 0)
